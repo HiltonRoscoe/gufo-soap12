@@ -1,0 +1,43 @@
+@prefix soap: <https://hiltonroscoe.com/ns/gufo/soap#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# Rows before the axioms.
+# XML-binary Optimized Packaging, 25 January 2005, has no repository.
+# This module does not import https://hiltonroscoe.com/ns/gufo/xop# and does
+# not declare an XOP package, an XOP include, or a MIME part.
+# The optimization feature and the transmission event are SOAP constructs.
+# RFC 2387, August 1998, has no ontology. The multipart construction is recorded.
+
+<https://hiltonroscoe.com/ns/gufo/soap#mtom> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/soap#> ;
+    rdfs:label "SOAP MTOM"@en ;
+    rdfs:comment """
+        MTOM. OptimizationFeature and HttpOptimizationFeature are SOAP features.
+        OptimizedTransmission is an event. The XOP package is not a class here.
+    """@en .
+
+skos:definition a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+
+soap:OptimizationFeature a soap:SoapFeature ;
+    rdfs:label "abstract SOAP transmission optimization feature"@en ;
+    skos:definition "The feature that selects a more compact transmission of a SOAP message when a binding can supply one."@en ;
+    cov:clauseNumber "2-2-abstract-soap-transmission-optimization-feature-name" ;
+    rdfs:comment "An individual of soap:SoapFeature. Not an XOP package. https://hiltonroscoe.com/ns/gufo/xop# is not imported."@en .
+
+soap:HttpOptimizationFeature a soap:SoapFeature ;
+    rdfs:label "HTTP SOAP transmission optimization feature"@en ;
+    skos:definition "The feature that supplies the abstract optimization feature over the SOAP HTTP binding."@en ;
+    cov:clauseNumber "4-2-http-soap-transmission-optimization-feature-name" ;
+    rdfs:comment "An individual of soap:SoapFeature. The send and receive tables are not this individual."@en .
+
+soap:OptimizedTransmission a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "optimized transmission"@en ;
+    skos:definition "An event in which a binding sends or receives a SOAP message under the optimization feature."@en ;
+    cov:clauseNumber "2-3-4-binding-optimizations-at-intermediaries" ;
+    rdfs:comment "Particular: event. Stereotype: gufo:EventType. The package format belongs to XOP, which is not declared here."@en .

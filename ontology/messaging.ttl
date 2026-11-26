@@ -1,0 +1,549 @@
+@prefix soap: <https://hiltonroscoe.com/ns/gufo/soap#> .
+@prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# Rows before the axioms. Copied from docs/clause-map.md.
+# Infoset: same edition, no owner axiom is false. This module uses the imported
+# item classes and narrows them. It does not redeclare an information item.
+# XSD 1.0 Second Edition is not the 2012 model. Not imported. Not subclassed.
+# RFC 3986 is the same date. The generic-URI-syntax axiom is false of a value
+# that may be relative. soap:UriValue is not a subclass of uri:URI.
+# The alignment module states markup:alignsWith. This module does not import
+# https://hiltonroscoe.com/ns/gufo/uri# and does not import
+# https://hiltonroscoe.com/ns/gufo/xsdstr# or https://hiltonroscoe.com/ns/gufo/xop#.
+
+<https://hiltonroscoe.com/ns/gufo/soap#messaging> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/soap#> ;
+    rdfs:label "SOAP messaging"@en ;
+    rdfs:comment """
+        Part 1 constructs. Particular, then stereotype, on every class.
+        SoapLanguage, SoapConstraint, UriValue, SoapRole, the element and
+        attribute information items, HeaderBlockType's base, SoapFeature,
+        SoapModule, ProtocolBinding, RelayedInformationSet, StandardFaultCode:
+        abstract individual, then gufo:AbstractIndividualType, except
+        HeaderBlockType and MessageExchangePattern, which are gufo:Type only.
+        SoapNode and its roles: object, then gufo:Kind or gufo:Role.
+        MessageProcessing, Relaying, MessageExchange: event, then gufo:EventType.
+        ProcessingFailure: situation, then gufo:SituationType.
+        No owner axiom of an element information item is false of Envelope,
+        Header, Body, HeaderBlock, or Fault.
+    """@en .
+
+skos:definition a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+
+# ---------------------------------------------------------------------------
+# Language and failure
+# ---------------------------------------------------------------------------
+
+soap:SoapLanguage a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    rdfs:label "SOAP language"@en ;
+    skos:definition "The rule-set for a SOAP message, its processing, and the features a binding supplies."@en ;
+    cov:clauseNumber "1-2-conformance" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The recommendation is an object. This class is the rule-set."@en .
+
+soap:SoapConstraint a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:Constraint ;
+    rdfs:label "SOAP constraint"@en ;
+    skos:definition "A rule a SOAP node or a SOAP message is held to. The rule is the same for every subject."@en ;
+    cov:clauseNumber "1-2-conformance" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+soap:ProcessingFailure a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf markup:Violation ;
+    rdfs:label "processing failure"@en ;
+    skos:definition "A situation in which a SOAP node cannot continue under a SOAP constraint."@en ;
+    cov:clauseNumber "2-6-processing-soap-messages" ;
+    rdfs:comment "Particular: situation. Stereotype: gufo:SituationType. The fault element is not this situation."@en .
+
+# ---------------------------------------------------------------------------
+# Nodes and roles. A node is a processor, not the exchange.
+# ---------------------------------------------------------------------------
+
+soap:SoapNode a owl:Class , gufo:Kind ;
+    rdfs:subClassOf gufo:Object ;
+    rdfs:label "SOAP node"@en ;
+    skos:definition "A processor that sends, receives, or relays a SOAP message under this recommendation."@en ;
+    cov:clauseNumber "2-1-soap-nodes" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Kind. No finer gUFO class applies: a node is not a functional complex, a collection, or a quantity."@en .
+
+soap:SoapSender a owl:Class , gufo:Role ;
+    rdfs:subClassOf soap:SoapNode ;
+    rdfs:label "SOAP sender"@en ;
+    skos:definition "A SOAP node in its role of transmitting a message."@en ;
+    cov:clauseNumber "1-5-3-message-sender-and-receiver-concepts" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Role."@en .
+
+soap:SoapReceiver a owl:Class , gufo:Role ;
+    rdfs:subClassOf soap:SoapNode ;
+    rdfs:label "SOAP receiver"@en ;
+    skos:definition "A SOAP node in its role of accepting a message."@en ;
+    cov:clauseNumber "1-5-3-message-sender-and-receiver-concepts" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Role."@en .
+
+soap:InitialSender a owl:Class , gufo:Role ;
+    rdfs:subClassOf soap:SoapSender ;
+    rdfs:label "initial sender"@en ;
+    skos:definition "The sender that originates a message path."@en ;
+    cov:clauseNumber "1-5-3-message-sender-and-receiver-concepts" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Role."@en .
+
+soap:SoapIntermediary a owl:Class , gufo:Role ;
+    rdfs:subClassOf soap:SoapSender , soap:SoapReceiver ;
+    rdfs:label "SOAP intermediary"@en ;
+    skos:definition "A node that is both a receiver and a sender along one message path."@en ;
+    cov:clauseNumber "1-5-3-message-sender-and-receiver-concepts" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Role."@en .
+
+soap:UltimateReceiver a owl:Class , gufo:Role ;
+    rdfs:subClassOf soap:SoapReceiver ;
+    rdfs:label "ultimate receiver"@en ;
+    skos:definition "The receiver named as the last node on a message path."@en ;
+    cov:clauseNumber "2-2-soap-roles-and-soap-nodes" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Role."@en .
+
+soap:ForwardingIntermediary a owl:Class , gufo:Role ;
+    rdfs:subClassOf soap:SoapIntermediary ;
+    rdfs:label "forwarding intermediary"@en ;
+    skos:definition "An intermediary whose relay keeps the message infoset except for the blocks it is required to remove."@en ;
+    cov:clauseNumber "2-7-3-soap-active-intermediaries" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Role. The relay itself is soap:Relaying."@en .
+
+soap:ActiveIntermediary a owl:Class , gufo:Role ;
+    rdfs:subClassOf soap:SoapIntermediary ;
+    rdfs:label "active intermediary"@en ;
+    skos:definition "An intermediary that does more than the forwarding relay, under a feature it implements."@en ;
+    cov:clauseNumber "2-7-3-soap-active-intermediaries" ;
+    rdfs:comment "Particular: object. Stereotype: gufo:Role."@en .
+
+soap:UriValue a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "SOAP URI value"@en ;
+    skos:definition "A formatted string SOAP uses as an identifier. In the envelope and encoding namespaces it may be relative or absolute."@en ;
+    cov:clauseNumber "6-use-of-uris-in-soap" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The owner axiom that is false of this class: uri:URI matches the generic URI syntax. A relative value does not match that syntax. Not a subclass of uri:URI. ontology/alignment.ttl states markup:alignsWith. This module does not import https://hiltonroscoe.com/ns/gufo/uri#."@en .
+
+soap:SoapRole a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf soap:UriValue ;
+    rdfs:label "SOAP role"@en ;
+    skos:definition "A URI value that names a function a SOAP node can assume for a message."@en ;
+    cov:clauseNumber "2-2-soap-roles-and-soap-nodes" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The role is not the node."@en .
+
+soap:envelopeNamespaceName a soap:UriValue ;
+    rdfs:label "http://www.w3.org/2003/05/soap-envelope"@en .
+
+soap:encodingNamespaceName a soap:UriValue ;
+    rdfs:label "http://www.w3.org/2003/05/soap-encoding"@en .
+
+soap:ultimateReceiverRole a soap:SoapRole ;
+    rdfs:label "http://www.w3.org/2003/05/soap-envelope/role/ultimateReceiver"@en .
+
+soap:nextRole a soap:SoapRole ;
+    rdfs:label "http://www.w3.org/2003/05/soap-envelope/role/next"@en .
+
+soap:noneRole a soap:SoapRole ;
+    rdfs:label "http://www.w3.org/2003/05/soap-envelope/role/none"@en .
+
+soap:hasRole a owl:ObjectProperty ;
+    rdfs:domain soap:SoapNode ;
+    rdfs:range soap:SoapRole ;
+    rdfs:label "has role"@en ;
+    skos:definition "Relates a SOAP node to a role it assumes."@en .
+
+# ---------------------------------------------------------------------------
+# Envelope infoset. Narrowing of element and attribute information items.
+# No owner axiom is false: each remains an abstract description.
+# ---------------------------------------------------------------------------
+
+soap:Envelope a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf infoset:ElementInformationItem ,
+        [ a owl:Restriction ;
+          owl:onProperty soap:hasHeader ;
+          owl:maxQualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+          owl:onClass soap:Header ] ,
+        [ a owl:Restriction ;
+          owl:onProperty soap:hasBody ;
+          owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+          owl:onClass soap:Body ] ;
+    rdfs:label "SOAP envelope"@en ;
+    skos:definition "The element information item that is the document element of a SOAP message, with at most one header and exactly one body."@en ;
+    cov:clauseNumber "1-5-2-data-encapsulation-concepts" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. No owner axiom of an element information item is false of this class. It is not the markup element."@en .
+
+soap:Header a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf infoset:ElementInformationItem ;
+    rdfs:label "SOAP header"@en ;
+    skos:definition "The optional element information item that carries header blocks."@en ;
+    cov:clauseNumber "1-5-2-data-encapsulation-concepts" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+soap:Body a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf infoset:ElementInformationItem ;
+    rdfs:label "SOAP body"@en ;
+    skos:definition "The element information item that carries the body children of a message."@en ;
+    cov:clauseNumber "2-5-structure-and-interpretation-of-soap-bodies" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+soap:BodyChild a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf infoset:ElementInformationItem ;
+    rdfs:label "SOAP body child"@en ;
+    skos:definition "An element information item carried as a child of the body."@en ;
+    cov:clauseNumber "5-3-1-soap-body-child-element" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+soap:HeaderBlock a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf infoset:ElementInformationItem ;
+    rdfs:label "SOAP header block"@en ;
+    skos:definition "An element information item carried in the header and aimed at a role."@en ;
+    cov:clauseNumber "5-2-1-soap-header-block" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. A header-block type classifies these items and is not one of them."@en .
+
+soap:HeaderBlockType a owl:Class , gufo:Type ;
+    rdfs:subClassOf gufo:Type ;
+    gufo:categorizes soap:HeaderBlock ;
+    rdfs:label "header block type"@en ;
+    skos:definition "A higher-order type whose instances classify header blocks. The type is not a header block."@en ;
+    cov:clauseNumber "3-3-soap-modules" ;
+    rdfs:comment "Types, then gufo:Type. It categorizes soap:HeaderBlock. Each instance subclasses soap:HeaderBlock. There is no local classifies property."@en .
+
+soap:Fault a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf soap:BodyChild ;
+    rdfs:label "SOAP fault"@en ;
+    skos:definition "A body child that carries the code, reason, and optional node, role, and detail of a failure."@en ;
+    cov:clauseNumber "1-5-2-data-encapsulation-concepts" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The element is not the processing failure."@en .
+
+soap:FaultCodeElement a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf infoset:ElementInformationItem ;
+    rdfs:label "SOAP fault code element"@en ;
+    skos:definition "The element information item that holds the fault code and its nested subcodes."@en ;
+    cov:clauseNumber "5-4-6-soap-fault-codes" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The code value is not this element."@en .
+
+soap:FaultSubcode a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf infoset:ElementInformationItem ;
+    rdfs:label "SOAP fault subcode"@en ;
+    skos:definition "The element information item that nests a more specific code under a fault code."@en ;
+    cov:clauseNumber "5-4-1-2-soap-subcode-element" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+soap:FaultValue a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf infoset:ElementInformationItem ;
+    rdfs:label "SOAP fault value"@en ;
+    skos:definition "The element information item whose value is one fault code."@en ;
+    cov:clauseNumber "5-4-1-1-soap-value-element-with-code-parent" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+soap:FaultReason a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf infoset:ElementInformationItem ;
+    rdfs:label "SOAP fault reason"@en ;
+    skos:definition "The element information item that carries human-readable texts for a fault."@en ;
+    cov:clauseNumber "5-4-2-1-soap-text-element" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+soap:FaultText a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf infoset:ElementInformationItem ;
+    rdfs:label "SOAP fault text"@en ;
+    skos:definition "One language-specific text element inside a fault reason."@en ;
+    cov:clauseNumber "5-4-2-1-soap-text-element" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+soap:FaultNodeElement a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf infoset:ElementInformationItem ;
+    rdfs:label "SOAP fault node element"@en ;
+    skos:definition "The element information item that names the node which generated a fault."@en ;
+    cov:clauseNumber "5-4-3-soap-node-element" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The element is not the node."@en .
+
+soap:FaultRoleElement a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf infoset:ElementInformationItem ;
+    rdfs:label "SOAP fault role element"@en ;
+    skos:definition "The element information item that names the role in which the faulting node was acting."@en ;
+    cov:clauseNumber "5-4-4-soap-role-element" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+soap:FaultDetail a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf infoset:ElementInformationItem ;
+    rdfs:label "SOAP fault detail"@en ;
+    skos:definition "The element information item that carries application detail entries for a fault."@en ;
+    cov:clauseNumber "5-4-5-1-soap-detail-entry" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+soap:DetailEntry a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf infoset:ElementInformationItem ;
+    rdfs:label "SOAP detail entry"@en ;
+    skos:definition "An element information item carried in the fault detail."@en ;
+    cov:clauseNumber "5-4-5-1-soap-detail-entry" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+soap:UpgradeHeaderBlock a owl:Class , gufo:AbstractIndividualType , soap:HeaderBlockType ;
+    rdfs:subClassOf soap:HeaderBlock ;
+    rdfs:label "SOAP upgrade header block"@en ;
+    skos:definition "A header block that lists the envelope versions a node supports after a version mismatch."@en ;
+    cov:clauseNumber "5-4-7-1-soap-upgrade-header-block" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Also an instance of soap:HeaderBlockType, and a subclass of soap:HeaderBlock."@en .
+
+soap:SupportedEnvelope a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf infoset:ElementInformationItem ;
+    rdfs:label "supported envelope"@en ;
+    skos:definition "An element information item that names one envelope version a node supports."@en ;
+    cov:clauseNumber "5-4-7-2-soap-supportedenvelope-element" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+soap:NotUnderstoodHeaderBlock a owl:Class , gufo:AbstractIndividualType , soap:HeaderBlockType ;
+    rdfs:subClassOf soap:HeaderBlock ;
+    rdfs:label "SOAP NotUnderstood header block"@en ;
+    skos:definition "A header block that names a mandatory block the receiver did not understand."@en ;
+    cov:clauseNumber "5-4-8-1-soap-notunderstood-element" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Also an instance of soap:HeaderBlockType, and a subclass of soap:HeaderBlock."@en .
+
+soap:hasHeader a owl:ObjectProperty ;
+    rdfs:subPropertyOf infoset:hasChild ;
+    rdfs:domain soap:Envelope ;
+    rdfs:range soap:Header ;
+    rdfs:label "has header"@en ;
+    skos:definition "Relates an envelope to its header element information item."@en .
+
+soap:hasBody a owl:ObjectProperty ;
+    rdfs:subPropertyOf infoset:hasChild ;
+    rdfs:domain soap:Envelope ;
+    rdfs:range soap:Body ;
+    rdfs:label "has body"@en ;
+    skos:definition "Relates an envelope to its body element information item."@en .
+
+soap:hasHeaderBlock a owl:ObjectProperty ;
+    rdfs:subPropertyOf infoset:hasChild ;
+    rdfs:domain soap:Header ;
+    rdfs:range soap:HeaderBlock ;
+    rdfs:label "has header block"@en ;
+    skos:definition "Relates a header to one header block."@en .
+
+soap:hasBodyChild a owl:ObjectProperty ;
+    rdfs:subPropertyOf infoset:hasChild ;
+    rdfs:domain soap:Body ;
+    rdfs:range soap:BodyChild ;
+    rdfs:label "has body child"@en ;
+    skos:definition "Relates a body to one body child."@en .
+
+soap:targetsRole a owl:ObjectProperty ;
+    rdfs:domain soap:HeaderBlock ;
+    rdfs:range soap:SoapRole ;
+    rdfs:label "targets role"@en ;
+    skos:definition "Relates a header block to the role it is aimed at."@en .
+
+# ---------------------------------------------------------------------------
+# Attributes on the envelope infoset
+# ---------------------------------------------------------------------------
+
+soap:EncodingStyleAttribute a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf infoset:AttributeInformationItem ;
+    rdfs:label "SOAP encodingStyle attribute"@en ;
+    skos:definition "An attribute information item that lists the encoding identifiers in scope for an element."@en ;
+    cov:clauseNumber "5-1-1-soap-encodingstyle-attribute" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The list grammar is not a second class."@en .
+
+soap:RoleAttribute a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf infoset:AttributeInformationItem ;
+    rdfs:label "SOAP role attribute"@en ;
+    skos:definition "An attribute information item that carries the role a header block targets."@en ;
+    cov:clauseNumber "5-2-2-soap-role-attribute" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+soap:MustUnderstandAttribute a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf infoset:AttributeInformationItem ;
+    rdfs:label "SOAP mustUnderstand attribute"@en ;
+    skos:definition "An attribute information item that marks a header block as mandatory for its targeted role."@en ;
+    cov:clauseNumber "5-2-3-soap-mustunderstand-attribute" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The per-block check order is not a second class."@en .
+
+soap:RelayAttribute a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf infoset:AttributeInformationItem ;
+    rdfs:label "SOAP relay attribute"@en ;
+    skos:definition "An attribute information item that says whether a header block is forwarded when the receiver does not process it."@en ;
+    cov:clauseNumber "5-2-4-soap-relay-attribute" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+soap:QNameAttribute a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf infoset:AttributeInformationItem ;
+    rdfs:label "SOAP qname attribute"@en ;
+    skos:definition "An attribute information item that carries a qualified name on an upgrade or NotUnderstood block."@en ;
+    cov:clauseNumber "5-4-7-3-soap-qname-attribute" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+soap:lexicalBoolean a owl:DatatypeProperty ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( soap:MustUnderstandAttribute soap:RelayAttribute ) ] ;
+    rdfs:range xsd:boolean ;
+    rdfs:label "lexical boolean"@en ;
+    skos:definition "The boolean carried by a mustUnderstand or relay attribute information item."@en .
+
+soap:namesRole a owl:ObjectProperty ;
+    rdfs:domain soap:RoleAttribute ;
+    rdfs:range soap:SoapRole ;
+    rdfs:label "names role"@en ;
+    skos:definition "Relates a role attribute to the role value it carries."@en .
+
+# ---------------------------------------------------------------------------
+# Fault codes. The five SOAP codes are a closed set. Application codes are not.
+# ---------------------------------------------------------------------------
+
+soap:FaultCode a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith soap:FaultCodeElement ;
+    rdfs:label "fault code"@en ;
+    skos:definition "A qualified name used as the value of a fault. It is not the element that spells it."@en ;
+    cov:clauseNumber "5-4-6-soap-fault-codes" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+soap:StandardFaultCode a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf soap:FaultCode ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( soap:VersionMismatch soap:MustUnderstandCode soap:DataEncodingUnknown soap:SenderCode soap:ReceiverCode )
+    ] ;
+    rdfs:label "standard fault code"@en ;
+    skos:definition "One of the five fault codes this recommendation defines for the envelope namespace."@en ;
+    cov:clauseNumber "5-4-6-soap-fault-codes" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+soap:VersionMismatch a soap:StandardFaultCode ;
+    rdfs:label "VersionMismatch"@en ;
+    skos:definition "The code used when the envelope namespace is not the one this node handles."@en .
+
+soap:MustUnderstandCode a soap:StandardFaultCode ;
+    rdfs:label "MustUnderstand"@en ;
+    skos:definition "The code used when a mandatory header block was not understood."@en .
+
+soap:DataEncodingUnknown a soap:StandardFaultCode ;
+    rdfs:label "DataEncodingUnknown"@en ;
+    skos:definition "The code used when an encoding identifier in scope is not supported."@en .
+
+soap:SenderCode a soap:StandardFaultCode ;
+    rdfs:label "Sender"@en ;
+    skos:definition "The code used when the message was incorrectly formed or lacked required information."@en .
+
+soap:ReceiverCode a soap:StandardFaultCode ;
+    rdfs:label "Receiver"@en ;
+    skos:definition "The code used when the receiver failed for a reason that is not attributed to the sender."@en .
+
+soap:hasCodeValue a owl:ObjectProperty ;
+    rdfs:domain soap:FaultValue ;
+    rdfs:range soap:FaultCode ;
+    rdfs:label "has code value"@en ;
+    skos:definition "Relates a fault value element to the fault code it carries."@en .
+
+# ---------------------------------------------------------------------------
+# Features, modules, exchanges, bindings
+# ---------------------------------------------------------------------------
+
+soap:SoapFeature a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "SOAP feature"@en ;
+    skos:definition "A named extension contract, identified by a URI value, that a binding or a module can supply."@en ;
+    cov:clauseNumber "1-5-1-protocol-concepts" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. A feature is not the exchange that uses it."@en .
+
+soap:SoapModule a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "SOAP module"@en ;
+    skos:definition "A specification of the syntax and semantics of one or more header blocks."@en ;
+    cov:clauseNumber "3-3-soap-modules" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. A module is not a header block. Header block types are soap:HeaderBlockType."@en .
+
+soap:specifiesHeaderBlock a owl:ObjectProperty ;
+    rdfs:domain soap:SoapModule ;
+    rdfs:range soap:HeaderBlockType ;
+    rdfs:label "specifies header block"@en ;
+    skos:definition "Relates a module to a header block type it defines."@en .
+
+soap:MessageExchange a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "message exchange"@en ;
+    skos:definition "An event in which SOAP nodes exchange one message under a message exchange pattern."@en ;
+    cov:clauseNumber "3-2-soap-message-exchange-patterns-meps" ;
+    rdfs:comment "Particular: event. Stereotype: gufo:EventType."@en .
+
+soap:MessageExchangePattern a owl:Class , gufo:Type ;
+    rdfs:subClassOf gufo:Type ;
+    gufo:categorizes soap:MessageExchange ;
+    rdfs:label "message exchange pattern"@en ;
+    skos:definition "A higher-order type whose instances classify message exchanges. The pattern is not itself an exchange."@en ;
+    cov:clauseNumber "3-2-soap-message-exchange-patterns-meps" ;
+    rdfs:comment "Types, then gufo:Type. It categorizes soap:MessageExchange. Each instance subclasses soap:MessageExchange."@en .
+
+soap:MessageProcessing a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "message processing"@en ;
+    skos:definition "An event in which one SOAP node processes one received message."@en ;
+    cov:clauseNumber "2-6-processing-soap-messages" ;
+    rdfs:comment "Particular: event. Stereotype: gufo:EventType. The node is not this event."@en .
+
+soap:Relaying a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "relaying"@en ;
+    skos:definition "An event in which an intermediary forwards a message toward the next node."@en ;
+    cov:clauseNumber "2-7-1-relaying-soap-header-blocks" ;
+    rdfs:comment "Particular: event. Stereotype: gufo:EventType. The header rewrite is not stated as a class."@en .
+
+soap:performedBy a owl:ObjectProperty ;
+    rdfs:domain soap:MessageProcessing ;
+    rdfs:range soap:SoapNode ;
+    rdfs:label "performed by"@en ;
+    skos:definition "Relates a processing run to the node that performs it."@en .
+
+soap:ProtocolBinding a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    rdfs:label "protocol binding"@en ;
+    skos:definition "The rule-set for carrying a SOAP message in one underlying protocol."@en ;
+    cov:clauseNumber "4-2-binding-framework" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The binding is not the transmission event."@en .
+
+soap:RelayedInformationSet a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf infoset:InformationSet ;
+    rdfs:label "relayed information set"@en ;
+    skos:definition "The information set an intermediary forwards, after the blocks it must remove have been dropped."@en ;
+    cov:clauseNumber "2-7-2-1-relayed-infoset" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. No owner axiom of an information set is false of this class. The selection steps are not a second class."@en .
+
+[ a owl:AllDisjointClasses ;
+  owl:members (
+    soap:Envelope
+    soap:Header
+    soap:Body
+    soap:HeaderBlock
+    soap:Fault
+    soap:FaultCodeElement
+    soap:FaultSubcode
+    soap:FaultValue
+    soap:FaultReason
+    soap:FaultText
+    soap:FaultNodeElement
+    soap:FaultRoleElement
+    soap:FaultDetail
+    soap:DetailEntry
+    soap:SupportedEnvelope
+  )
+] .
+
+[ a owl:AllDisjointClasses ;
+  owl:members (
+    soap:EncodingStyleAttribute
+    soap:RoleAttribute
+    soap:MustUnderstandAttribute
+    soap:RelayAttribute
+    soap:QNameAttribute
+  )
+] .
+
+soap:Envelope owl:disjointWith infoset:CommentInformationItem , infoset:ProcessingInstructionInformationItem .
+soap:HeaderBlockType owl:disjointWith soap:HeaderBlock .
+soap:MessageExchangePattern owl:disjointWith soap:MessageExchange .
+soap:SoapNode owl:disjointWith soap:MessageExchange , soap:MessageProcessing , soap:UriValue .
+soap:Fault owl:disjointWith soap:ProcessingFailure .

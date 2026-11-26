@@ -1,0 +1,37 @@
+@prefix soap: <https://hiltonroscoe.com/ns/gufo/soap#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/soap#messaging-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/soap#> ;
+    dc:title "gUFO-SOAP 1.2 examples"@en ;
+    rdfs:comment "One envelope, one node, one exchange, one simple value, and one processing failure. No probe is asserted here."@en .
+
+soap:sampleEnvelope a soap:Envelope ;
+    soap:hasHeader soap:sampleHeader ;
+    soap:hasBody soap:sampleBody .
+
+soap:sampleHeader a soap:Header ;
+    soap:hasHeaderBlock soap:sampleBlock .
+
+soap:sampleBody a soap:Body .
+
+soap:sampleBlock a soap:HeaderBlock ;
+    soap:targetsRole soap:ultimateReceiverRole .
+
+soap:sampleNode a soap:SoapNode ;
+    soap:hasRole soap:ultimateReceiverRole .
+
+soap:sampleExchange a soap:RequestResponseExchange .
+
+soap:sampleSimple a soap:SimpleValue .
+
+soap:sampleProcessing a soap:MessageProcessing ;
+    soap:performedBy soap:sampleNode ;
+    gufo:broughtAbout soap:sampleFailure .
+
+soap:sampleFailure a soap:ProcessingFailure ;
+    markup:violationSubject soap:sampleNode .

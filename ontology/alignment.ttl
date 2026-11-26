@@ -1,0 +1,18 @@
+@prefix soap: <https://hiltonroscoe.com/ns/gufo/soap#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# The only alignment triple. markup:alignsWith is not redeclared.
+# This module does not import https://hiltonroscoe.com/ns/gufo/uri#.
+# The owner axiom that is false: uri:URI matches the generic URI syntax.
+# Section 6 of Part 1 allows a value in the envelope and encoding namespaces
+# to be relative or absolute. A relative value does not match that syntax.
+# soap:UriValue is not a subclass of uri:URI.
+
+<https://hiltonroscoe.com/ns/gufo/soap#alignment> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/soap#> ;
+    rdfs:label "SOAP alignment"@en ;
+    rdfs:comment "markup:alignsWith from soap:UriValue to uri:URI. The owner axiom that is false: uri:URI matches the generic URI syntax. A SOAP value may be relative, and a relative value does not match that syntax. Not a subclass. Not an import."@en .
+
+soap:UriValue markup:alignsWith <https://hiltonroscoe.com/ns/gufo/uri#URI> .

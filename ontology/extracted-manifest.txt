@@ -1,0 +1,558 @@
+FILE references/REC-soap12-mtom-20050125.html
+SECTIONS
+soap-message-transmission-optimization-mechanism		  SOAP Message Transmission Optimization Mechanism
+w3c-recommendation-25-january-2005	soap-message-transmission-optimization-mechanism	  W3C Recommendation 25 January 2005
+abstract	soap-message-transmission-optimization-mechanism	  Abstract
+status-of-this-document	soap-message-transmission-optimization-mechanism	  Status of this Document
+table-of-contents	soap-message-transmission-optimization-mechanism	  Table of Contents
+appendices	table-of-contents	  Appendices
+1-introduction	soap-message-transmission-optimization-mechanism	  1 Introduction
+1-1-notational-conventions	1-introduction	  1.1 Notational Conventions
+tabnsprefixes	1-introduction	  1.2 Relation to other specifications
+2-abstract-soap-transmission-optimization-feature	soap-message-transmission-optimization-mechanism	  2 Abstract SOAP Transmission Optimization Feature
+2-1-introduction	2-abstract-soap-transmission-optimization-feature	  2.1 Introduction
+2-2-abstract-soap-transmission-optimization-feature-name	2-abstract-soap-transmission-optimization-feature	  2.2 Abstract SOAP Transmission Optimization Feature Name
+2-3-abstract-soap-transmission-optimization-feature-processing	2-abstract-soap-transmission-optimization-feature	  2.3 Abstract SOAP Transmission Optimization Feature Processing
+2-3-1-sending-a-message	2-3-abstract-soap-transmission-optimization-feature-processing	  2.3.1 Sending a message
+2-3-2-receiving-a-message	2-3-abstract-soap-transmission-optimization-feature-processing	  2.3.2 Receiving a message
+2-3-3-intermediaries	2-3-abstract-soap-transmission-optimization-feature-processing	  2.3.3 Intermediaries
+2-3-4-binding-optimizations-at-intermediaries	2-3-abstract-soap-transmission-optimization-feature-processing	  2.3.4 Binding Optimizations at Intermediaries
+3-an-optimized-mime-multipart-related-serialization-of-soap-messages	soap-message-transmission-optimization-mechanism	  3 An Optimized MIME Multipart/Related Serialization of SOAP  Messages
+3-1-introduction	3-an-optimized-mime-multipart-related-serialization-of-soap-messages	  3.1 Introduction
+3-2-serialization-of-a-soap-message	3-an-optimized-mime-multipart-related-serialization-of-soap-messages	  3.2 Serialization of a SOAP message
+3-3-deserialization-of-a-soap-message	3-an-optimized-mime-multipart-related-serialization-of-soap-messages	  3.3 Deserialization of a SOAP message
+4-http-soap-transmission-optimization-feature	soap-message-transmission-optimization-mechanism	  4 HTTP SOAP Transmission Optimization Feature
+4-1-introduction	4-http-soap-transmission-optimization-feature	  4.1 Introduction
+4-2-http-soap-transmission-optimization-feature-name	4-http-soap-transmission-optimization-feature	  4.2 HTTP SOAP Transmission Optimization Feature Name
+4-3-implementation	4-http-soap-transmission-optimization-feature	  4.3 Implementation
+4-3-1-sending-a-soap-message	4-3-implementation	  4.3.1 Sending a SOAP message
+4-3-1-1-init	4-3-1-sending-a-soap-message	  4.3.1.1 Init
+tabreqstateinitfields	4-3-implementation	  4.3.2 Receiving a SOAP message
+a-references	soap-message-transmission-optimization-mechanism	  A References
+PASWA	soap-message-transmission-optimization-mechanism	  B Acknowledgements (Non-Normative)
+PRODUCTIONS
+PROVISIONS
+1-introduction	MAY	The feature does provide optional means by which binding implementations MAY choose to facilitate the efficient pass-through of optimized data contained within headers or bodies relayed by an intermediary (see 2.3.4 Binding Optimizations at Intermediaries ).
+1-1-notational-conventions	MUST	The keywords "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in RFC 2119 [RFC 2119] .
+2-1-introduction	MUST NOT	Consistent with the requirement that a SOAP binding transmit the Envelope Infoset intact, implementations of this feature MUST NOT substitute canonical for non-canonical representations, or make other changes to optimized element content.
+2-3-1-sending-a-message	MUST	To be optimized, the characters comprising the [children] of an element information item MUST be in the canonical form of xs:base64Binary (see [XML Schema Part 2: Datatypes Second Edition] 3.2.16 base64Binary ) and MUST NOT contain any whitespace characters, preceding, inline with or following the non-whitespace content.
+2-3-1-sending-a-message	MUST NOT	Because of the need to exactly preserve the characters in the transmitted Infoset, non-canonical representations MUST NOT be optimized by implementations of this feature.
+2-3-2-receiving-a-message	SHOULD	When receiving a SOAP message optimized using an implementation of the Abstract SOAP Transmission Optimization Feature, a SOAP node SHOULD generate a fault if it does not support the implementation used or the Abstract SOAP Transmission Optimization Feature.
+2-3-2-receiving-a-message	MUST	Upon reception of an optimized SOAP message, the receiving node MUST reconstruct an Envelope Infoset from the optimized SOAP message.
+2-3-2-receiving-a-message	MUST	Then, the receiving node MUST perform SOAP processing on the reconstructed Infoset (see [SOAP Version 1.2 Part 1: Messaging Framework] 2.
+2-3-2-receiving-a-message	MUST	In all cases, the received Infoset MUST be exactly the same as that transmitted by the sender.
+2-3-2-receiving-a-message	MAY	For example, a value sent in an optimized form (e.g., binary) MAY be made available in that form as well as in the base64 encoded character form.
+2-3-3-intermediaries	MUST	However a SOAP intermediary implementing the Abstract Transmission Optimization Feature MUST still follow the rules related to the usage of an implementation of the Abstract Transmission Optimization Feature when receiving the message (see 2.3.2 Receiving a message ) and those related to the usage of an implementation of the Abstract SOAP Transmission Optimization Feature when sending the message (see 2.3.1 Sending a message ).
+2-3-3-intermediaries	MUST	In particular, it MUST follow the rules for relaying SOAP messages (see [SOAP Version 1.2 Part 1: Messaging Framework] 2.7 Relaying SOAP Messages ).
+2-3-4-binding-optimizations-at-intermediaries	MAY	Nonetheless, the implementations of the receiving binding and the binding used to transmit the relayed message MAY cooperate to provide efficient relay.
+2-3-4-binding-optimizations-at-intermediaries	MAY	For example, if the inbound and outbound binding use the same representation for optimized binary, the implementations MAY cooperate to pass the optimized form directly from the inbound to the outbound binding.
+3-1-introduction	MUST	Any W3C recommendation-level version of XML is allowed for storing the XOP Infoset created from the SOAP envelope Infoset into the MIME Multipart/Related XOP Package, however, note that the SOAP envelope Infoset MUST be serializable as XML 1.0.
+3-2-serialization-of-a-soap-message	MUST	Specifically: The content-type of the outer package MUST be multipart/related.
+3-2-serialization-of-a-soap-message	MUST	The type parameter of the content-type header of the outer package MUST have a value of "application/xop+xml" (see [XML-binary Optimized Packaging] , 4.1 MIME Multipart/Related XOP Packages ).
+3-2-serialization-of-a-soap-message	MUST	The startinfo parameter of the content-type header of the outer package MUST specify a content-type for the root part of "application/soap+xml".
+3-2-serialization-of-a-soap-message	MUST	The content-type of the root part MUST be application/xop+xml (see [XML-binary Optimized Packaging] , 4.1 MIME Multipart/Related XOP Packages ).
+3-2-serialization-of-a-soap-message	MUST	The type parameter of the content-type header of the root part MUST specify a content-type of "application/soap+xml".
+4-3-1-1-init	MUST	HTTP Request Fields Field Value Content-Type header field multipart/related HTTP entity body SOAP message serialized as described in 3 An Optimized MIME Multipart/Related Serialization of SOAP Messages The XOP package is constructed as described in 3 An Optimized MIME Multipart/Related Serialization of SOAP Messages with the following restriction: The XOP Infoset MUST be serialized as application/xop+xml in the root part of the package per Section 5 of [XML-binary Optimized Packaging] .
+4-3-1-1-init	MUST	Each optimized Node MUST generate exactly one extracted binary part in the resulting package, i.e., extracted binary parts MUST NOT be referenced by more than one xop:Include in the SOAP message part.
+4-3-1-1-init	MUST	Each MIME part that is refered to by xop:Include MUST have a Content-Transfer-Encoding header field.
+4-3-1-1-init	MUST	Implementations of this binding MUST enforce the restriction that XOP is not to be used with Infosets that contain element information items of name xop:Include (see [XML-binary Optimized Packaging] 3.
+4-3-1-1-init	MUST	In any case where a SOAP envelope containing such an element information item is to be sent, the binding MUST do one of the following: Fall back to use the application/soap+xml media type or any other suitable media type, i.e., send the SOAP envelope without using the HTTP SOAP Transmission Optimization Feature.
+tabreqstateinitfields	MUST	If the media type of the HTTP message is "multipart/related" and the media type of the root part of the MIME Multipart/Related package is application/xop+xml , and the start-info parameter indicates a content type of "application/soap+xml" then the received SOAP message was transmitted using the HTTP SOAP Transmission Optimization Feature and MUST be processed accordingly.
+tabreqstateinitfields	MUST	The perturbations to [SOAP Version 1.2 Part 2: Adjuncts] 7.5.2 Behavior of Responding SOAP Node that result from use of the HTTP SOAP Transmission Optimization Feature are as follows: When making an abstraction of the request message available in http://www.w3.org/2003/05/soap/mep/InboundMessage , the HTTP Binding MUST reconstruct the SOAP Envelope Infoset as described in 3.3 Deserialization of a SOAP message .
+FILE references/REC-soap12-part1-20070427.html
+SECTIONS
+soap-version-1-2-part-1-messaging-framework-second-edition		SOAP Version 1.2 Part 1: Messaging Framework (Second Edition)
+w3c-recommendation-27-april-2007	soap-version-1-2-part-1-messaging-framework-second-edition	W3C Recommendation 27 April 2007
+abstract	soap-version-1-2-part-1-messaging-framework-second-edition	 Abstract 
+status-of-this-document	soap-version-1-2-part-1-messaging-framework-second-edition	 Status of this Document 
+short-table-of-contents	soap-version-1-2-part-1-messaging-framework-second-edition	 Short Table of Contents 
+table-of-contents	soap-version-1-2-part-1-messaging-framework-second-edition	 Table of Contents 
+appendices	table-of-contents	 Appendices 
+1-introduction	soap-version-1-2-part-1-messaging-framework-second-edition	  1. Introduction
+1-1-notational-conventions	1-introduction	  1.1 Notational Conventions
+1-2-conformance	1-introduction	  1.2 Conformance
+1-3-relation-to-other-specifications	1-introduction	  1.3 Relation to Other Specifications
+1-3-1-processing-requirements	1-3-relation-to-other-specifications	  1.3.1 Processing Requirements
+1-4-example-soap-message	1-introduction	  1.4 Example SOAP Message
+1-5-soap-terminology	1-introduction	  1.5 SOAP Terminology
+1-5-1-protocol-concepts	1-5-soap-terminology	  1.5.1 Protocol Concepts
+1-5-2-data-encapsulation-concepts	1-5-soap-terminology	  1.5.2 Data Encapsulation Concepts
+1-5-3-message-sender-and-receiver-concepts	1-5-soap-terminology	  1.5.3 Message Sender and Receiver Concepts
+2-soap-processing-model	soap-version-1-2-part-1-messaging-framework-second-edition	  2. SOAP Processing Model
+2-1-soap-nodes	2-soap-processing-model	  2.1 SOAP Nodes
+2-2-soap-roles-and-soap-nodes	2-soap-processing-model	  2.2 SOAP Roles and SOAP Nodes
+2-3-targeting-soap-header-blocks	2-soap-processing-model	  2.3 Targeting SOAP Header Blocks
+2-4-understanding-soap-header-blocks	2-soap-processing-model	  2.4 Understanding SOAP Header Blocks
+2-5-structure-and-interpretation-of-soap-bodies	2-soap-processing-model	  2.5 Structure and Interpretation of SOAP Bodies
+2-6-processing-soap-messages	2-soap-processing-model	  2.6 Processing SOAP Messages
+2-7-relaying-soap-messages	2-soap-processing-model	  2.7 Relaying SOAP Messages
+2-7-1-relaying-soap-header-blocks	2-7-relaying-soap-messages	  2.7.1 Relaying SOAP Header Blocks
+2-7-2-soap-forwarding-intermediaries	2-7-relaying-soap-messages	  2.7.2 SOAP Forwarding Intermediaries
+2-7-2-1-relayed-infoset	2-7-2-soap-forwarding-intermediaries	  2.7.2.1 Relayed Infoset
+2-7-3-soap-active-intermediaries	2-7-relaying-soap-messages	  2.7.3 SOAP Active Intermediaries
+2-8-soap-versioning-model	2-soap-processing-model	  2.8 SOAP Versioning Model
+3-soap-extensibility-model	soap-version-1-2-part-1-messaging-framework-second-edition	  3. SOAP Extensibility Model
+3-1-soap-features	3-soap-extensibility-model	  3.1 SOAP Features
+3-1-1-requirements-on-features	3-1-soap-features	  3.1.1 Requirements on Features
+3-2-soap-message-exchange-patterns-meps	3-soap-extensibility-model	  3.2 SOAP Message Exchange Patterns (MEPs)
+3-3-soap-modules	3-soap-extensibility-model	  3.3 SOAP Modules
+4-soap-protocol-binding-framework	soap-version-1-2-part-1-messaging-framework-second-edition	  4. SOAP Protocol Binding Framework
+4-1-goals-of-the-binding-framework	4-soap-protocol-binding-framework	  4.1 Goals of the Binding Framework
+4-2-binding-framework	4-soap-protocol-binding-framework	  4.2 Binding Framework
+5-soap-message-construct	soap-version-1-2-part-1-messaging-framework-second-edition	  5. SOAP Message Construct
+5-1-soap-envelope	5-soap-message-construct	  5.1 SOAP Envelope
+5-1-1-soap-encodingstyle-attribute	5-1-soap-envelope	  5.1.1 SOAP encodingStyle Attribute
+5-2-soap-header	5-soap-message-construct	  5.2 SOAP Header
+5-2-1-soap-header-block	5-2-soap-header	  5.2.1 SOAP header block
+5-2-2-soap-role-attribute	5-2-soap-header	  5.2.2 SOAP role Attribute
+5-2-3-soap-mustunderstand-attribute	5-2-soap-header	  5.2.3 SOAP mustUnderstand Attribute
+5-2-4-soap-relay-attribute	5-2-soap-header	  5.2.4 SOAP relay Attribute
+5-3-soap-body	5-soap-message-construct	  5.3 SOAP Body
+5-3-1-soap-body-child-element	5-3-soap-body	  5.3.1 SOAP Body child Element
+5-4-soap-fault	5-soap-message-construct	  5.4 SOAP Fault
+5-4-1-soap-code-element	5-4-soap-fault	  5.4.1 SOAP Code Element
+5-4-1-1-soap-value-element-with-code-parent	5-4-1-soap-code-element	  5.4.1.1 SOAP Value element (with Code parent)
+5-4-1-2-soap-subcode-element	5-4-1-soap-code-element	  5.4.1.2 SOAP Subcode element
+5-4-1-3-soap-value-element-with-subcode-parent	5-4-1-soap-code-element	  5.4.1.3 SOAP Value element (with Subcode parent)
+5-4-2-soap-reason-element	5-4-soap-fault	  5.4.2 SOAP Reason Element
+5-4-2-1-soap-text-element	5-4-2-soap-reason-element	  5.4.2.1 SOAP Text Element
+5-4-3-soap-node-element	5-4-soap-fault	  5.4.3 SOAP Node Element
+5-4-4-soap-role-element	5-4-soap-fault	  5.4.4 SOAP Role Element
+5-4-5-soap-detail-element	5-4-soap-fault	  5.4.5 SOAP Detail Element
+5-4-5-1-soap-detail-entry	5-4-5-soap-detail-element	  5.4.5.1 SOAP detail entry
+5-4-6-soap-fault-codes	5-4-soap-fault	  5.4.6 SOAP Fault Codes
+5-4-7-versionmismatch-faults	5-4-soap-fault	  5.4.7 VersionMismatch Faults
+5-4-7-1-soap-upgrade-header-block	5-4-7-versionmismatch-faults	  5.4.7.1 SOAP Upgrade Header Block
+5-4-7-2-soap-supportedenvelope-element	5-4-7-versionmismatch-faults	  5.4.7.2 SOAP SupportedEnvelope Element
+5-4-7-3-soap-qname-attribute	5-4-7-versionmismatch-faults	  5.4.7.3 SOAP QName Attribute
+5-4-7-4-versionmismatch-example	5-4-7-versionmismatch-faults	  5.4.7.4 VersionMismatch Example
+5-4-8-soap-mustunderstand-faults	5-4-soap-fault	  5.4.8 SOAP mustUnderstand Faults
+5-4-8-1-soap-notunderstood-element	5-4-8-soap-mustunderstand-faults	  5.4.8.1 SOAP NotUnderstood Element
+5-4-8-2-soap-qname-attribute	5-4-8-soap-mustunderstand-faults	  5.4.8.2 SOAP QName Attribute
+5-4-8-3-notunderstood-example	5-4-8-soap-mustunderstand-faults	  5.4.8.3 NotUnderstood Example
+6-use-of-uris-in-soap	soap-version-1-2-part-1-messaging-framework-second-edition	  6. Use of URIs in SOAP
+7-security-considerations	soap-version-1-2-part-1-messaging-framework-second-edition	  7. Security Considerations
+7-1-soap-nodes	7-security-considerations	  7.1 SOAP Nodes
+7-2-soap-intermediaries	7-security-considerations	  7.2 SOAP Intermediaries
+7-3-underlying-protocol-bindings	7-security-considerations	  7.3 Underlying Protocol Bindings
+7-3-1-binding-to-application-specific-protocols	7-3-underlying-protocol-bindings	  7.3.1 Binding to Application-Specific Protocols
+8-references	soap-version-1-2-part-1-messaging-framework-second-edition	  8. References
+8-1-normative-references	8-references	  8.1 Normative References
+RFC2732	8-references	  8.2 Informative References
+a-version-transition-from-soap-1-1-to-soap-version-1-2	soap-version-1-2-part-1-messaging-framework-second-edition	  A. Version Transition From SOAP/1.1 to SOAP Version 1.2
+b-acknowledgements-non-normative	soap-version-1-2-part-1-messaging-framework-second-edition	  B. Acknowledgements (Non-Normative)
+PRODUCTIONS
+PROVISIONS
+1-1-notational-conventions	MUST	The keywords "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in RFC 2119 [RFC 2119] .
+1-2-conformance	MUST	For an implementation to claim conformance with the SOAP Version 1.2 specification, it MUST correctly implement all mandatory ("MUST") requirements expressed in Part 1 of the SOAP Version 1.2 specification (this document) that pertain to the activity being performed.
+1-2-conformance	MAY	An implementation MAY implement any number of the Adjuncts specified in SOAP 1.2 Part 2 [SOAP Part 2] .
+1-2-conformance	MUST	The implementation of an Adjunct MUST implement all the pertinent mandatory requirements expressed in the specification of the Adjunct to claim conformance with the Adjunct.
+1-3-relation-to-other-specifications	MAY	While all SOAP message examples in this document are shown using XML 1.0 [XML 1.0] syntax, other representations MAY be used to transmit SOAP messages between nodes (see 4.
+1-3-relation-to-other-specifications	MUST	The values associated with element and attribute information items defined in this specification MUST be carried explicitly in the transmitted SOAP message except where stated otherwise (see 5.
+1-3-relation-to-other-specifications	MAY	Specifications for the processing of application-defined data carried in a SOAP message but not defined by this specification MAY call for additional validation of the SOAP message in conjunction with application-level processing.
+1-3-relation-to-other-specifications	SHOULD	The media type "application/soap+xml" SHOULD be used for XML 1.0 serializations of the SOAP message infoset (see SOAP 1.2 Part 2 [SOAP Part 2] , The "application/soap+xml" Media Type ).
+2-1-soap-nodes	MUST	A SOAP node receiving a SOAP message MUST perform processing according to the SOAP processing model as described in this section and in the remainder of this specification.
+2-2-soap-roles-and-soap-nodes	MUST	The roles assumed by a node MUST be invariant during the processing of an individual SOAP message.
+2-2-soap-roles-and-soap-nodes	MUST	Table 2: SOAP Roles defined by this specification Short-name Name Description next "http://www.w3.org/2003/05/soap-envelope/role/next" Each SOAP intermediary and the ultimate SOAP receiver MUST act in this role.
+2-2-soap-roles-and-soap-nodes	MUST NOT	none "http://www.w3.org/2003/05/soap-envelope/role/none" SOAP nodes MUST NOT act in this role.
+2-2-soap-roles-and-soap-nodes	MUST	ultimateReceiver "http://www.w3.org/2003/05/soap-envelope/role/ultimateReceiver" The ultimate receiver MUST act in this role.
+2-2-soap-roles-and-soap-nodes	MAY	In addition to the SOAP role names defined in Table 2 , other role names MAY be used as necessary to meet the needs of SOAP applications.
+2-2-soap-roles-and-soap-nodes	MAY	For example, SOAP roles MAY be named with a URI useable to route SOAP messages to an appropriate SOAP node.
+2-3-targeting-soap-header-blocks	MAY	A SOAP header block MAY carry a role attribute information item (see 5.2.2 SOAP role Attribute ) that is used to target the header block at SOAP nodes operating in the specified role.
+2-3-targeting-soap-header-blocks	MAY	Such SOAP header blocks MAY carry data that is required for processing of other SOAP header blocks.
+2-4-understanding-soap-header-blocks	MAY	A SOAP header block MAY carry a mustUnderstand attribute information item (see 5.2.3 SOAP mustUnderstand Attribute ).
+2-4-understanding-soap-header-blocks	MUST	Therefore, for every mandatory SOAP header block targeted to a node, that node MUST either process the header block or not process the SOAP message at all, and instead generate a fault (see 2.6 Processing SOAP Messages and 5.4 SOAP Fault ).
+2-5-structure-and-interpretation-of-soap-bodies	MUST	An ultimate SOAP receiver MUST correctly process the immediate children of the SOAP body (see 5.3 SOAP Body ).
+2-6-processing-soap-messages	MUST	Unless otherwise stated, processing of all generated SOAP messages, SOAP faults and application-level side effects MUST be semantically equivalent to performing the following steps separately, and in the order given.
+2-6-processing-soap-messages	MAY	The contents of the SOAP envelope, including any SOAP header blocks and the SOAP body, MAY be inspected in making such determination.
+2-6-processing-soap-messages	MUST NOT	If such a fault is generated, any further processing MUST NOT be done.
+2-6-processing-soap-messages	MUST NOT	Faults relating to the contents of the SOAP body MUST NOT be generated in this step.
+2-6-processing-soap-messages	MAY	A SOAP node MAY also choose to process non-mandatory SOAP header blocks targeted at it.
+2-6-processing-soap-messages	MUST	In all cases where a SOAP header block is processed, the SOAP node MUST understand the SOAP header block and MUST do such processing in a manner fully conformant with the specification for that header block.
+2-6-processing-soap-messages	MUST	An ultimate SOAP receiver MUST process the SOAP body, in a manner consistent with 2.5 Structure and Interpretation of SOAP Bodies .
+2-6-processing-soap-messages	MAY	SOAP message processing MAY result in the generation of a SOAP fault; more than one SOAP fault MUST NOT be generated when processing a SOAP message.
+2-6-processing-soap-messages	MUST	The selection of a fault need not be predicated on the application of the "MUST", "SHOULD" or "MAY" keywords to the generation of the fault, with the exception that if one or more of the prescribed faults is qualified with the "MUST" keyword, then any one fault from the set of possible faults MUST be generated.
+2-6-processing-soap-messages	MAY	SOAP nodes MAY make reference to any information in the SOAP envelope when processing a SOAP body or SOAP header block.
+2-6-processing-soap-messages	MAY	The processing of one or more SOAP header blocks MAY control or determine the order of processing for other SOAP header blocks and/or the SOAP body.
+2-6-processing-soap-messages	MAY	Header blocks MAY be processed in arbitrary order.
+2-6-processing-soap-messages	MAY	Header block processing MAY precede, MAY be interleaved with, or MAY follow processing of the SOAP body.
+2-7-1-relaying-soap-header-blocks	MAY	A SOAP header block MAY carry a relay attribute information item (see 5.2.4 SOAP relay Attribute ).
+2-7-2-soap-forwarding-intermediaries	MAY	The semantics of one or more SOAP header blocks in a SOAP message, or the SOAP MEP used, MAY require that the SOAP message be forwarded to another SOAP node on behalf of the initiator of the inbound SOAP message.
+2-7-2-soap-forwarding-intermediaries	MUST	Forwarding SOAP intermediaries MUST process the message according to the SOAP processing model defined in 2.6 Processing SOAP Messages .
+2-7-2-soap-forwarding-intermediaries	MUST	In addition, when generating a SOAP message for the purpose of forwarding, they MUST: Remove all processed SOAP header blocks.
+2-7-2-soap-forwarding-intermediaries	MUST	Forwarding SOAP intermediaries MUST also obey the specification for the SOAP forwarding features being used.
+2-7-2-soap-forwarding-intermediaries	MUST	The specification for each such a feature MUST describe the required semantics, including the rules describing how the forwarded message is constructed.
+2-7-2-soap-forwarding-intermediaries	MAY	Such rules MAY describe placement of inserted or reinserted SOAP header blocks.
+2-7-2-1-relayed-infoset	MUST	Unless overridden by the processing of SOAP features at an intermediary (see 2.7.2 SOAP Forwarding Intermediaries ), the following rules apply: All XML infoset properties of a message MUST be preserved, except as specified in rules 2 through 22.
+2-7-2-1-relayed-infoset	MAY	The element information item for a header block targeted at an intermediary MAY be removed, by that intermediary, from the [children] property of the SOAP Header element information item as detailed in 2.7.2 SOAP Forwarding Intermediaries .
+2-7-2-1-relayed-infoset	MAY	Element information items for additional header blocks MAY be added to the [children] property of the SOAP Header element information item as detailed in 2.7.2 SOAP Forwarding Intermediaries .
+2-7-2-1-relayed-infoset	MAY	In this case, a SOAP Header element information item MAY be added, as the first member of the [children] property of the SOAP Envelope element information item , if it is NOT already present.
+2-7-2-1-relayed-infoset	MAY	White space character information items MAY be removed from the [children] property of the SOAP Envelope element information item .
+2-7-2-1-relayed-infoset	MAY	White space character information items MAY be added to the [children] property of the SOAP Envelope element information item .
+2-7-2-1-relayed-infoset	MAY	White space character information items MAY be removed from the [children] property of the SOAP Header element information item .
+2-7-2-1-relayed-infoset	MAY	White space character information items MAY be added to the [children] property of the SOAP Header element information item .
+2-7-2-1-relayed-infoset	MAY	Comment information items MAY be added to the [children] property of the SOAP Envelope element information item .
+2-7-2-1-relayed-infoset	MAY	Comment information items MAY be removed from the [children] property of the SOAP Envelope element information item .
+2-7-2-1-relayed-infoset	MAY	Comment information items MAY be added to the [children] property of the SOAP Header element information item .
+2-7-2-1-relayed-infoset	MAY	Comment information items MAY be removed from the [children] property of the SOAP Header element information item .
+2-7-2-1-relayed-infoset	MAY	Attribute information items MAY be added to the [attributes] property of the SOAP Envelope element information item .
+2-7-2-1-relayed-infoset	MAY	Attribute information items MAY be added to the [attributes] property of the SOAP Header element information item .
+2-7-2-1-relayed-infoset	MAY	Attribute information items MAY be added to the [namespace attributes] property of the SOAP Envelope element information item .
+2-7-2-1-relayed-infoset	MAY	Attribute information items MAY be added to the [namespace attributes] property of the SOAP Header element information item .
+2-7-2-1-relayed-infoset	MAY	The [base URI] property of element information items MAY be changed or removed.
+2-7-2-1-relayed-infoset	MAY	The [character encoding scheme] property of the document information item MAY be changed or removed.
+2-7-2-1-relayed-infoset	MUST	All namespace information items in the [in-scope namespaces] of element information items MUST be preserved.
+2-7-2-1-relayed-infoset	MAY	Additional namespace information items MAY be added.
+2-8-soap-versioning-model	MAY	A SOAP node MAY support multiple envelope versions.
+2-8-soap-versioning-model	MUST	However, when processing a message, a SOAP node MUST use the semantics defined by the version of that message.
+2-8-soap-versioning-model	MUST	If a SOAP node receives a message whose version is not supported it MUST generate a fault (see 5.4 SOAP Fault ) with a Value of Code set to "env:VersionMismatch".
+2-8-soap-versioning-model	MUST	Any other malformation of the message construct MUST result in the generation of a fault with a Value of Code set to "env:Sender".
+3-1-soap-features	MUST NOT	SOAP Processing Model ) MUST NOT be overridden by binding specifications.
+3-1-1-requirements-on-features	MUST	The specification of a feature MUST include the following: A URI used to name the feature.
+3-2-soap-message-exchange-patterns-meps	MUST	The specification of a message exchange pattern MUST: As mandated by 3.1.1 Requirements on Features , provide a URI to name the MEP.
+3-2-soap-message-exchange-patterns-meps	MUST	MEPs are SOAP features, so an MEP specification MUST conform to the requirements for SOAP feature specifications (see 3.1.1 Requirements on Features ).
+3-2-soap-message-exchange-patterns-meps	MUST	An MEP specification MUST also include: Any requirements to generate additional messages (such as responses to requests in a request/response MEP).
+3-3-soap-modules	MUST	It: MUST identify itself with a URI.
+3-3-soap-modules	MUST	MUST declare the features provided by a module (see 3.1 SOAP Features ).
+3-3-soap-modules	MUST	MUST clearly and completely specify the content and semantics of the SOAP header blocks used to implement the behavior in question, including if appropriate any modifications to the SOAP processing model.
+3-3-soap-modules	MAY	SOAP Processing Model MAY utilize the property conventions defined in SOAP 1.2 Part 2 [SOAP Part 2] , section A Convention for Describing Features and Bindings , in describing the functionality that the module provides.
+3-3-soap-modules	MUST	If these conventions are followed, the module specification MUST clearly describe the relationship between the abstract properties and their representations in the SOAP envelope.
+3-3-soap-modules	MUST	MUST clearly specify any known interactions with or changes to the interpretation of the SOAP body.
+3-3-soap-modules	MUST	Furthermore, it MUST clearly specify any known interactions with or changes to the interpretation of other SOAP features and SOAP modules.
+4-2-binding-framework	MUST	A binding specification MUST enable one or more MEPs.
+4-2-binding-framework	MUST	In cases where multiple features are supported by a binding specification, the specifications for those features MUST provide any information necessary for their successful use in combination.
+4-2-binding-framework	MUST	Similarly, any dependencies of one feature on another (i.e., if successful use of one feature depends on use or non-use of another) MUST be specified.
+4-2-binding-framework	MAY	SOAP Message Construct provides that all SOAP envelopes are serializable using an XML 1.0 serialization, so XML 1.0 or later versions of XML MAY be used by bindings as the "on the wire" representation of the XML Infoset.
+4-2-binding-framework	MAY	A binding, if using an XML serialization of the XML infoset, MAY mandate that a particular character encoding or set of encodings be used.
+4-2-binding-framework	MAY	Bindings MAY provide for streaming when processing messages.
+4-2-binding-framework	MAY	That is, SOAP nodes MAY begin processing a received SOAP message as soon as the necessary information is available.
+4-2-binding-framework	MUST	Although streaming SOAP receivers will acquire such XML infosets incrementally, SOAP processing MUST yield results identical to those that would have been achieved if the entire SOAP envelope were available prior to the start of processing.
+4-2-binding-framework	MAY	Bindings MAY depend on state that is modeled as being outside of the SOAP message infoset (e.g., retry counts), and MAY transmit such information to adjacent nodes.
+5-soap-message-construct	MUST	A SOAP message Infoset consists of a document information item with exactly one member in its [children] property, which MUST be the SOAP Envelope element information item (see 5.1 SOAP Envelope ).
+5-soap-message-construct	MUST	The XML Infoset of a SOAP Message MUST correspond to an XML 1.0 serialization [XML 1.0] .
+5-soap-message-construct	MUST NOT	The XML infoset of a SOAP message MUST NOT contain a document type declaration information item .
+5-soap-message-construct	MUST NOT	SOAP messages sent by initial SOAP senders MUST NOT contain processing instruction information items .
+5-soap-message-construct	MUST NOT	SOAP intermediaries MUST NOT insert processing instruction information items in SOAP messages they relay.
+5-soap-message-construct	SHOULD	SOAP receivers receiving a SOAP message containing a processing instruction information item SHOULD generate a SOAP fault with the Value of Code set to "env:Sender".
+5-soap-message-construct	MAY	However, in the case where performance considerations make it impractical for an intermediary to detect processing instruction information items in a message to be relayed, the intermediary MAY leave such processing instruction information items unchanged in the relayed message.
+5-soap-message-construct	MUST	The character code of each such character information item MUST be amongst the white space characters as defined by XML 1.0 [XML 1.0] .
+5-soap-message-construct	MAY	Comment information items MAY appear as children and/or descendants of the [document element] element information item but not before or after that element information item .
+5-1-1-soap-encodingstyle-attribute	MAY	The encodingStyle attribute information item MAY appear on the following: A SOAP header block (see 5.2.1 SOAP header block ).
+5-1-1-soap-encodingstyle-attribute	MUST NOT	The encodingStyle attribute information item MUST NOT appear on any element other than above in a SOAP message infoset.
+5-2-1-soap-header-block	MUST	Each SOAP header block element information item : MUST have a [namespace name] property which has a value; that is, the name of the element MUST be namespace-qualified.
+5-2-1-soap-header-block	MAY	MAY have any number of character information item children.
+5-2-1-soap-header-block	MAY	MAY have any number of element information item children.
+5-2-1-soap-header-block	MAY	Such element information items MAY be namespace-qualified.
+5-2-1-soap-header-block	MAY	MAY have zero or more attribute information items in its [attributes] property.
+5-2-1-soap-header-block	MAY	Among these MAY be any or all of the following, which have special significance for SOAP processing: encodingStyle attribute information item (see 5.1.1 SOAP encodingStyle Attribute ).
+5-2-2-soap-role-attribute	SHOULD NOT	SOAP senders SHOULD NOT generate, but SOAP receivers MUST accept, the SOAP role attribute information item with a value of "http://www.w3.org/2003/05/soap-envelope/role/ultimateReceiver".
+5-2-2-soap-role-attribute	MAY	If relaying the message, a SOAP intermediary MAY omit a SOAP role attribute information item if its value is "http://www.w3.org/2003/05/soap-envelope/role/ultimateReceiver" (see 2.7 Relaying SOAP Messages ).
+5-2-2-soap-role-attribute	SHOULD	A SOAP sender generating a SOAP message SHOULD use the role attribute information item only on SOAP header blocks.
+5-2-2-soap-role-attribute	MUST	A SOAP receiver MUST ignore this attribute information item if it appears on descendants of a SOAP header block or on a SOAP body child element information item (or its descendents).
+5-2-3-soap-mustunderstand-attribute	SHOULD NOT	SOAP senders SHOULD NOT generate, but SOAP receivers MUST accept, the SOAP mustUnderstand attribute information item with a value of "false" or "0".
+5-2-3-soap-mustunderstand-attribute	SHOULD	If generating a SOAP mustUnderstand attribute information item , a SOAP sender SHOULD use the canonical representation "true" of the attribute value (see XML Schema [XML Schema Part 2] ).
+5-2-3-soap-mustunderstand-attribute	MUST	A SOAP receiver MUST accept any valid lexical representation of the attribute value.
+5-2-3-soap-mustunderstand-attribute	MAY	If relaying the message, a SOAP intermediary MAY substitute "true" for the value "1", or "false" for "0".
+5-2-3-soap-mustunderstand-attribute	MAY	In addition, a SOAP intermediary MAY omit a SOAP mustUnderstand attribute information item if its value is "false" (see 2.7 Relaying SOAP Messages ).
+5-2-3-soap-mustunderstand-attribute	SHOULD	A SOAP sender generating a SOAP message SHOULD use the mustUnderstand attribute information item only on SOAP header blocks.
+5-2-3-soap-mustunderstand-attribute	MUST	A SOAP receiver MUST ignore this attribute information item if it appears on descendants of a SOAP header block or on a SOAP body child element information item (or its descendents).
+5-2-4-soap-relay-attribute	SHOULD NOT	SOAP senders SHOULD NOT generate, but SOAP receivers MUST accept, the SOAP relay attribute information item with a value of "false" or "0".
+5-2-4-soap-relay-attribute	SHOULD	If generating a SOAP relay attribute information item , a SOAP sender SHOULD use the canonical representation "true" of the attribute value (see XML Schema [XML Schema Part 2] ).
+5-2-4-soap-relay-attribute	MUST	A SOAP receiver MUST accept any valid lexical representation of the attribute value.
+5-2-4-soap-relay-attribute	MAY	If relaying the message, a SOAP intermediary MAY substitute "true" for the value "1", or "false" for "0".
+5-2-4-soap-relay-attribute	MAY	In addition, a SOAP intermediary MAY omit a SOAP relay attribute information item if its value is "false" (see 2.7 Relaying SOAP Messages ).
+5-2-4-soap-relay-attribute	SHOULD	A SOAP sender generating a SOAP message SHOULD use the relay attribute information item only on SOAP header blocks.
+5-2-4-soap-relay-attribute	MUST	A SOAP receiver MUST ignore this attribute information item if it appears on descendants of a SOAP header block or on a SOAP body child element information item (or its descendents).
+5-3-soap-body	MAY	The Body element information item MAY have any number of character information item children.
+5-3-soap-body	MUST	The character code of such character information items MUST be amongst the white space characters as defined by XML 1.0 [XML 1.0] .
+5-3-1-soap-body-child-element	SHOULD	All child element information items of the SOAP Body element information item : SHOULD have a [namespace name] property which has a value; that is, the name of the element SHOULD be namespace-qualified.
+5-3-1-soap-body-child-element	MAY	MAY have any number of character information item children.
+5-3-1-soap-body-child-element	MAY	MAY have any number of element information item children.
+5-3-1-soap-body-child-element	MAY	Such element information items MAY be namespace-qualified.
+5-3-1-soap-body-child-element	MAY	MAY have zero or more attribute information items in its [attributes] property.
+5-3-1-soap-body-child-element	MAY	Among these MAY be the following, which has special significance for SOAP processing: encodingStyle attribute information item (see 5.1.1 SOAP encodingStyle Attribute ).
+5-4-soap-fault	MUST	To be recognized as carrying SOAP error information, a SOAP message MUST contain a single SOAP Fault element information item as the only child element information item of the SOAP Body .
+5-4-soap-fault	MUST NOT	When generating a fault, SOAP senders MUST NOT include additional element information items in the SOAP Body .
+5-4-soap-fault	MAY	A SOAP Fault element information item MAY appear within a SOAP header block, or as a descendant of a child element information item of the SOAP Body ; in such cases, the element has no SOAP-defined semantics.
+5-4-2-soap-reason-element	SHOULD	Each child Text element information item SHOULD have a different value for its xml:lang attribute information item .
+5-4-2-1-soap-text-element	SHOULD	The type of the Text element information item is env:reasontext This element information item is similar to the 'Reason-Phrase' defined by HTTP [RFC 2616] and SHOULD provide information explaining the nature of the fault.
+5-4-3-soap-node-element	MUST	SOAP nodes that do not act as the ultimate SOAP receiver MUST include this element information item .
+5-4-3-soap-node-element	MAY	An ultimate SOAP receiver MAY include this element information item to indicate explicitly that it generated the fault.
+5-4-4-soap-role-element	MUST	The value of the Role element information item MUST be one of the roles assumed by the node during processing of the message (see 2.2 SOAP Roles and SOAP Nodes ).
+5-4-5-soap-detail-element	MAY	The Detail element information item MAY have any number of character information item children.
+5-4-5-soap-detail-element	MUST	The character code of each such character information item MUST be amongst the white space characters as defined by XML 1.0 [XML 1.0] .
+5-4-5-soap-detail-element	MAY	The Detail element information item MAY be present in a SOAP fault in which case it carries additional information relative to the SOAP fault codes describing the fault (see 5.4.6 SOAP Fault Codes ).
+5-4-5-1-soap-detail-entry	MAY	Each detail entry: MAY have a [namespace name] property which has a value; that is, the name of the element MAY be namespace-qualified.
+5-4-5-1-soap-detail-entry	MAY	MAY have any number of element information item children.
+5-4-5-1-soap-detail-entry	MAY	MAY have any number of character information item children.
+5-4-5-1-soap-detail-entry	MAY	MAY have zero or more attribute information items in its [attributes] property.
+5-4-5-1-soap-detail-entry	MAY	Among these MAY be the following, which has special significance for SOAP processing: encodingStyle attribute information item (see 5.1.1 SOAP encodingStyle Attribute ).
+5-4-6-soap-fault-codes	MAY	Additional fault subcodes MAY be created for use by applications or features.
+5-4-6-soap-fault-codes	MUST	A SOAP node MUST understand all SOAP fault codes in a SOAP fault message in order to be able to interpret the Detail element information item in a SOAP fault.
+5-4-7-versionmismatch-faults	SHOULD	When a SOAP node generates a fault with a Value of Code set to "env:VersionMismatch", it SHOULD provide an Upgrade SOAP header block in the generated fault message.
+5-4-7-1-soap-upgrade-header-block	MUST NOT	The Upgrade element information item MUST NOT have an encodingStyle attribute information item .
+5-4-8-soap-mustunderstand-faults	SHOULD	When a SOAP node generates a fault with a Value of Code set to "env:MustUnderstand", it SHOULD provide NotUnderstood SOAP header blocks in the generated fault message.
+5-4-8-soap-mustunderstand-faults	MAY	A SOAP node MAY generate a SOAP fault for any one or more SOAP header blocks that were not understood in a SOAP message.
+5-4-8-1-soap-notunderstood-element	MUST NOT	The NotUnderstood element information item MUST NOT have an encodingStyle attribute information item .
+6-use-of-uris-in-soap	MUST	Where this specification calls for a URI, the string supplied MUST conform to the URI syntax as described by RFC 3986 [RFC 3986] .
+6-use-of-uris-in-soap	RECOMMENDED	Although this section only applies to URIs directly used by information items defined by this specification, it is RECOMMENDED that application-defined data carried within a SOAP envelope use the same mechanisms and guidelines defined here for handling URIs.
+6-use-of-uris-in-soap	MAY	The underlying protocol binding MAY define a base URI which can act as the base URI for the SOAP envelope (see 4.
+6-use-of-uris-in-soap	RECOMMENDED	However, because of inconsistencies with respect to URI equivalence rules in many current URI parsers, it is RECOMMENDED that SOAP senders do not rely on any special equivalence rules in SOAP receivers in order to determine equivalence between URI values used in a SOAP message.
+6-use-of-uris-in-soap	SHOULD	The use of IP addresses in URIs SHOULD be avoided whenever possible (see RFC 1900 [RFC 1900] ).
+6-use-of-uris-in-soap	SHOULD	However, when used, the literal format for IPv6 addresses in URIs as described by RFC 3986 [RFC 3986] SHOULD be supported.
+6-use-of-uris-in-soap	MUST	Any SOAP node MUST be able to handle the length of any URI that it publishes and both SOAP senders and SOAP receivers SHOULD be able to deal with URIs of at least 2048 characters in length.
+7-3-underlying-protocol-bindings	MUST	The effects on security of not implementing a MUST or SHOULD, or doing something the specification says MUST NOT or SHOULD NOT be done can be very subtle.
+7-3-1-binding-to-application-specific-protocols	MAY	SOAP bindings to such protocols MAY use the same endpoint identification (e.g., TCP port number) as the underlying protocol, in order to reuse the existing infrastructure associated with that protocol.
+7-3-1-binding-to-application-specific-protocols	SHOULD	As a result, binding definitions for underlying protocols with well-known default ports or application profiles SHOULD document potential interactions with commonly deployed infrastructure at those default ports or in conformance with default application profiles.
+7-3-1-binding-to-application-specific-protocols	SHOULD	Binding definitions SHOULD also illustrate the use of the binding on a non-default port as a means of avoiding unintended interaction with such services.
+a-version-transition-from-soap-1-1-to-soap-version-1-2	MUST	If a SOAP node supports versioning from SOAP 1.1 to SOAP 1.2, then the SOAP node MUST implement the rules described in this appendix.
+a-version-transition-from-soap-1-1-to-soap-version-1-2	MAY	A SOAP Version 1.2 node receiving a SOAP/1.1 message either: MAY process the message as a SOAP/1.1 message (if supported), or MUST generate a version mismatch SOAP fault based on a SOAP/1.1 message construct following SOAP/1.1 semantics using a SOAP/1.1 binding to the underlying protocol (see SOAP 1.1 [SOAP 1.1] ).
+a-version-transition-from-soap-1-1-to-soap-version-1-2	SHOULD	The SOAP fault SHOULD include an Upgrade SOAP header block as defined in this specification (see 5.4.7 VersionMismatch Faults ) indicating support for SOAP Version 1.2.
+FILE references/REC-soap12-part2-20070427.html
+SECTIONS
+soap-version-1-2-part-2-adjuncts-second-edition		SOAP Version 1.2 Part 2: Adjuncts (Second Edition)
+w3c-recommendation-27-april-2007	soap-version-1-2-part-2-adjuncts-second-edition	W3C Recommendation 27 April 2007
+abstract	soap-version-1-2-part-2-adjuncts-second-edition	 Abstract 
+status-of-this-document	soap-version-1-2-part-2-adjuncts-second-edition	 Status of this Document 
+short-table-of-contents	soap-version-1-2-part-2-adjuncts-second-edition	 Short Table of Contents 
+table-of-contents	soap-version-1-2-part-2-adjuncts-second-edition	 Table of Contents 
+appendices	table-of-contents	 Appendices 
+1-introduction	soap-version-1-2-part-2-adjuncts-second-edition	  1. Introduction
+1-1-notational-conventions	1-introduction	  1.1 Notational Conventions
+2-soap-data-model	soap-version-1-2-part-2-adjuncts-second-edition	  2. SOAP Data Model
+2-1-graph-edges	2-soap-data-model	  2.1 Graph Edges
+2-1-1-edge-labels	2-1-graph-edges	  2.1.1 Edge labels
+2-2-graph-nodes	2-soap-data-model	  2.2 Graph Nodes
+2-2-1-single-and-multi-reference-nodes	2-2-graph-nodes	  2.2.1 Single and Multi Reference Nodes
+2-3-values	2-soap-data-model	  2.3 Values
+3-soap-encoding	soap-version-1-2-part-2-adjuncts-second-edition	  3. SOAP Encoding
+3-1-mapping-between-xml-and-the-soap-data-model	3-soap-encoding	  3.1 Mapping between XML and the SOAP Data Model
+3-1-1-encoding-graph-edges-and-nodes	3-1-mapping-between-xml-and-the-soap-data-model	  3.1.1 Encoding Graph Edges and Nodes
+3-1-2-encoding-simple-values	3-1-mapping-between-xml-and-the-soap-data-model	  3.1.2 Encoding Simple Values
+3-1-3-encoding-compound-values	3-1-mapping-between-xml-and-the-soap-data-model	  3.1.3 Encoding Compound Values
+3-1-4-computing-the-type-name-property	3-1-mapping-between-xml-and-the-soap-data-model	  3.1.4 Computing the Type Name Property
+3-1-4-1-itemtype-attribute-information-item	3-1-4-computing-the-type-name-property	  3.1.4.1 itemType Attribute Information Item
+3-1-5-unique-identifiers	3-1-mapping-between-xml-and-the-soap-data-model	  3.1.5 Unique identifiers
+3-1-5-1-id-attribute-information-item	3-1-5-unique-identifiers	  3.1.5.1 id Attribute Information Item
+3-1-5-2-ref-attribute-information-item	3-1-5-unique-identifiers	  3.1.5.2 ref Attribute Information Item
+3-1-5-3-constraints-on-id-and-ref-attribute-information-items	3-1-5-unique-identifiers	  3.1.5.3 Constraints on id and ref Attribute Information     Items
+3-1-6-arraysize-attribute-information-item	3-1-mapping-between-xml-and-the-soap-data-model	  3.1.6 arraySize Attribute Information Item
+section	3-1-6-arraysize-attribute-information-item	
+3-1-7-nodetype-attribute-information-item	3-1-mapping-between-xml-and-the-soap-data-model	  3.1.7 nodeType Attribute Information Item
+3-2-decoding-faults	3-soap-encoding	  3.2 Decoding Faults
+4-soap-rpc-representation	soap-version-1-2-part-2-adjuncts-second-edition	  4. SOAP RPC Representation
+4-1-use-of-rpc-on-the-world-wide-web	4-soap-rpc-representation	  4.1 Use of RPC on the World Wide Web
+4-1-1-identification-of-rpc-resources	4-1-use-of-rpc-on-the-world-wide-web	  4.1.1 Identification of RPC Resources
+4-1-2-distinguishing-resource-retrievals-from-other-rpcs	4-1-use-of-rpc-on-the-world-wide-web	  4.1.2 Distinguishing Resource Retrievals from other RPCs
+4-2-rpc-and-soap-body	4-soap-rpc-representation	  4.2 RPC and SOAP Body
+4-2-1-rpc-invocation	4-2-rpc-and-soap-body	  4.2.1 RPC Invocation
+4-2-2-rpc-response	4-2-rpc-and-soap-body	  4.2.2 RPC Response
+4-2-3-soap-encoding-restriction	4-2-rpc-and-soap-body	  4.2.3 SOAP Encoding Restriction
+4-3-rpc-and-soap-header	4-soap-rpc-representation	  4.3 RPC and SOAP Header
+4-4-rpc-faults	4-soap-rpc-representation	  4.4 RPC Faults
+5-a-convention-for-describing-features-and-bindings	soap-version-1-2-part-2-adjuncts-second-edition	  5. A Convention for Describing Features and Bindings
+5-1-model-and-properties	5-a-convention-for-describing-features-and-bindings	  5.1 Model and Properties
+5-1-1-properties	5-1-model-and-properties	  5.1.1 Properties
+5-1-2-property-scope	5-1-model-and-properties	  5.1.2 Property Scope
+5-1-2-1-message-exchange-context	5-1-2-property-scope	  5.1.2.1 Message Exchange Context
+5-1-2-2-environment-context	5-1-2-property-scope	  5.1.2.2 Environment Context
+5-1-3-properties-and-features	5-1-model-and-properties	  5.1.3 Properties and Features
+6-soap-supplied-message-exchange-patterns-and-features	soap-version-1-2-part-2-adjuncts-second-edition	  6. SOAP-Supplied Message Exchange Patterns and Features
+6-1-property-conventions-for-soap-message-exchange-patterns	6-soap-supplied-message-exchange-patterns-and-features	  6.1 Property Conventions for SOAP Message Exchange Patterns
+6-2-soap-request-response-message-exchange-pattern	6-soap-supplied-message-exchange-patterns-and-features	  6.2 SOAP Request-Response Message Exchange Pattern
+6-2-1-soap-feature-name	6-2-soap-request-response-message-exchange-pattern	  6.2.1 SOAP Feature Name
+6-2-2-description	6-2-soap-request-response-message-exchange-pattern	  6.2.2 Description
+6-2-3-state-machine-description	6-2-soap-request-response-message-exchange-pattern	  6.2.3 State Machine Description
+6-2-4-fault-handling	6-2-soap-request-response-message-exchange-pattern	  6.2.4 Fault Handling
+6-3-soap-response-message-exchange-pattern	6-soap-supplied-message-exchange-patterns-and-features	  6.3 SOAP Response Message Exchange Pattern
+6-3-1-soap-feature-name	6-3-soap-response-message-exchange-pattern	  6.3.1 SOAP Feature Name
+6-3-2-description	6-3-soap-response-message-exchange-pattern	  6.3.2 Description
+6-3-3-state-machine-description	6-3-soap-response-message-exchange-pattern	  6.3.3 State Machine Description
+6-3-4-fault-handling	6-3-soap-response-message-exchange-pattern	  6.3.4 Fault Handling
+6-4-soap-web-method-feature	6-soap-supplied-message-exchange-patterns-and-features	  6.4 SOAP Web Method Feature
+6-4-1-soap-feature-name	6-4-soap-web-method-feature	  6.4.1 SOAP Feature Name
+6-4-2-description	6-4-soap-web-method-feature	  6.4.2 Description
+6-4-3-soap-web-method-feature-state-machine	6-4-soap-web-method-feature	  6.4.3 SOAP Web Method Feature State Machine 
+6-5-soap-action-feature	6-soap-supplied-message-exchange-patterns-and-features	  6.5 SOAP Action Feature
+6-5-1-soap-feature-name	6-5-soap-action-feature	  6.5.1 SOAP Feature Name
+6-5-2-description	6-5-soap-action-feature	  6.5.2 Description
+6-5-3-soap-action-feature-state-machine	6-5-soap-action-feature	  6.5.3 SOAP Action Feature State Machine 
+7-soap-http-binding	soap-version-1-2-part-2-adjuncts-second-edition	  7. SOAP HTTP Binding
+7-1-introduction	7-soap-http-binding	  7.1 Introduction
+7-1-1-optionality	7-1-introduction	  7.1.1 Optionality
+7-1-2-use-of-http	7-1-introduction	  7.1.2 Use of HTTP
+7-1-3-interoperability-with-non-soap-http-implementations	7-1-introduction	  7.1.3 Interoperability with non-SOAP HTTP Implementations
+7-1-4-http-media-type	7-1-introduction	  7.1.4 HTTP Media-Type
+7-2-binding-name	7-soap-http-binding	  7.2 Binding Name
+7-3-supported-message-exchange-patterns	7-soap-http-binding	  7.3 Supported Message Exchange Patterns
+7-4-supported-features	7-soap-http-binding	  7.4 Supported Features
+7-5-mep-operation	7-soap-http-binding	  7.5 MEP Operation
+7-5-1-behavior-of-requesting-soap-node	7-5-mep-operation	  7.5.1 Behavior of Requesting SOAP Node
+7-5-1-1-init	7-5-1-behavior-of-requesting-soap-node	  7.5.1.1 Init
+7-5-1-2-requesting	7-5-1-behavior-of-requesting-soap-node	  7.5.1.2 Requesting
+7-5-1-3-sending-receiving	7-5-1-behavior-of-requesting-soap-node	  7.5.1.3 Sending+Receiving
+7-5-1-4-receiving	7-5-1-behavior-of-requesting-soap-node	  7.5.1.4 Receiving
+7-5-1-5-success-and-fail	7-5-1-behavior-of-requesting-soap-node	  7.5.1.5 Success and Fail
+7-5-2-behavior-of-responding-soap-node	7-5-mep-operation	  7.5.2 Behavior of Responding SOAP Node
+7-5-2-1-init	7-5-2-behavior-of-responding-soap-node	  7.5.2.1 Init
+7-5-2-2-receiving	7-5-2-behavior-of-responding-soap-node	  7.5.2.2 Receiving
+7-5-2-3-receiving-sending	7-5-2-behavior-of-responding-soap-node	  7.5.2.3 Receiving+Sending
+7-5-2-4-sending	7-5-2-behavior-of-responding-soap-node	  7.5.2.4 Sending
+7-5-2-5-success-and-fail	7-5-2-behavior-of-responding-soap-node	  7.5.2.5 Success and Fail
+7-6-security-considerations	7-soap-http-binding	  7.6 Security Considerations
+8-references	soap-version-1-2-part-2-adjuncts-second-edition	  8. References
+8-1-normative-references	8-references	  8.1 Normative References
+RFC2732	8-references	  8.2 Informative References
+a-the-application-soap-xml-media-type	soap-version-1-2-part-2-adjuncts-second-edition	  A. The "application/soap+xml" Media Type
+b-mapping-application-defined-names-to-xml-names	soap-version-1-2-part-2-adjuncts-second-edition	  B. Mapping Application-Defined Names to XML Names
+hex-digits	b-mapping-application-defined-names-to-xml-names	Hex Digits
+b-1-rules-for-mapping-application-defined-names-to-xml-names	b-mapping-application-defined-names-to-xml-names	  B.1 Rules for Mapping Application-Defined Names to XML Names
+b-2-examples	b-mapping-application-defined-names-to-xml-names	  B.2 Examples
+c-using-w3c-xml-schema-with-soap-encoding-non-normative	soap-version-1-2-part-2-adjuncts-second-edition	  C. Using W3C XML Schema with SOAP Encoding (Non-Normative)
+c-1-validating-using-the-minimum-schema	c-using-w3c-xml-schema-with-soap-encoding-non-normative	  C.1 Validating Using the Minimum Schema
+c-2-validating-using-the-soap-encoding-schema	c-using-w3c-xml-schema-with-soap-encoding-non-normative	  C.2 Validating Using the SOAP Encoding Schema
+c-3-validating-using-more-specific-schemas	c-using-w3c-xml-schema-with-soap-encoding-non-normative	  C.3 Validating Using More Specific Schemas
+d-acknowledgements-non-normative	soap-version-1-2-part-2-adjuncts-second-edition	  D. Acknowledgements (Non-Normative)
+PRODUCTIONS
+PROVISIONS
+1-introduction	MAY	Part 2 (this document) defines a set of adjuncts that MAY be used with the SOAP messaging framework: The SOAP Data Model represents application-defined data structures and values as a directed, edge-labeled graph of nodes (see 2.
+1-1-notational-conventions	MUST	The keywords "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in RFC 2119 [RFC 2119] .
+2-soap-data-model	OPTIONAL	SOAP RPC Representation ) is OPTIONAL.
+2-1-graph-edges	MAY	An edge MAY originate and terminate at the same graph node.
+2-1-graph-edges	MAY	An edge MAY have only an originating graph node, that is be outbound only.
+2-1-graph-edges	MAY	An edge MAY have only a terminating graph node, that is be inbound only.
+2-1-graph-edges	MAY	The outbound edges of a given graph node MAY be distinguished by label or by position.
+2-3-values	MUST	The outbound edges of a struct MUST be labeled with distinct names (see 2.1.1 Edge labels ).
+2-3-values	MUST NOT	The outbound edges of an array MUST NOT be labeled.
+3-soap-encoding	MAY	This encoding MAY be used to transmit data in SOAP header blocks and/or SOAP bodies.
+3-soap-encoding	MAY	Other data models, alternate encodings of the SOAP Data Model as well as unencoded data MAY also be used in SOAP messages (see SOAP 1.2 Part 1 [SOAP Part 1] , SOAP encodingStyle Attribute for specification of alternative encoding styles and see 4.
+3-soap-encoding	SHOULD	SOAP messages using this particular serialization SHOULD indicate that fact by using the SOAP encodingStyle attribute information item (see SOAP 1.2 Part 1 [SOAP Part 1] SOAP encodingStyle Attribute ).
+3-1-mapping-between-xml-and-the-soap-data-model	MUST	When serializing a graph for transmission inside a SOAP message, a representation that deserializes to the identical graph MUST be used; when multiple such representations are possible, any of them MAY be used.
+3-1-mapping-between-xml-and-the-soap-data-model	MUST	When receiving an encoded SOAP message, all representations MUST be accepted.
+3-1-1-encoding-graph-edges-and-nodes	MUST	In such cases the element information item represents both a graph edge and a graph node If the element information item representing the edge does have a ref attribute information item (see 3.1.5.2 ref Attribute Information Item ) among its attributes, then the value of that attribute information item MUST be identical to the value of exactly one id attribute information item ( see 3.1.5.1 id Attribute Information Item ) in the same envelope.
+3-1-1-encoding-graph-edges-and-nodes	MUST	That element information item MUST be in the scope of an encodingStyle attribute with a value of "http://www.w3.org/2003/05/soap-encoding" (see SOAP 1.2 Part 1 [SOAP Part 1] , SOAP encodingStyle Attribute ).
+3-1-2-encoding-simple-values	MAY	The element information item representing a simple value node MAY have among its attributes a 'nodeType' attribute information item (see 3.1.7 nodeType Attribute Information Item ).
+3-1-3-encoding-compound-values	MAY	The element information item representing a compound value node MAY have among its attributes a nodeType attribute information item (see 3.1.7 nodeType Attribute Information Item ).
+3-1-3-encoding-compound-values	MAY	The following rules apply to the encoding of a graph node that represents an "array": The element information item representing an array node MAY have among its attributes an itemType attribute information item (see 3.1.4.1 itemType Attribute Information Item ).
+3-1-3-encoding-compound-values	MAY	The element information item representing an array node MAY have among its attributes an arraySize attribute information item (see 3.1.6 arraySize Attribute Information Item ).
+3-1-4-computing-the-type-name-property	MAY	Such additional specifications MAY mandate validation using particular schema language, and MAY specify faults to be generated if validation fails.
+3-1-4-computing-the-type-name-property	MAY	Such additional specifications MAY specify augmentations to the deserialized graph based on information determined from such a validation.
+3-1-4-computing-the-type-name-property	MAY	Other XML based schema languages, data schemas and programmatic type systems MAY be used but only to the extent that they are compatible with the serialization described in this specification.
+3-1-5-3-constraints-on-id-and-ref-attribute-information-items	MUST	The value of a ref attribute information item MUST also be the value of exactly one id attribute information item .
+3-1-5-3-constraints-on-id-and-ref-attribute-information-items	MUST NOT	A ref attribute information item and an id attribute information item MUST NOT appear on the same element information item .
+3-1-6-arraysize-attribute-information-item	MUST	The value of the arraySize attribute information item MUST conform to the following EBNF grammar
+section	MAY	An asterisk MAY be used only in place of the first size to indicate a dimension of unspecified extent; asterisks MUST NOT appear in other positions in the list.
+3-1-7-nodetype-attribute-information-item	MUST	The value of the nodeType attribute information item MUST, if present, be one of the strings "simple" or "struct" or "array".
+3-2-decoding-faults	SHOULD	During deserialization a SOAP receiver: SHOULD generate an "env:Sender" SOAP fault with a subcode of enc:MissingID if the message contains a ref attribute information item but no corresponding id attribute information item (see 3.1.5.3 Constraints on id and ref Attribute Information Items ).
+3-2-decoding-faults	SHOULD	SHOULD generate an "env:Sender" SOAP fault with a subcode of enc:DuplicateID if the message contains two or more id attribute information item that have the same value.
+3-2-decoding-faults	MAY	MAY generate an "env:Sender" SOAP fault with a subcode of enc:UntypedValue if the type name property of an encoded graph node is unspecified.
+4-soap-rpc-representation	OPTIONAL	SOAP Data Model , use and implementation of the SOAP RPC Representation is OPTIONAL.
+4-soap-rpc-representation	MUST	The encoding thus specified MUST support the 2.
+4-soap-rpc-representation	SHOULD	Arguments used to identify Web resources SHOULD be distinguished from those representing data or control information (see 4.1.1 Identification of RPC Resources .) Values for properties as required by any features of the binding to be used.
+4-soap-rpc-representation	MAY	Use of the SOAP RPC Representation with other MEPs MAY be possible, but is beyond the scope of this specification.
+4-1-use-of-rpc-on-the-world-wide-web	SHOULD	The following guidelines SHOULD be followed when deploying SOAP RPC applications on the World Wide Web.
+4-2-1-rpc-invocation	SHOULD	Mapping Application-Defined Names to XML Names SHOULD be used to represent method names that are not legal XML names.
+4-2-1-rpc-invocation	SHOULD	Mapping Application-Defined Names to XML Names SHOULD be used to represent parameter names that are not legal XML names.
+4-2-1-rpc-invocation	MAY	Applications MAY process invocations with missing parameters but also MAY fail to process the invocation and return a fault.
+4-2-2-rpc-response	SHOULD	Mapping Application-Defined Names to XML Names SHOULD be used to represent parameter names that are not legal XML names.
+4-2-2-rpc-response	MUST	A non-void return value is represented as follows: There MUST be an outbound edge with a local name of result and a namespace name of "http://www.w3.org/2003/05/soap-rpc" which terminates in a terminal node The type of that terminal node is a xs:QName and its value is the name of the outbound edge which terminates in the actual return value.
+4-2-2-rpc-response	MUST NOT	If the return value of the procedure is void then an outbound edge with a local name of result and a namespace name of "http://www.w3.org/2003/05/soap-rpc" MUST NOT be present.
+4-2-2-rpc-response	MUST	If a protocol binding adds additional rules for fault expression, those MUST also be followed.
+4-2-3-soap-encoding-restriction	MUST	SOAP Encoding ) in conjunction with the RPC convention described here, the SOAP Body MUST contain only a single child element information item , that child being the serialized RPC invocation or response struct.
+4-3-rpc-and-soap-header	MAY	Additional information relevant to the encoding of an RPC invocation but not part of the formal procedure or method signature MAY be expressed in a SOAP envelope carrying an RPC invocation or response.
+4-3-rpc-and-soap-header	MUST	Such additional information MUST be expressed as SOAP header blocks.
+4-4-rpc-faults	SHOULD	Errors arising during RPC invocations are reported according to the following rules: A fault with a Value of Code set to "env:Receiver" SHOULD be generated when the receiver cannot handle the message because of some temporary condition, e.g.
+4-4-rpc-faults	SHOULD	A fault with a Value of Code set to "env:DataEncodingUnknown" SHOULD be generated when the arguments are encoded in a data encoding unknown to the receiver.
+4-4-rpc-faults	MAY	A fault with a Value of Code set to "env:Sender" and a Value of Subcode set to "rpc:ProcedureNotPresent" MAY be generated when the receiver does not support the procedure or method specified.
+4-4-rpc-faults	MUST	A fault with a Value of Code set to "env:Sender" and a Value of Subcode set to "rpc:BadArguments" MUST be generated when the receiver cannot parse the arguments or when there is a mismatch in number and/or type of the arguments between what the receiver expects and what was sent.
+4-4-rpc-faults	SHOULD	Other faults arising in an extension or from the application SHOULD be generated as described in SOAP 1.2 Part 1 [SOAP Part 1] SOAP Fault Codes .
+4-4-rpc-faults	MAY	Details of their use MAY be specified by an external document.
+5-1-1-properties	SHOULD	Where appropriate, property values SHOULD have an XML Schema [XML Schema Part 1] [XML Schema Part 2] type listed in the specification which introduces the property.
+6-2-2-description	MAY	The response message MAY contain a SOAP envelope, or else the response MUST be a binding-specific message indicating that the request has been received.
+6-2-2-description	MAY	Implementations MAY choose to support multiple ongoing requests (and associated response processing) at the same time.
+6-2-3-state-machine-description	MAY	NextState: "Success" Bindings that implement this MEP MAY provide for streaming of SOAP responses.
+6-2-3-state-machine-description	MAY	That is, responding SOAP nodes MAY begin transmission of a SOAP response while a SOAP request is still being received and processed.
+6-2-3-state-machine-description	MUST	When SOAP nodes implement bindings that support streaming, the following rules apply: All the rules in SOAP 1.2 Part 1 [SOAP Part 1] Binding Framework regarding streaming of individual SOAP messages MUST be obeyed for both request and response SOAP messages.
+6-2-3-state-machine-description	MUST	When using streaming SOAP bindings, requesting SOAP nodes MUST avoid deadlock by accepting and if necessary processing SOAP response information while the SOAP request is being transmitted.
+6-2-3-state-machine-description	MAY	Note: Depending on the implementation used and the size of the messages involved, this rule MAY require that SOAP applications stream application-level response processing in parallel with request generation.
+6-2-3-state-machine-description	MAY	A requesting SOAP node MAY enter the "Fail" state, and thus abort transmission of the outbound SOAP request, based on information contained in an incoming streamed SOAP response.
+6-3-2-description	MAY	Implementations MAY choose to support multiple ongoing requests (and associated response processing) at the same time.
+6-3-3-state-machine-description	MAY	This abstracts both SOAP Envelope Infoset (which MAY be null) and any other information structures that are transferred along with the envelope.
+6-3-3-state-machine-description	MAY	This abstracts both SOAP Envelope Infoset (which MAY be null) and any other information structures that are transferred along with the envelope.
+6-4-2-description	SHOULD	Bindings to HTTP or such other protocols SHOULD use the SOAP Web Method feature to give applications control over the Web methods to be used when sending a SOAP message.
+6-4-2-description	SHOULD	Bindings supporting this feature SHOULD use the appropriate embodiment of that method if provided by the underlying protocol; for example, the HTTP binding provided with this specification represents the "GET" Web method as an HTTP GET request, and the "POST" method as an HTTP POST request (see 7.
+6-4-2-description	SHOULD	Bindings supporting this feature SHOULD provide to the receiving node indication of the Web method used for transmission.
+6-4-2-description	MAY	The SOAP Web Method feature MAY be implemented by bindings to underlying transports that have no preferred embodiment of particular Web methods (e.g.
+6-4-2-description	SHOULD	Such bindings SHOULD provide to the receiving node indication of the Web method used for transmission, but need take no other action in support of the feature.
+6-4-3-soap-web-method-feature-state-machine	MAY	This feature MAY be used with other MEPs if and only if provided for in the specifications of those MEPs.
+6-4-3-soap-web-method-feature-state-machine	MUST	A node sending a request message MUST provide a value for the http://www.w3.org/2003/05/soap/features/web-method/Method property.
+6-4-3-soap-web-method-feature-state-machine	SHOULD	A protocol binding supporting this feature SHOULD set the value of the http://www.w3.org/2003/05/soap/features/web-method/Method property at the receiving node to match that provided by the sender; the means of transmission for the method property is binding-specific.
+6-4-3-soap-web-method-feature-state-machine	SHOULD	A responding node SHOULD respond in a manner consistent with the Web method requested (e.g.
+6-4-3-soap-web-method-feature-state-machine	SHOULD	a "GET" should result in retrieval of a representation of the identified resource) or SHOULD fault in an application-specific manner if the Web method cannot be supported.
+6-4-3-soap-web-method-feature-state-machine	MUST	Bindings implementing this feature MUST employ a Message Exchange Pattern with semantics that are compatible with the Web method selected.
+6-5-3-soap-action-feature-state-machine	MUST	The value of this property MUST be an absolute URI [RFC 3986] and MUST NOT be empty.
+6-5-3-soap-action-feature-state-machine	MUST	Table 14: Property definition for the SOAP Action feature Property Name Property Type http://www.w3.org/2003/05/soap/features/action/Action xsd:anyURI If the http://www.w3.org/2003/05/soap/features/action/Action property has a value at a SOAP sender utilizing a binding supporting this feature, the sender MUST use the property value as the value of the action parameter in the media type designator.
+6-5-3-soap-action-feature-state-machine	MUST	Conversely, if a value arrives in the action parameter of the media type designator at a SOAP receiver, the receiver MUST make that value available as the value of the http://www.w3.org/2003/05/soap/features/action/Action property.
+7-1-1-optionality	MAY	Note that other bindings of SOAP to HTTP MAY be written to provide support for SOAP Message exchange patterns other than 6.2 SOAP Request-Response Message Exchange Pattern or the 6.3 SOAP Response Message Exchange Pattern .
+7-1-1-optionality	MAY	Such alternate bindings MAY therefore make use of HTTP features and status codes not required for this binding.
+7-1-2-use-of-http	SHOULD	Implementations SHOULD thus use HTTP/1.1 [RFC 2616] (or later compatible versions that share the same major version number).
+7-1-2-use-of-http	MAY	Implementations MAY also be deployed using HTTP/1.0, although in this case certain optional binding features may not be provided.
+7-1-4-http-media-type	MUST	Conforming implementations of this binding: MUST be capable of sending and receiving messages serialized using media type "application/soap+xml" whose proper use and parameters are described in A.
+7-1-4-http-media-type	MAY	MAY send requests and responses using other media types providing that such media types provide for at least the transfer of SOAP XML Infoset.
+7-1-4-http-media-type	MAY	MAY, when sending requests, provide an HTTP Accept header field.
+7-1-4-http-media-type	SHOULD	This header field: SHOULD indicate an ability to accept at minimum "application/soap+xml".
+7-1-4-http-media-type	MAY	MAY additionally indicate willingness to accept other media types that satisfy 2 above.
+7-3-supported-message-exchange-patterns	MUST	An implementation of the SOAP HTTP Binding MUST support the following message exchange patterns (MEPs): "http://www.w3.org/2003/05/soap/mep/request-response/" (see 6.2 SOAP Request-Response Message Exchange Pattern ) "http://www.w3.org/2003/05/soap/mep/soap-response/" (see 6.3 SOAP Response Message Exchange Pattern )
+7-4-supported-features	MUST	An implementation of the SOAP HTTP Binding MUST support the following additional features: "http://www.w3.org/2003/05/soap/features/web-method/" (see 6.4 SOAP Web Method Feature ) "http://www.w3.org/2003/05/soap/features/action/" (see 6.5 SOAP Action Feature ) The possible values of http://www.w3.org/2003/05/soap/features/web-method/Method property are restricted in this HTTP binding according to the MEP in use (as present in http://www.w3.org/2003/05/soap/bindingFramework/ExchangeContext/ExchangePatternName ): Table 15: Possible values of the Web-Method Method property http://www.w3.org/2003/05/soap/bindingFramework/ExchangeContext/ExchangePatternName http://www.w3.org/2003/05/soap/features/web-method/Method "http://www.w3.org/2003/05/soap/mep/request-response/" "POST" "http://www.w3.org/2003/05/soap/mep/soap-response/" "GET" Note: Other SOAP Version 1.2 bindings to HTTP may permit other combinations of http://www.w3.org/2003/05/soap/bindingFramework/ExchangeContext/ExchangePatternName and http://www.w3.org/2003/05/soap/features/web-method/Method .
+7-5-1-behavior-of-requesting-soap-node	MUST	The overall flow of the behavior of a requesting SOAP node follows a state machine description consistent with either 6.2 SOAP Request-Response Message Exchange Pattern or 6.3 SOAP Response Message Exchange Pattern (differences are indicated as necessary.) This binding supports streaming and, as a result, requesting SOAP nodes MUST avoid deadlock by accepting and if necessary processing SOAP response information while the SOAP request is being transmitted (see 6.2.3 State Machine Description ).
+7-5-1-1-init	MAY	If the SOAP envelope infoset in the http://www.w3.org/2003/05/soap/mep/OutboundMessage property is null, then the Content-Type header field MAY be omitted.
+7-5-1-2-requesting	SHOULD	"Sending+Receiving" or "Receiving" 202 OK The request has been accepted, but either (a) no response envelope is provided or (b) an envelope representing information related to the request is provided -- such envelopes SHOULD be processed using the SOAP Processing model (see SOAP 1.2 Part 1 [SOAP Part 1] , section SOAP Processing Model ).
+7-5-1-2-requesting	SHOULD	In the case of a safe method, like GET, or if the redirection has been approved, the HTTP request SHOULD be retried using the URI carried in the associated Location header field as the new value for the http://www.w3.org/2003/05/soap/mep/ImmediateDestination property.
+7-5-1-2-requesting	SHOULD	"Init" or "Fail" 303 See Other The requested resource has moved and the HTTP request SHOULD be retried using the URI carried in the associated Location header field as the new value for the http://www.w3.org/2003/05/soap/mep/ImmediateDestination property.
+7-5-1-2-requesting	MUST NOT	[Note: Status code 303 MUST NOT be sent unless the request SOAP envelope has been processed according to the SOAP processing model and the SOAP response is to be made available by retrieval from the URI provided with the 303.] "Init" 4xx Client Error     400 Bad Request Indicates a problem with the received HTTP request message.
+7-5-1-3-sending-receiving	MAY	The response MAY be of content type other than "application/soap+xml".
+7-5-1-4-receiving	MAY	The response MAY be of content type other than "application/soap+xml".
+7-5-1-5-success-and-fail	MUST	If the "success" state has been reached and if a SOAP envelope has been received, then the local node is a SOAP Receiver as defined in SOAP 1.2 Part 1 [SOAP Part 1] section Message Sender and Receiver Concepts , and in particular MUST obey the requirement of section SOAP Nodes to process the message according to the SOAP Processing Model (see SOAP Processing Model ).
+c-2-validating-using-the-soap-encoding-schema	MAY	The SOAP Encoding of such graphs MAY be validated against the SOAP Encoding schema .
+FILE references/REC-soap12-rep-20050125.html
+SECTIONS
+resource-representation-soap-header-block		  Resource Representation SOAP Header Block
+w3c-recommendation-25-january-2005	resource-representation-soap-header-block	  W3C Recommendation 25 January 2005
+abstract	resource-representation-soap-header-block	  Abstract
+status-of-this-document	resource-representation-soap-header-block	  Status of this Document
+table-of-contents	resource-representation-soap-header-block	  Table of Contents
+appendices	table-of-contents	  Appendices
+1-introduction	resource-representation-soap-header-block	  1 Introduction
+1-1-notational-conventions	1-introduction	  1.1 Notational Conventions
+tabnsprefixes	1-introduction	  1.2 Relation to other specifications
+1-2-1-relationship-to-the-soap-processing-model	tabnsprefixes	  1.2.1 Relationship to the SOAP Processing model
+2-soap-feature-name	resource-representation-soap-header-block	  2 SOAP Feature Name
+3-soap-module-name	resource-representation-soap-header-block	  3 SOAP Module Name
+4-representation-header-block	resource-representation-soap-header-block	  4 Representation Header Block
+4-1-introduction	4-representation-header-block	  4.1 Introduction
+rep-header-sample	4-representation-header-block	  4.2 Representation header block Constructs
+4-2-1-rep-representation-element	rep-header-sample	  4.2.1  rep:Representation  element
+4-2-2-resource-attribute	rep-header-sample	  4.2.2  resource  attribute
+4-2-3-reinsert-attribute	rep-header-sample	  4.2.3  reinsert  attribute
+4-2-4-rep-data-element	rep-header-sample	  4.2.4  rep:Data  element
+4-3-extensibility-of-the-representation-header-block	4-representation-header-block	  4.3 Extensibility of the Representation header block
+4-3-1-soap-header-block-attributes	4-3-extensibility-of-the-representation-header-block	  4.3.1 SOAP header block Attributes
+4-3-2-specifying-the-media-type	4-3-extensibility-of-the-representation-header-block	  4.3.2 Specifying the media type
+4-3-3-extension-example-http-resolver-extension	4-3-extensibility-of-the-representation-header-block	  4.3.3 Extension example: HTTP resolver extension
+http-extension	resource-representation-soap-header-block	  A References
+xmlmime	resource-representation-soap-header-block	  B Acknowledgements (Non-Normative)
+PRODUCTIONS
+PROVISIONS
+1-1-notational-conventions	MUST	The keywords "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in RFC 2119 [RFC 2119] .
+4-1-introduction	MAY	The SOAP node MAY use this representation when dereferencing the URI of the resource instead of making a network request to obtain a representation of the resource.
+4-1-introduction	MAY	Note that implementations MAY need to process a Representation header block before processing other header blocks that require dereferencing of a URI whose representation is carried in the Representation header block.
+4-1-introduction	MAY	Multiple occurrences of the Representation header block MAY be present in the same SOAP Message to carry representation of multiple Web resources or multiple representations of the same Web resource.
+4-1-introduction	MAY	Several occurrences of the Representation header block having the same value for the role and resource attribute information item (see 4.2.2 resource attribute ) MAY be present in the same SOAP Message.
+4-1-introduction	SHOULD NOT	Such Representation header blocks SHOULD NOT have the same metadata (such as media-type).
+4-1-introduction	MUST	URIs that are character for character identical MUST be considered equal when using a representation header to resolve a web reference; URIs that are considered equal according to the URI scheme of the URI SHOULD be considered equal.
+4-3-1-soap-header-block-attributes	MAY	SOAP Message Construct for SOAP header blocks MAY be used with the Representation header block.
+4-3-2-specifying-the-media-type	MAY	An xmlmime:contentType attribute information item (See [Assigning Media Types to Binary Data in XML] ) MAY be used to convey the media type of the representation conveyed by a header.
+4-3-2-specifying-the-media-type	MUST	If used, the xmime:contentType attribute information item MUST appear within the [attributes] property of the rep:Data element information item .
+4-3-2-specifying-the-media-type	SHOULD	If the media type identified by the value of an xmime:contentType attribute information item is a text based media type then the value of the xmime:contentType attribute information item SHOULD include a charset parameter.
+4-3-3-extension-example-http-resolver-extension	MAY	A receiving SOAP node MAY act as a resolver, with all the rules pertaining to HTTP caches, for some or all of the http: scheme URIs for which representations have been provided.
+4-3-3-extension-example-http-resolver-extension	MAY	To enable this, one or more element information items MAY be added to the [children] property of the rep:Representation element information item to transmit the information needed at the HTTP level.

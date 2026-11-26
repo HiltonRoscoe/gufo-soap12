@@ -1,0 +1,760 @@
+@prefix soap: <https://hiltonroscoe.com/ns/gufo/soap#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/soap#coverage> a owl:Ontology ;
+    dc:title "gUFO-SOAP 1.2 clause coverage"@en ;
+    rdfs:comment "One registry entry per manifest leaf. Not part of the reasoned ontology."@en .
+
+soap:Coverage-w3c-recommendation-25-january-2005 a cov:ClauseCoverage ;
+    cov:clauseNumber "w3c-recommendation-25-january-2005" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Heading \"W3C Recommendation 25 January 2005\". OWL 2 DL cannot state this heading as a class. The SOAP constructs it sits beside stay the classes of the messaging, adjunct, optimization, and representation modules." .
+
+soap:Coverage-abstract a cov:ClauseCoverage ;
+    cov:clauseNumber "abstract" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Heading \"Abstract\". OWL 2 DL cannot state this heading as a class. The SOAP constructs it sits beside stay the classes of the messaging, adjunct, optimization, and representation modules." .
+
+soap:Coverage-status-of-this-document a cov:ClauseCoverage ;
+    cov:clauseNumber "status-of-this-document" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Heading \"Status of this Document\". OWL 2 DL cannot state this heading as a class. The SOAP constructs it sits beside stay the classes of the messaging, adjunct, optimization, and representation modules." .
+
+soap:Coverage-appendices a cov:ClauseCoverage ;
+    cov:clauseNumber "appendices" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Heading \"Appendices\". OWL 2 DL cannot state this heading as a class. The SOAP constructs it sits beside stay the classes of the messaging, adjunct, optimization, and representation modules." .
+
+soap:Coverage-1-1-notational-conventions a cov:ClauseCoverage ;
+    cov:clauseNumber "1-1-notational-conventions" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "RFC 2119, March 1997, has no ontology. The keyword list is not a second class. The language remains soap:SoapLanguage. OWL 2 DL cannot state a keyword table as a class." .
+
+soap:Coverage-tabnsprefixes a cov:ClauseCoverage ;
+    cov:clauseNumber "tabnsprefixes" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Heading \"1.2 Relation to other specifications\". OWL 2 DL cannot state this heading as a class. The SOAP constructs it sits beside stay the classes of the messaging, adjunct, optimization, and representation modules." .
+
+soap:Coverage-2-1-introduction a cov:ClauseCoverage ;
+    cov:clauseNumber "2-1-introduction" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:OptimizationFeature .
+
+soap:Coverage-2-2-abstract-soap-transmission-optimization-feature-name a cov:ClauseCoverage ;
+    cov:clauseNumber "2-2-abstract-soap-transmission-optimization-feature-name" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:OptimizationFeature .
+
+soap:Coverage-2-3-1-sending-a-message a cov:ClauseCoverage ;
+    cov:clauseNumber "2-3-1-sending-a-message" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "XML-binary Optimized Packaging, 25 January 2005, has no ontology at https://hiltonroscoe.com/ns/gufo/xop#. This module does not import that IRI and does not declare an XOP package. The feature remains soap:OptimizationFeature. The transmission remains soap:OptimizedTransmission. Building the package is a procedure OWL 2 DL cannot state." .
+
+soap:Coverage-2-3-2-receiving-a-message a cov:ClauseCoverage ;
+    cov:clauseNumber "2-3-2-receiving-a-message" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "XML-binary Optimized Packaging, 25 January 2005, has no ontology at https://hiltonroscoe.com/ns/gufo/xop#. This module does not import that IRI and does not declare an XOP package. The feature remains soap:OptimizationFeature. The transmission remains soap:OptimizedTransmission. Building the package is a procedure OWL 2 DL cannot state." .
+
+soap:Coverage-2-3-3-intermediaries a cov:ClauseCoverage ;
+    cov:clauseNumber "2-3-3-intermediaries" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "XML-binary Optimized Packaging, 25 January 2005, has no ontology at https://hiltonroscoe.com/ns/gufo/xop#. This module does not import that IRI and does not declare an XOP package. The feature remains soap:OptimizationFeature. The transmission remains soap:OptimizedTransmission. Building the package is a procedure OWL 2 DL cannot state." .
+
+soap:Coverage-2-3-4-binding-optimizations-at-intermediaries a cov:ClauseCoverage ;
+    cov:clauseNumber "2-3-4-binding-optimizations-at-intermediaries" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:OptimizedTransmission .
+
+soap:Coverage-3-1-introduction a cov:ClauseCoverage ;
+    cov:clauseNumber "3-1-introduction" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "XML-binary Optimized Packaging, 25 January 2005, has no ontology at https://hiltonroscoe.com/ns/gufo/xop#. This module does not import that IRI and does not declare an XOP package. The feature remains soap:OptimizationFeature. The transmission remains soap:OptimizedTransmission. Building the package is a procedure OWL 2 DL cannot state." .
+
+soap:Coverage-3-2-serialization-of-a-soap-message a cov:ClauseCoverage ;
+    cov:clauseNumber "3-2-serialization-of-a-soap-message" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "XML-binary Optimized Packaging, 25 January 2005, has no ontology at https://hiltonroscoe.com/ns/gufo/xop#. This module does not import that IRI and does not declare an XOP package. The feature remains soap:OptimizationFeature. The transmission remains soap:OptimizedTransmission. Building the package is a procedure OWL 2 DL cannot state." .
+
+soap:Coverage-3-3-deserialization-of-a-soap-message a cov:ClauseCoverage ;
+    cov:clauseNumber "3-3-deserialization-of-a-soap-message" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "XML-binary Optimized Packaging, 25 January 2005, has no ontology at https://hiltonroscoe.com/ns/gufo/xop#. This module does not import that IRI and does not declare an XOP package. The feature remains soap:OptimizationFeature. The transmission remains soap:OptimizedTransmission. Building the package is a procedure OWL 2 DL cannot state." .
+
+soap:Coverage-4-1-introduction a cov:ClauseCoverage ;
+    cov:clauseNumber "4-1-introduction" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:HttpOptimizationFeature, soap:RepresentationHeaderBlock .
+
+soap:Coverage-4-2-http-soap-transmission-optimization-feature-name a cov:ClauseCoverage ;
+    cov:clauseNumber "4-2-http-soap-transmission-optimization-feature-name" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:HttpOptimizationFeature .
+
+soap:Coverage-4-3-1-1-init a cov:ClauseCoverage ;
+    cov:clauseNumber "4-3-1-1-init" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "XML-binary Optimized Packaging, 25 January 2005, has no ontology at https://hiltonroscoe.com/ns/gufo/xop#. This module does not import that IRI and does not declare an XOP package. The feature remains soap:OptimizationFeature. The transmission remains soap:OptimizedTransmission. Building the package is a procedure OWL 2 DL cannot state." .
+
+soap:Coverage-tabreqstateinitfields a cov:ClauseCoverage ;
+    cov:clauseNumber "tabreqstateinitfields" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "XML-binary Optimized Packaging, 25 January 2005, has no ontology at https://hiltonroscoe.com/ns/gufo/xop#. This module does not import that IRI and does not declare an XOP package. The feature remains soap:OptimizationFeature. The transmission remains soap:OptimizedTransmission. Building the package is a procedure OWL 2 DL cannot state." .
+
+soap:Coverage-a-references a cov:ClauseCoverage ;
+    cov:clauseNumber "a-references" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Heading \"A References\". OWL 2 DL cannot state this heading as a class. The SOAP constructs it sits beside stay the classes of the messaging, adjunct, optimization, and representation modules." .
+
+soap:Coverage-PASWA a cov:ClauseCoverage ;
+    cov:clauseNumber "PASWA" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Heading \"B Acknowledgements (Non-Normative)\". OWL 2 DL cannot state this heading as a class. The SOAP constructs it sits beside stay the classes of the messaging, adjunct, optimization, and representation modules." .
+
+soap:Coverage-w3c-recommendation-27-april-2007 a cov:ClauseCoverage ;
+    cov:clauseNumber "w3c-recommendation-27-april-2007" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Heading \"W3C Recommendation 27 April 2007\". OWL 2 DL cannot state this heading as a class. The SOAP constructs it sits beside stay the classes of the messaging, adjunct, optimization, and representation modules." .
+
+soap:Coverage-short-table-of-contents a cov:ClauseCoverage ;
+    cov:clauseNumber "short-table-of-contents" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Heading \"Short Table of Contents\". OWL 2 DL cannot state this heading as a class. The SOAP constructs it sits beside stay the classes of the messaging, adjunct, optimization, and representation modules." .
+
+soap:Coverage-1-2-conformance a cov:ClauseCoverage ;
+    cov:clauseNumber "1-2-conformance" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:SoapLanguage, soap:SoapConstraint .
+
+soap:Coverage-1-3-1-processing-requirements a cov:ClauseCoverage ;
+    cov:clauseNumber "1-3-1-processing-requirements" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Heading \"1.3.1 Processing Requirements\". OWL 2 DL cannot state this heading as a class. The SOAP constructs it sits beside stay the classes of the messaging, adjunct, optimization, and representation modules." .
+
+soap:Coverage-1-4-example-soap-message a cov:ClauseCoverage ;
+    cov:clauseNumber "1-4-example-soap-message" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Heading \"1.4 Example SOAP Message\". OWL 2 DL cannot state this heading as a class. The SOAP constructs it sits beside stay the classes of the messaging, adjunct, optimization, and representation modules." .
+
+soap:Coverage-1-5-1-protocol-concepts a cov:ClauseCoverage ;
+    cov:clauseNumber "1-5-1-protocol-concepts" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:SoapNode, soap:SoapRole, soap:SoapFeature, soap:MessageExchangePattern, soap:ProtocolBinding .
+
+soap:Coverage-1-5-2-data-encapsulation-concepts a cov:ClauseCoverage ;
+    cov:clauseNumber "1-5-2-data-encapsulation-concepts" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:Envelope, soap:Header, soap:Body, soap:Fault .
+
+soap:Coverage-1-5-3-message-sender-and-receiver-concepts a cov:ClauseCoverage ;
+    cov:clauseNumber "1-5-3-message-sender-and-receiver-concepts" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:SoapSender, soap:SoapReceiver, soap:SoapIntermediary, soap:InitialSender .
+
+soap:Coverage-2-1-soap-nodes a cov:ClauseCoverage ;
+    cov:clauseNumber "2-1-soap-nodes" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:SoapNode .
+
+soap:Coverage-2-2-soap-roles-and-soap-nodes a cov:ClauseCoverage ;
+    cov:clauseNumber "2-2-soap-roles-and-soap-nodes" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:SoapRole, soap:UltimateReceiver .
+
+soap:Coverage-2-3-targeting-soap-header-blocks a cov:ClauseCoverage ;
+    cov:clauseNumber "2-3-targeting-soap-header-blocks" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:HeaderBlock .
+
+soap:Coverage-2-4-understanding-soap-header-blocks a cov:ClauseCoverage ;
+    cov:clauseNumber "2-4-understanding-soap-header-blocks" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The per-block order of the mustUnderstand check is a procedure OWL 2 DL cannot state. The attribute remains soap:MustUnderstandAttribute. The failure remains soap:ProcessingFailure." .
+
+soap:Coverage-2-5-structure-and-interpretation-of-soap-bodies a cov:ClauseCoverage ;
+    cov:clauseNumber "2-5-structure-and-interpretation-of-soap-bodies" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:Body, soap:BodyChild .
+
+soap:Coverage-2-6-processing-soap-messages a cov:ClauseCoverage ;
+    cov:clauseNumber "2-6-processing-soap-messages" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The order in which a node generates a fault is a procedure OWL 2 DL cannot state. The run remains soap:MessageProcessing. The failure remains soap:ProcessingFailure." .
+
+soap:Coverage-2-7-1-relaying-soap-header-blocks a cov:ClauseCoverage ;
+    cov:clauseNumber "2-7-1-relaying-soap-header-blocks" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Selective header rewrite is a procedure OWL 2 DL cannot state. The run remains soap:Relaying. The result remains soap:RelayedInformationSet." .
+
+soap:Coverage-2-7-2-1-relayed-infoset a cov:ClauseCoverage ;
+    cov:clauseNumber "2-7-2-1-relayed-infoset" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:RelayedInformationSet .
+
+soap:Coverage-2-7-3-soap-active-intermediaries a cov:ClauseCoverage ;
+    cov:clauseNumber "2-7-3-soap-active-intermediaries" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:ActiveIntermediary, soap:ForwardingIntermediary .
+
+soap:Coverage-2-8-soap-versioning-model a cov:ClauseCoverage ;
+    cov:clauseNumber "2-8-soap-versioning-model" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:VersionMismatch, soap:Envelope .
+
+soap:Coverage-3-1-1-requirements-on-features a cov:ClauseCoverage ;
+    cov:clauseNumber "3-1-1-requirements-on-features" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The outline a feature specification must follow is not a closed class. OWL 2 DL cannot state that document outline. The feature remains soap:SoapFeature." .
+
+soap:Coverage-3-2-soap-message-exchange-patterns-meps a cov:ClauseCoverage ;
+    cov:clauseNumber "3-2-soap-message-exchange-patterns-meps" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:MessageExchangePattern, soap:MessageExchange .
+
+soap:Coverage-3-3-soap-modules a cov:ClauseCoverage ;
+    cov:clauseNumber "3-3-soap-modules" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:SoapModule, soap:HeaderBlockType .
+
+soap:Coverage-4-1-goals-of-the-binding-framework a cov:ClauseCoverage ;
+    cov:clauseNumber "4-1-goals-of-the-binding-framework" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Heading \"4.1 Goals of the Binding Framework\". OWL 2 DL cannot state this heading as a class. The SOAP constructs it sits beside stay the classes of the messaging, adjunct, optimization, and representation modules." .
+
+soap:Coverage-4-2-binding-framework a cov:ClauseCoverage ;
+    cov:clauseNumber "4-2-binding-framework" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:ProtocolBinding .
+
+soap:Coverage-5-1-1-soap-encodingstyle-attribute a cov:ClauseCoverage ;
+    cov:clauseNumber "5-1-1-soap-encodingstyle-attribute" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:EncodingStyleAttribute .
+
+soap:Coverage-5-2-1-soap-header-block a cov:ClauseCoverage ;
+    cov:clauseNumber "5-2-1-soap-header-block" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:HeaderBlock .
+
+soap:Coverage-5-2-2-soap-role-attribute a cov:ClauseCoverage ;
+    cov:clauseNumber "5-2-2-soap-role-attribute" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:RoleAttribute .
+
+soap:Coverage-5-2-3-soap-mustunderstand-attribute a cov:ClauseCoverage ;
+    cov:clauseNumber "5-2-3-soap-mustunderstand-attribute" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:MustUnderstandAttribute .
+
+soap:Coverage-5-2-4-soap-relay-attribute a cov:ClauseCoverage ;
+    cov:clauseNumber "5-2-4-soap-relay-attribute" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:RelayAttribute .
+
+soap:Coverage-5-3-1-soap-body-child-element a cov:ClauseCoverage ;
+    cov:clauseNumber "5-3-1-soap-body-child-element" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:BodyChild .
+
+soap:Coverage-5-4-1-1-soap-value-element-with-code-parent a cov:ClauseCoverage ;
+    cov:clauseNumber "5-4-1-1-soap-value-element-with-code-parent" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:FaultValue .
+
+soap:Coverage-5-4-1-2-soap-subcode-element a cov:ClauseCoverage ;
+    cov:clauseNumber "5-4-1-2-soap-subcode-element" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:FaultSubcode .
+
+soap:Coverage-5-4-1-3-soap-value-element-with-subcode-parent a cov:ClauseCoverage ;
+    cov:clauseNumber "5-4-1-3-soap-value-element-with-subcode-parent" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:FaultValue .
+
+soap:Coverage-5-4-2-1-soap-text-element a cov:ClauseCoverage ;
+    cov:clauseNumber "5-4-2-1-soap-text-element" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:FaultText, soap:FaultReason .
+
+soap:Coverage-5-4-3-soap-node-element a cov:ClauseCoverage ;
+    cov:clauseNumber "5-4-3-soap-node-element" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:FaultNodeElement .
+
+soap:Coverage-5-4-4-soap-role-element a cov:ClauseCoverage ;
+    cov:clauseNumber "5-4-4-soap-role-element" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:FaultRoleElement .
+
+soap:Coverage-5-4-5-1-soap-detail-entry a cov:ClauseCoverage ;
+    cov:clauseNumber "5-4-5-1-soap-detail-entry" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:DetailEntry, soap:FaultDetail .
+
+soap:Coverage-5-4-6-soap-fault-codes a cov:ClauseCoverage ;
+    cov:clauseNumber "5-4-6-soap-fault-codes" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:StandardFaultCode, soap:FaultCodeElement .
+
+soap:Coverage-5-4-7-1-soap-upgrade-header-block a cov:ClauseCoverage ;
+    cov:clauseNumber "5-4-7-1-soap-upgrade-header-block" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:UpgradeHeaderBlock .
+
+soap:Coverage-5-4-7-2-soap-supportedenvelope-element a cov:ClauseCoverage ;
+    cov:clauseNumber "5-4-7-2-soap-supportedenvelope-element" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:SupportedEnvelope .
+
+soap:Coverage-5-4-7-3-soap-qname-attribute a cov:ClauseCoverage ;
+    cov:clauseNumber "5-4-7-3-soap-qname-attribute" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:QNameAttribute .
+
+soap:Coverage-5-4-7-4-versionmismatch-example a cov:ClauseCoverage ;
+    cov:clauseNumber "5-4-7-4-versionmismatch-example" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Heading \"5.4.7.4 VersionMismatch Example\". OWL 2 DL cannot state this heading as a class. The SOAP constructs it sits beside stay the classes of the messaging, adjunct, optimization, and representation modules." .
+
+soap:Coverage-5-4-8-1-soap-notunderstood-element a cov:ClauseCoverage ;
+    cov:clauseNumber "5-4-8-1-soap-notunderstood-element" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:NotUnderstoodHeaderBlock .
+
+soap:Coverage-5-4-8-2-soap-qname-attribute a cov:ClauseCoverage ;
+    cov:clauseNumber "5-4-8-2-soap-qname-attribute" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:QNameAttribute .
+
+soap:Coverage-5-4-8-3-notunderstood-example a cov:ClauseCoverage ;
+    cov:clauseNumber "5-4-8-3-notunderstood-example" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Heading \"5.4.8.3 NotUnderstood Example\". OWL 2 DL cannot state this heading as a class. The SOAP constructs it sits beside stay the classes of the messaging, adjunct, optimization, and representation modules." .
+
+soap:Coverage-6-use-of-uris-in-soap a cov:ClauseCoverage ;
+    cov:clauseNumber "6-use-of-uris-in-soap" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:UriValue .
+
+soap:Coverage-7-1-soap-nodes a cov:ClauseCoverage ;
+    cov:clauseNumber "7-1-soap-nodes" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Heading \"7.1 SOAP Nodes\". OWL 2 DL cannot state this heading as a class. The SOAP constructs it sits beside stay the classes of the messaging, adjunct, optimization, and representation modules." .
+
+soap:Coverage-7-2-soap-intermediaries a cov:ClauseCoverage ;
+    cov:clauseNumber "7-2-soap-intermediaries" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Heading \"7.2 SOAP Intermediaries\". OWL 2 DL cannot state this heading as a class. The SOAP constructs it sits beside stay the classes of the messaging, adjunct, optimization, and representation modules." .
+
+soap:Coverage-7-3-1-binding-to-application-specific-protocols a cov:ClauseCoverage ;
+    cov:clauseNumber "7-3-1-binding-to-application-specific-protocols" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Heading \"7.3.1 Binding to Application-Specific Protocols\". OWL 2 DL cannot state this heading as a class. The SOAP constructs it sits beside stay the classes of the messaging, adjunct, optimization, and representation modules." .
+
+soap:Coverage-8-1-normative-references a cov:ClauseCoverage ;
+    cov:clauseNumber "8-1-normative-references" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Heading \"8.1 Normative References\". OWL 2 DL cannot state this heading as a class. The SOAP constructs it sits beside stay the classes of the messaging, adjunct, optimization, and representation modules." .
+
+soap:Coverage-RFC2732 a cov:ClauseCoverage ;
+    cov:clauseNumber "RFC2732" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Heading \"8.2 Informative References\". OWL 2 DL cannot state this heading as a class. The SOAP constructs it sits beside stay the classes of the messaging, adjunct, optimization, and representation modules." .
+
+soap:Coverage-a-version-transition-from-soap-1-1-to-soap-version-1-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "a-version-transition-from-soap-1-1-to-soap-version-1-2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The SOAP 1.1 Note of 8 May 2000 has no ontology. Comparing two envelope namespaces is a procedure OWL 2 DL cannot state. The envelope remains soap:Envelope." .
+
+soap:Coverage-b-acknowledgements-non-normative a cov:ClauseCoverage ;
+    cov:clauseNumber "b-acknowledgements-non-normative" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Heading \"B. Acknowledgements (Non-Normative)\". OWL 2 DL cannot state this heading as a class. The SOAP constructs it sits beside stay the classes of the messaging, adjunct, optimization, and representation modules." .
+
+soap:Coverage-2-1-1-edge-labels a cov:ClauseCoverage ;
+    cov:clauseNumber "2-1-1-edge-labels" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:EdgeLabel .
+
+soap:Coverage-2-2-1-single-and-multi-reference-nodes a cov:ClauseCoverage ;
+    cov:clauseNumber "2-2-1-single-and-multi-reference-nodes" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:SingleReferenceNode, soap:MultiReferenceNode .
+
+soap:Coverage-2-3-values a cov:ClauseCoverage ;
+    cov:clauseNumber "2-3-values" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:GraphNode, soap:SimpleValue, soap:StructValue, soap:ArrayValue, soap:DataGraph .
+
+soap:Coverage-3-1-1-encoding-graph-edges-and-nodes a cov:ClauseCoverage ;
+    cov:clauseNumber "3-1-1-encoding-graph-edges-and-nodes" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The mapping uses XML Schema Part 2: Datatypes Second Edition, 28 October 2004, which has no ontology. The modeled datatypes edition of 5 April 2012 is a different edition and is not imported. The mapping is a tree rewrite OWL 2 DL cannot state. The graph remains soap:DataGraph. The run remains soap:EncodingRun." .
+
+soap:Coverage-3-1-2-encoding-simple-values a cov:ClauseCoverage ;
+    cov:clauseNumber "3-1-2-encoding-simple-values" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:SimpleValue .
+
+soap:Coverage-3-1-3-encoding-compound-values a cov:ClauseCoverage ;
+    cov:clauseNumber "3-1-3-encoding-compound-values" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:StructValue, soap:ArrayValue .
+
+soap:Coverage-3-1-4-1-itemtype-attribute-information-item a cov:ClauseCoverage ;
+    cov:clauseNumber "3-1-4-1-itemtype-attribute-information-item" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:ItemTypeAttribute .
+
+soap:Coverage-3-1-5-1-id-attribute-information-item a cov:ClauseCoverage ;
+    cov:clauseNumber "3-1-5-1-id-attribute-information-item" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:IdAttribute .
+
+soap:Coverage-3-1-5-2-ref-attribute-information-item a cov:ClauseCoverage ;
+    cov:clauseNumber "3-1-5-2-ref-attribute-information-item" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:RefAttribute .
+
+soap:Coverage-3-1-5-3-constraints-on-id-and-ref-attribute-information-items a cov:ClauseCoverage ;
+    cov:clauseNumber "3-1-5-3-constraints-on-id-and-ref-attribute-information-items" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Sameness of id and ref values across one document is not an OWL key. soap:IdAttribute and soap:RefAttribute stay disjoint classes. The document-wide exactly-one match is a limit OWL 2 DL cannot state." .
+
+soap:Coverage-section a cov:ClauseCoverage ;
+    cov:clauseNumber "section" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:ArraySizeAttribute .
+
+soap:Coverage-3-1-7-nodetype-attribute-information-item a cov:ClauseCoverage ;
+    cov:clauseNumber "3-1-7-nodetype-attribute-information-item" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:NodeTypeAttribute .
+
+soap:Coverage-3-2-decoding-faults a cov:ClauseCoverage ;
+    cov:clauseNumber "3-2-decoding-faults" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:DecodingFailure .
+
+soap:Coverage-4-1-1-identification-of-rpc-resources a cov:ClauseCoverage ;
+    cov:clauseNumber "4-1-1-identification-of-rpc-resources" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:RpcConvention .
+
+soap:Coverage-4-1-2-distinguishing-resource-retrievals-from-other-rpcs a cov:ClauseCoverage ;
+    cov:clauseNumber "4-1-2-distinguishing-resource-retrievals-from-other-rpcs" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:WebMethodFeature .
+
+soap:Coverage-4-2-1-rpc-invocation a cov:ClauseCoverage ;
+    cov:clauseNumber "4-2-1-rpc-invocation" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:RpcInvocation .
+
+soap:Coverage-4-2-2-rpc-response a cov:ClauseCoverage ;
+    cov:clauseNumber "4-2-2-rpc-response" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:RpcResponse .
+
+soap:Coverage-4-2-3-soap-encoding-restriction a cov:ClauseCoverage ;
+    cov:clauseNumber "4-2-3-soap-encoding-restriction" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:RpcConvention, soap:Encoding .
+
+soap:Coverage-4-3-rpc-and-soap-header a cov:ClauseCoverage ;
+    cov:clauseNumber "4-3-rpc-and-soap-header" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:RpcInvocation, soap:HeaderBlock .
+
+soap:Coverage-4-4-rpc-faults a cov:ClauseCoverage ;
+    cov:clauseNumber "4-4-rpc-faults" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:RpcFault .
+
+soap:Coverage-5-1-1-properties a cov:ClauseCoverage ;
+    cov:clauseNumber "5-1-1-properties" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:FeatureProperty .
+
+soap:Coverage-5-1-2-1-message-exchange-context a cov:ClauseCoverage ;
+    cov:clauseNumber "5-1-2-1-message-exchange-context" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:MessageExchangeContext .
+
+soap:Coverage-5-1-2-2-environment-context a cov:ClauseCoverage ;
+    cov:clauseNumber "5-1-2-2-environment-context" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:EnvironmentContext .
+
+soap:Coverage-5-1-3-properties-and-features a cov:ClauseCoverage ;
+    cov:clauseNumber "5-1-3-properties-and-features" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:SoapFeature .
+
+soap:Coverage-6-1-property-conventions-for-soap-message-exchange-patterns a cov:ClauseCoverage ;
+    cov:clauseNumber "6-1-property-conventions-for-soap-message-exchange-patterns" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Heading \"6.1 Property Conventions for SOAP Message Exchange Patterns\". OWL 2 DL cannot state this heading as a class. The SOAP constructs it sits beside stay the classes of the messaging, adjunct, optimization, and representation modules." .
+
+soap:Coverage-6-2-1-soap-feature-name a cov:ClauseCoverage ;
+    cov:clauseNumber "6-2-1-soap-feature-name" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:RequestResponseExchange .
+
+soap:Coverage-6-2-2-description a cov:ClauseCoverage ;
+    cov:clauseNumber "6-2-2-description" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:RequestResponseExchange .
+
+soap:Coverage-6-2-3-state-machine-description a cov:ClauseCoverage ;
+    cov:clauseNumber "6-2-3-state-machine-description" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The ordered state machine is a transition table. OWL 2 DL cannot state the order of those transitions. The exchange remains soap:RequestResponseExchange or soap:ResponseExchange. The binding remains soap:HttpBinding. The feature individuals remain soap:WebMethodFeature and soap:ActionFeature." .
+
+soap:Coverage-6-2-4-fault-handling a cov:ClauseCoverage ;
+    cov:clauseNumber "6-2-4-fault-handling" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Heading \"6.2.4 Fault Handling\". OWL 2 DL cannot state this heading as a class. The SOAP constructs it sits beside stay the classes of the messaging, adjunct, optimization, and representation modules." .
+
+soap:Coverage-6-3-1-soap-feature-name a cov:ClauseCoverage ;
+    cov:clauseNumber "6-3-1-soap-feature-name" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:ResponseExchange .
+
+soap:Coverage-6-3-2-description a cov:ClauseCoverage ;
+    cov:clauseNumber "6-3-2-description" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:ResponseExchange .
+
+soap:Coverage-6-3-3-state-machine-description a cov:ClauseCoverage ;
+    cov:clauseNumber "6-3-3-state-machine-description" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The ordered state machine is a transition table. OWL 2 DL cannot state the order of those transitions. The exchange remains soap:RequestResponseExchange or soap:ResponseExchange. The binding remains soap:HttpBinding. The feature individuals remain soap:WebMethodFeature and soap:ActionFeature." .
+
+soap:Coverage-6-3-4-fault-handling a cov:ClauseCoverage ;
+    cov:clauseNumber "6-3-4-fault-handling" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Heading \"6.3.4 Fault Handling\". OWL 2 DL cannot state this heading as a class. The SOAP constructs it sits beside stay the classes of the messaging, adjunct, optimization, and representation modules." .
+
+soap:Coverage-6-4-1-soap-feature-name a cov:ClauseCoverage ;
+    cov:clauseNumber "6-4-1-soap-feature-name" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:WebMethodFeature .
+
+soap:Coverage-6-4-2-description a cov:ClauseCoverage ;
+    cov:clauseNumber "6-4-2-description" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:WebMethodFeature .
+
+soap:Coverage-6-4-3-soap-web-method-feature-state-machine a cov:ClauseCoverage ;
+    cov:clauseNumber "6-4-3-soap-web-method-feature-state-machine" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The ordered state machine is a transition table. OWL 2 DL cannot state the order of those transitions. The exchange remains soap:RequestResponseExchange or soap:ResponseExchange. The binding remains soap:HttpBinding. The feature individuals remain soap:WebMethodFeature and soap:ActionFeature." .
+
+soap:Coverage-6-5-1-soap-feature-name a cov:ClauseCoverage ;
+    cov:clauseNumber "6-5-1-soap-feature-name" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:ActionFeature .
+
+soap:Coverage-6-5-2-description a cov:ClauseCoverage ;
+    cov:clauseNumber "6-5-2-description" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:ActionFeature .
+
+soap:Coverage-6-5-3-soap-action-feature-state-machine a cov:ClauseCoverage ;
+    cov:clauseNumber "6-5-3-soap-action-feature-state-machine" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The ordered state machine is a transition table. OWL 2 DL cannot state the order of those transitions. The exchange remains soap:RequestResponseExchange or soap:ResponseExchange. The binding remains soap:HttpBinding. The feature individuals remain soap:WebMethodFeature and soap:ActionFeature." .
+
+soap:Coverage-7-1-1-optionality a cov:ClauseCoverage ;
+    cov:clauseNumber "7-1-1-optionality" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Heading \"7.1.1 Optionality\". OWL 2 DL cannot state this heading as a class. The SOAP constructs it sits beside stay the classes of the messaging, adjunct, optimization, and representation modules." .
+
+soap:Coverage-7-1-2-use-of-http a cov:ClauseCoverage ;
+    cov:clauseNumber "7-1-2-use-of-http" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Heading \"7.1.2 Use of HTTP\". OWL 2 DL cannot state this heading as a class. The SOAP constructs it sits beside stay the classes of the messaging, adjunct, optimization, and representation modules." .
+
+soap:Coverage-7-1-3-interoperability-with-non-soap-http-implementations a cov:ClauseCoverage ;
+    cov:clauseNumber "7-1-3-interoperability-with-non-soap-http-implementations" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Heading \"7.1.3 Interoperability with non-SOAP HTTP Implementations\". OWL 2 DL cannot state this heading as a class. The SOAP constructs it sits beside stay the classes of the messaging, adjunct, optimization, and representation modules." .
+
+soap:Coverage-7-1-4-http-media-type a cov:ClauseCoverage ;
+    cov:clauseNumber "7-1-4-http-media-type" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "RFC 3023, January 2001, has no ontology, and the application/soap+xml registration is not owned here. The binding remains soap:HttpBinding. A media-type token is not a second class." .
+
+soap:Coverage-7-2-binding-name a cov:ClauseCoverage ;
+    cov:clauseNumber "7-2-binding-name" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:HttpBinding .
+
+soap:Coverage-7-3-supported-message-exchange-patterns a cov:ClauseCoverage ;
+    cov:clauseNumber "7-3-supported-message-exchange-patterns" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:HttpBinding .
+
+soap:Coverage-7-4-supported-features a cov:ClauseCoverage ;
+    cov:clauseNumber "7-4-supported-features" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:HttpBinding .
+
+soap:Coverage-7-5-1-1-init a cov:ClauseCoverage ;
+    cov:clauseNumber "7-5-1-1-init" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The ordered state machine is a transition table. OWL 2 DL cannot state the order of those transitions. The exchange remains soap:RequestResponseExchange or soap:ResponseExchange. The binding remains soap:HttpBinding. The feature individuals remain soap:WebMethodFeature and soap:ActionFeature." .
+
+soap:Coverage-7-5-1-2-requesting a cov:ClauseCoverage ;
+    cov:clauseNumber "7-5-1-2-requesting" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The ordered state machine is a transition table. OWL 2 DL cannot state the order of those transitions. The exchange remains soap:RequestResponseExchange or soap:ResponseExchange. The binding remains soap:HttpBinding. The feature individuals remain soap:WebMethodFeature and soap:ActionFeature." .
+
+soap:Coverage-7-5-1-3-sending-receiving a cov:ClauseCoverage ;
+    cov:clauseNumber "7-5-1-3-sending-receiving" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The ordered state machine is a transition table. OWL 2 DL cannot state the order of those transitions. The exchange remains soap:RequestResponseExchange or soap:ResponseExchange. The binding remains soap:HttpBinding. The feature individuals remain soap:WebMethodFeature and soap:ActionFeature." .
+
+soap:Coverage-7-5-1-4-receiving a cov:ClauseCoverage ;
+    cov:clauseNumber "7-5-1-4-receiving" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The ordered state machine is a transition table. OWL 2 DL cannot state the order of those transitions. The exchange remains soap:RequestResponseExchange or soap:ResponseExchange. The binding remains soap:HttpBinding. The feature individuals remain soap:WebMethodFeature and soap:ActionFeature." .
+
+soap:Coverage-7-5-1-5-success-and-fail a cov:ClauseCoverage ;
+    cov:clauseNumber "7-5-1-5-success-and-fail" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The ordered state machine is a transition table. OWL 2 DL cannot state the order of those transitions. The exchange remains soap:RequestResponseExchange or soap:ResponseExchange. The binding remains soap:HttpBinding. The feature individuals remain soap:WebMethodFeature and soap:ActionFeature." .
+
+soap:Coverage-7-5-2-1-init a cov:ClauseCoverage ;
+    cov:clauseNumber "7-5-2-1-init" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The ordered state machine is a transition table. OWL 2 DL cannot state the order of those transitions. The exchange remains soap:RequestResponseExchange or soap:ResponseExchange. The binding remains soap:HttpBinding. The feature individuals remain soap:WebMethodFeature and soap:ActionFeature." .
+
+soap:Coverage-7-5-2-2-receiving a cov:ClauseCoverage ;
+    cov:clauseNumber "7-5-2-2-receiving" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The ordered state machine is a transition table. OWL 2 DL cannot state the order of those transitions. The exchange remains soap:RequestResponseExchange or soap:ResponseExchange. The binding remains soap:HttpBinding. The feature individuals remain soap:WebMethodFeature and soap:ActionFeature." .
+
+soap:Coverage-7-5-2-3-receiving-sending a cov:ClauseCoverage ;
+    cov:clauseNumber "7-5-2-3-receiving-sending" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The ordered state machine is a transition table. OWL 2 DL cannot state the order of those transitions. The exchange remains soap:RequestResponseExchange or soap:ResponseExchange. The binding remains soap:HttpBinding. The feature individuals remain soap:WebMethodFeature and soap:ActionFeature." .
+
+soap:Coverage-7-5-2-4-sending a cov:ClauseCoverage ;
+    cov:clauseNumber "7-5-2-4-sending" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The ordered state machine is a transition table. OWL 2 DL cannot state the order of those transitions. The exchange remains soap:RequestResponseExchange or soap:ResponseExchange. The binding remains soap:HttpBinding. The feature individuals remain soap:WebMethodFeature and soap:ActionFeature." .
+
+soap:Coverage-7-5-2-5-success-and-fail a cov:ClauseCoverage ;
+    cov:clauseNumber "7-5-2-5-success-and-fail" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The ordered state machine is a transition table. OWL 2 DL cannot state the order of those transitions. The exchange remains soap:RequestResponseExchange or soap:ResponseExchange. The binding remains soap:HttpBinding. The feature individuals remain soap:WebMethodFeature and soap:ActionFeature." .
+
+soap:Coverage-7-6-security-considerations a cov:ClauseCoverage ;
+    cov:clauseNumber "7-6-security-considerations" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Heading \"7.6 Security Considerations\". OWL 2 DL cannot state this heading as a class. The SOAP constructs it sits beside stay the classes of the messaging, adjunct, optimization, and representation modules." .
+
+soap:Coverage-a-the-application-soap-xml-media-type a cov:ClauseCoverage ;
+    cov:clauseNumber "a-the-application-soap-xml-media-type" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Heading \"A. The \"application/soap+xml\" Media Type\". OWL 2 DL cannot state this heading as a class. The SOAP constructs it sits beside stay the classes of the messaging, adjunct, optimization, and representation modules." .
+
+soap:Coverage-hex-digits a cov:ClauseCoverage ;
+    cov:clauseNumber "hex-digits" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The hex-digit table is a character list. OWL 2 DL cannot state that character table as a class. The encoding remains soap:Encoding." .
+
+soap:Coverage-b-1-rules-for-mapping-application-defined-names-to-xml-names a cov:ClauseCoverage ;
+    cov:clauseNumber "b-1-rules-for-mapping-application-defined-names-to-xml-names" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The name-mapping table is a character rewrite. OWL 2 DL cannot state that rewrite. The convention remains soap:RpcConvention." .
+
+soap:Coverage-b-2-examples a cov:ClauseCoverage ;
+    cov:clauseNumber "b-2-examples" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Heading \"B.2 Examples\". OWL 2 DL cannot state this heading as a class. The SOAP constructs it sits beside stay the classes of the messaging, adjunct, optimization, and representation modules." .
+
+soap:Coverage-c-1-validating-using-the-minimum-schema a cov:ClauseCoverage ;
+    cov:clauseNumber "c-1-validating-using-the-minimum-schema" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The minimum schema is an XML Schema document of the 28 October 2004 edition, which has no ontology. The 5 April 2012 structures edition is a different edition and is not imported. The envelope remains soap:Envelope." .
+
+soap:Coverage-c-2-validating-using-the-soap-encoding-schema a cov:ClauseCoverage ;
+    cov:clauseNumber "c-2-validating-using-the-soap-encoding-schema" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The encoding schema is an XML Schema document of the 28 October 2004 edition, which has no ontology. The 5 April 2012 structures edition is a different edition and is not imported. The encoding remains soap:Encoding." .
+
+soap:Coverage-c-3-validating-using-more-specific-schemas a cov:ClauseCoverage ;
+    cov:clauseNumber "c-3-validating-using-more-specific-schemas" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A more specific schema is an XML Schema document of the 28 October 2004 edition, which has no ontology. The 5 April 2012 structures edition is a different edition and is not imported. The encoding remains soap:Encoding." .
+
+soap:Coverage-d-acknowledgements-non-normative a cov:ClauseCoverage ;
+    cov:clauseNumber "d-acknowledgements-non-normative" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Heading \"D. Acknowledgements (Non-Normative)\". OWL 2 DL cannot state this heading as a class. The SOAP constructs it sits beside stay the classes of the messaging, adjunct, optimization, and representation modules." .
+
+soap:Coverage-1-2-1-relationship-to-the-soap-processing-model a cov:ClauseCoverage ;
+    cov:clauseNumber "1-2-1-relationship-to-the-soap-processing-model" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:RepresentationHeaderBlock .
+
+soap:Coverage-2-soap-feature-name a cov:ClauseCoverage ;
+    cov:clauseNumber "2-soap-feature-name" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:RepresentationFeature .
+
+soap:Coverage-3-soap-module-name a cov:ClauseCoverage ;
+    cov:clauseNumber "3-soap-module-name" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:RepresentationModule .
+
+soap:Coverage-4-2-1-rep-representation-element a cov:ClauseCoverage ;
+    cov:clauseNumber "4-2-1-rep-representation-element" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:RepresentationHeaderBlock .
+
+soap:Coverage-4-2-2-resource-attribute a cov:ClauseCoverage ;
+    cov:clauseNumber "4-2-2-resource-attribute" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:ResourceAttribute .
+
+soap:Coverage-4-2-3-reinsert-attribute a cov:ClauseCoverage ;
+    cov:clauseNumber "4-2-3-reinsert-attribute" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:ReinsertAttribute .
+
+soap:Coverage-4-2-4-rep-data-element a cov:ClauseCoverage ;
+    cov:clauseNumber "4-2-4-rep-data-element" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:RepresentationData .
+
+soap:Coverage-4-3-1-soap-header-block-attributes a cov:ClauseCoverage ;
+    cov:clauseNumber "4-3-1-soap-header-block-attributes" ;
+    cov:status "encoded" ;
+    cov:addressedBy soap:RoleAttribute .
+
+soap:Coverage-4-3-2-specifying-the-media-type a cov:ClauseCoverage ;
+    cov:clauseNumber "4-3-2-specifying-the-media-type" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The Working Draft Assigning Media Types to Binary Data in XML, 2 November 2004, has no ontology. The header block remains soap:RepresentationHeaderBlock. A media-type token from that draft is not a class." .
+
+soap:Coverage-4-3-3-extension-example-http-resolver-extension a cov:ClauseCoverage ;
+    cov:clauseNumber "4-3-3-extension-example-http-resolver-extension" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Heading \"4.3.3 Extension example: HTTP resolver extension\". OWL 2 DL cannot state this heading as a class. The SOAP constructs it sits beside stay the classes of the messaging, adjunct, optimization, and representation modules." .
+
+soap:Coverage-http-extension a cov:ClauseCoverage ;
+    cov:clauseNumber "http-extension" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Heading \"A References\". OWL 2 DL cannot state this heading as a class. The SOAP constructs it sits beside stay the classes of the messaging, adjunct, optimization, and representation modules." .
+
+soap:Coverage-xmlmime a cov:ClauseCoverage ;
+    cov:clauseNumber "xmlmime" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Heading \"B Acknowledgements (Non-Normative)\". OWL 2 DL cannot state this heading as a class. The SOAP constructs it sits beside stay the classes of the messaging, adjunct, optimization, and representation modules." .
+

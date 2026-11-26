@@ -1,0 +1,23 @@
+@prefix soap: <https://hiltonroscoe.com/ns/gufo/soap#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/soap#foundational-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/soap#> ;
+    dc:title "gUFO-SOAP 1.2 spine examples"@en ;
+    rdfs:comment "The four pinned recommendations. No domain class."@en .
+
+soap:part1Recommendation a markup:Recommendation ;
+    rdfs:label "SOAP Version 1.2 Part 1: Messaging Framework (Second Edition), 27 April 2007"@en ;
+    rdfs:comment "The tracked recommendation. No corrigendum file is pinned."@en .
+
+soap:part2Recommendation a markup:Recommendation ;
+    rdfs:label "SOAP Version 1.2 Part 2: Adjuncts (Second Edition), 27 April 2007"@en .
+
+soap:mtomRecommendation a markup:Recommendation ;
+    rdfs:label "SOAP Message Transmission Optimization Mechanism, 25 January 2005"@en .
+
+soap:representationRecommendation a markup:Recommendation ;
+    rdfs:label "Resource Representation SOAP Header Block, 25 January 2005"@en .

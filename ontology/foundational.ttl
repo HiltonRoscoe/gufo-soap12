@@ -1,0 +1,70 @@
+@prefix soap: <https://hiltonroscoe.com/ns/gufo/soap#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Reference rows, before any domain axiom. The clause map is docs/clause-map.md.
+#
+# Infoset. Cited edition "XML Information Set (Second Edition), 4 February 2004".
+# Modeled edition "XML Information Set (Second Edition), 4 February 2004".
+# The entry prints 04 February 2004. That is the same document, edition, and date.
+# The latest-version link is not another edition. Not implementation-defined.
+# No owner axiom is false of a SOAP element information item: it is an abstract
+# description of an element, not the markup, and the item kinds stay disjoint.
+# This spine imports the infoset and does not redeclare an information item.
+#
+# XSD structures. Cited "XML Schema Part 1: Structures Second Edition, 28 October 2004".
+# Modeled "W3C XML Schema Definition Language (XSD) 1.1 Part 1: Structures,
+# W3C Recommendation 5 April 2012". T2. Not an import. Not a subclass.
+# XSD datatypes. Cited "XML Schema Part 2: Datatypes Second Edition, 28 October 2004".
+# Modeled "W3C XML Schema Definition Language (XSD) 1.1 Part 2: Datatypes,
+# W3C Recommendation 5 April 2012". T2. Not an import. No datatype class here.
+#
+# XML 1.0 Fourth Edition, 16 August 2006, against Fifth Edition, 26 November 2008. T2.
+# Namespaces in XML Second Edition, 16 August 2006, against the Third Edition
+# of 8 December 2009. T2. XML Base, 27 June 2001, against the Second Edition
+# of 28 January 2009. T2. None of those ontologies is imported.
+#
+# RFC 3986, January 2005, is the same document and date as
+# "RFC 3986, STD 66, January 2005". The owner axiom that is false: uri:URI
+# matches the generic URI syntax. Section 6 allows a relative value, and a
+# relative value does not match that syntax. Not an import. Not a subclass.
+# soap:UriValue aligns with uri:URI. The alignment module states that triple.
+#
+# XOP, 25 January 2005, has no repository. Not an import of
+# https://hiltonroscoe.com/ns/gufo/xop#. No XOP class is declared here.
+#
+# This spine does not import https://hiltonroscoe.com/ns/gufo/citation#
+# or https://hiltonroscoe.com/ns/gufo/coverage#.
+
+<https://hiltonroscoe.com/ns/gufo/soap#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> ,
+            <https://hiltonroscoe.com/ns/gufo/markup#> ,
+            <https://hiltonroscoe.com/ns/gufo/infoset#> ,
+            <https://hiltonroscoe.com/ns/gufo/infoset#information-items> ;
+    dc:title "gUFO-SOAP 1.2 spine"@en ;
+    rdfs:comment """
+        Spine of SOAP Version 1.2 Part 1 (Second Edition), 27 April 2007,
+        with Part 2, MTOM, and the resource-representation header.
+        Imports gUFO, markup, and the information set of 4 February 2004.
+        No domain class is declared in this file.
+        XSD 1.1 is a different edition from the 28 October 2004 entries and is not imported.
+        RFC 3986 is the same date, and the generic-URI-syntax axiom is false of a SOAP value that may be relative, so the URI ontology is not imported.
+        XOP is a citation. https://hiltonroscoe.com/ns/gufo/xop# is not imported.
+        The citation vocabulary is not imported here.
+        Do not paste specification text.
+        soap:specQuote is declared for local fidelity checks and must stay unused.
+        Clause numbers use https://hiltonroscoe.com/ns/gufo/coverage#clauseNumber, declared below.
+    """@en .
+
+soap:specQuote a owl:AnnotationProperty ;
+    rdfs:label "specification quotation"@en ;
+    rdfs:comment "Local fidelity annotation. Committed files contain zero triples of this property."@en .
+
+# Shared coverage vocabulary. Declared here so this module is OWL 2 DL.
+# This module does not import https://hiltonroscoe.com/ns/gufo/coverage#.
+cov:clauseNumber a owl:AnnotationProperty .
+
+skos:definition a owl:AnnotationProperty .

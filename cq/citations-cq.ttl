@@ -1,0 +1,29 @@
+@prefix soap: <https://hiltonroscoe.com/ns/gufo/soap#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/soap#citations-cq> a owl:Ontology ;
+    dc:title "gUFO-SOAP 1.2 citation questions"@en ;
+    rdfs:comment "The cited edition and the modeled edition are asserted strings. A difference is not an import."@en .
+
+soap:cq-edition-strings a cq:Question ;
+    cq:id "edition-strings" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX soap: <https://hiltonroscoe.com/ns/gufo/soap#>
+        PREFIX cit: <https://hiltonroscoe.com/ns/gufo/citation#>
+        ASK {
+            soap:infosetCitation cit:citedEdition "XML Information Set (Second Edition), 4 February 2004" .
+            <https://hiltonroscoe.com/ns/gufo/infoset#> cit:modeledEdition "XML Information Set (Second Edition), 4 February 2004" .
+            soap:xsdStructuresCitation cit:citedEdition "XML Schema Part 1: Structures Second Edition, 28 October 2004" .
+            <https://hiltonroscoe.com/ns/gufo/xsdstr#> cit:modeledEdition "W3C XML Schema Definition Language (XSD) 1.1 Part 1: Structures, W3C Recommendation 5 April 2012" .
+            soap:rfc3986Citation cit:citedEdition "RFC 3986, STD 66, January 2005" .
+            <https://hiltonroscoe.com/ns/gufo/uri#> cit:modeledEdition "RFC 3986, STD 66, January 2005" .
+            soap:xopCitation cit:citedEdition "XML-binary Optimized Packaging, 25 January 2005" .
+        }
+        """ .
