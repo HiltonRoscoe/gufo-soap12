@@ -1,0 +1,75 @@
+@prefix soap: <https://hiltonroscoe.com/ns/gufo/soap#> .
+@prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# Rows before the axioms.
+# The representation header is a header block. It subclasses soap:HeaderBlock
+# and is an instance of soap:HeaderBlockType. No local classifies property.
+# XOP is not imported. The media-type working draft of 2 November 2004 is not
+# axiomatized. XML Schema Second Edition, 28 October 2004, is not imported.
+# No owner axiom of an element information item is false of this header block.
+
+<https://hiltonroscoe.com/ns/gufo/soap#representation> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/soap#> ;
+    rdfs:label "SOAP resource representation header"@en ;
+    rdfs:comment """
+        Resource Representation SOAP Header Block.
+        RepresentationHeaderBlock is a header block and a header-block type.
+        RepresentationData is an element information item.
+        ResourceAttribute and ReinsertAttribute are attribute information items.
+        RepresentationFeature is a SOAP feature. RepresentationModule is a module.
+    """@en .
+
+skos:definition a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+
+soap:RepresentationFeature a soap:SoapFeature ;
+    rdfs:label "resource representation feature"@en ;
+    skos:definition "The feature that carries a representation of a resource in a SOAP header."@en ;
+    cov:clauseNumber "2-soap-feature-name" .
+
+soap:RepresentationModule a soap:SoapModule ;
+    rdfs:label "resource representation module"@en ;
+    skos:definition "The module that specifies the representation header block."@en ;
+    cov:clauseNumber "3-soap-module-name" ;
+    soap:specifiesHeaderBlock soap:RepresentationHeaderBlock .
+
+soap:RepresentationHeaderBlock a owl:Class , gufo:AbstractIndividualType , soap:HeaderBlockType ;
+    rdfs:subClassOf soap:HeaderBlock ;
+    rdfs:label "representation header block"@en ;
+    skos:definition "A header block that carries a representation of one resource, including the resource identifier and the data."@en ;
+    cov:clauseNumber "4-2-1-rep-representation-element" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Also an instance of soap:HeaderBlockType, and a subclass of soap:HeaderBlock. No owner axiom of an element information item is false of this class."@en .
+
+soap:RepresentationData a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf infoset:ElementInformationItem ;
+    rdfs:label "representation data"@en ;
+    skos:definition "The element information item that carries the octets or the XML of a resource representation."@en ;
+    cov:clauseNumber "4-2-4-rep-data-element" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+soap:ResourceAttribute a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf infoset:AttributeInformationItem ;
+    rdfs:label "resource attribute"@en ;
+    skos:definition "An attribute information item that identifies the resource whose representation is carried."@en ;
+    cov:clauseNumber "4-2-2-resource-attribute" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The value is a soap:UriValue, not a second URI class."@en .
+
+soap:ReinsertAttribute a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf infoset:AttributeInformationItem ;
+    rdfs:label "reinsert attribute"@en ;
+    skos:definition "An attribute information item that says whether a removed representation is put back when the message is forwarded."@en ;
+    cov:clauseNumber "4-2-3-reinsert-attribute" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+soap:identifiesResource a owl:ObjectProperty ;
+    rdfs:domain soap:ResourceAttribute ;
+    rdfs:range soap:UriValue ;
+    rdfs:label "identifies resource"@en ;
+    skos:definition "Relates a resource attribute to the URI value of the resource."@en .
+
+soap:RepresentationHeaderBlock owl:disjointWith soap:Fault , soap:UpgradeHeaderBlock , soap:NotUnderstoodHeaderBlock .

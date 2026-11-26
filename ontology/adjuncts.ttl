@@ -1,0 +1,262 @@
+@prefix soap: <https://hiltonroscoe.com/ns/gufo/soap#> .
+@prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# Rows before the axioms.
+# The data graph is not an element information item and not a schema component.
+# XML Schema Part 1 and Part 2 Second Edition, 28 October 2004, are not the
+# 5 April 2012 models. This module does not import those ontologies and does
+# not declare a datatype. Encoding leaves that need the 2004 type system are
+# recorded. The graph, the edges, and the nodes are classes here.
+# No owner axiom of an attribute information item is false of the encoding
+# attributes: each is an abstract description of one attribute.
+
+<https://hiltonroscoe.com/ns/gufo/soap#adjuncts> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/soap#> ;
+    rdfs:label "SOAP adjuncts"@en ;
+    rdfs:comment """
+        Part 2. The graph and its nodes are abstract individuals.
+        An edge is an abstract individual, not a relator: the nodes are not endurants.
+        Encoding and the RPC convention are rule-sets.
+        EncodingRun is an event. RequestResponseExchange and ResponseExchange
+        are events and instances of the exchange pattern.
+        WebMethodFeature and ActionFeature are feature individuals.
+        HttpBinding is a protocol binding. Contexts are situations.
+        FeatureProperty is an abstract individual.
+    """@en .
+
+skos:definition a owl:AnnotationProperty .
+cov:clauseNumber a owl:AnnotationProperty .
+
+soap:DataGraph a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith soap:Envelope , infoset:ElementInformationItem ;
+    rdfs:label "SOAP data graph"@en ;
+    skos:definition "A directed graph of nodes and labeled edges in the SOAP data model. It is not an element information item."@en ;
+    cov:clauseNumber "2-3-values" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The encoding that writes the graph as elements is soap:EncodingRun."@en .
+
+soap:GraphNode a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith soap:Envelope ;
+    rdfs:label "SOAP graph node"@en ;
+    skos:definition "A node of a SOAP data graph. It is a simple value, a struct, or an array."@en ;
+    cov:clauseNumber "2-3-values" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+soap:GraphEdge a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "SOAP graph edge"@en ;
+    skos:definition "A directed connection from one graph node to another, carrying one label."@en ;
+    cov:clauseNumber "2-1-1-edge-labels" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Not a relator: the ends are abstract nodes, not endurants."@en .
+
+soap:EdgeLabel a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "edge label"@en ;
+    skos:definition "The name on a graph edge. A struct uses distinct labels. An array may repeat a label and still distinguish positions."@en ;
+    cov:clauseNumber "2-1-1-edge-labels" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+soap:SimpleValue a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf soap:GraphNode ;
+    rdfs:label "simple value"@en ;
+    skos:definition "A graph node that carries one lexical value and does not itself have outbound edges."@en ;
+    cov:clauseNumber "3-1-2-encoding-simple-values" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The schema type name of the 28 October 2004 datatype edition is not declared here."@en .
+
+soap:StructValue a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf soap:GraphNode ;
+    rdfs:label "struct value"@en ;
+    skos:definition "A compound graph node whose outbound edges have distinct labels."@en ;
+    cov:clauseNumber "3-1-3-encoding-compound-values" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+soap:ArrayValue a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf soap:GraphNode ;
+    rdfs:label "array value"@en ;
+    skos:definition "A compound graph node whose outbound edges are distinguished by position."@en ;
+    cov:clauseNumber "3-1-3-encoding-compound-values" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+soap:SingleReferenceNode a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf soap:GraphNode ;
+    rdfs:label "single-reference node"@en ;
+    skos:definition "A graph node that is the target of at most one edge."@en ;
+    cov:clauseNumber "2-2-1-single-and-multi-reference-nodes" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+soap:MultiReferenceNode a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf soap:GraphNode ;
+    owl:disjointWith soap:SingleReferenceNode ;
+    rdfs:label "multi-reference node"@en ;
+    skos:definition "A graph node that is the target of more than one edge, or that is identified so that it can be."@en ;
+    cov:clauseNumber "2-2-1-single-and-multi-reference-nodes" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+soap:edgeSource a owl:ObjectProperty ;
+    rdfs:domain soap:GraphEdge ;
+    rdfs:range soap:GraphNode ;
+    rdfs:label "edge source"@en ;
+    skos:definition "Relates an edge to the node it leaves."@en .
+
+soap:edgeTarget a owl:ObjectProperty ;
+    rdfs:domain soap:GraphEdge ;
+    rdfs:range soap:GraphNode ;
+    rdfs:label "edge target"@en ;
+    skos:definition "Relates an edge to the node it enters."@en .
+
+soap:hasLabel a owl:ObjectProperty ;
+    rdfs:domain soap:GraphEdge ;
+    rdfs:range soap:EdgeLabel ;
+    rdfs:label "has label"@en ;
+    skos:definition "Relates an edge to its label."@en .
+
+soap:Encoding a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    rdfs:label "SOAP encoding"@en ;
+    skos:definition "The rule-set that relates a SOAP data graph to element information items. It is not the graph and not the run that applies it."@en ;
+    cov:clauseNumber "4-2-3-soap-encoding-restriction" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+soap:EncodingRun a owl:Class , gufo:EventType ;
+    rdfs:subClassOf gufo:Event ;
+    rdfs:label "encoding run"@en ;
+    skos:definition "An event in which a SOAP data graph is written as element information items, or read back from them."@en ;
+    cov:clauseNumber "3-1-1-encoding-graph-edges-and-nodes" ;
+    rdfs:comment "Particular: event. Stereotype: gufo:EventType. The mapping steps and the 2004 datatype edition are not this event."@en .
+
+soap:ItemTypeAttribute a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf infoset:AttributeInformationItem ;
+    rdfs:label "itemType attribute"@en ;
+    skos:definition "An attribute information item that names the item type of an array."@en ;
+    cov:clauseNumber "3-1-4-1-itemtype-attribute-information-item" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. No owner axiom of an attribute information item is false of this class."@en .
+
+soap:IdAttribute a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf infoset:AttributeInformationItem ;
+    rdfs:label "id attribute"@en ;
+    skos:definition "An attribute information item that assigns an identifier to an encoded element."@en ;
+    cov:clauseNumber "3-1-5-1-id-attribute-information-item" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+soap:RefAttribute a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf infoset:AttributeInformationItem ;
+    owl:disjointWith soap:IdAttribute ;
+    rdfs:label "ref attribute"@en ;
+    skos:definition "An attribute information item that points at the identifier of an encoded element."@en ;
+    cov:clauseNumber "3-1-5-2-ref-attribute-information-item" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The same item is not an id attribute. Sameness of values across a document is not stated here."@en .
+
+soap:NodeTypeAttribute a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf infoset:AttributeInformationItem ;
+    rdfs:label "nodeType attribute"@en ;
+    skos:definition "An attribute information item that says whether an encoded node is a simple value, a struct, or an array."@en ;
+    cov:clauseNumber "3-1-7-nodetype-attribute-information-item" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+soap:ArraySizeAttribute a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf infoset:AttributeInformationItem ;
+    rdfs:label "arraySize attribute"@en ;
+    skos:definition "An attribute information item that carries the size list of an array."@en ;
+    cov:clauseNumber "section" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The asterisk grammar of the size list is not a class."@en .
+
+soap:RpcConvention a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    rdfs:label "RPC convention"@en ;
+    skos:definition "The rule-set that uses the data graph and the encoding for a remote call and its response."@en ;
+    cov:clauseNumber "4-2-3-soap-encoding-restriction" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+soap:RpcInvocation a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf soap:BodyChild ;
+    rdfs:label "RPC invocation"@en ;
+    skos:definition "A body child that carries the call structured by the RPC convention."@en ;
+    cov:clauseNumber "4-2-1-rpc-invocation" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+soap:RpcResponse a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf soap:BodyChild ;
+    rdfs:label "RPC response"@en ;
+    skos:definition "A body child that carries the result structured by the RPC convention."@en ;
+    cov:clauseNumber "4-2-2-rpc-response" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+soap:RpcFault a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf soap:Fault ;
+    rdfs:label "RPC fault"@en ;
+    skos:definition "A fault used when an RPC convention fails."@en ;
+    cov:clauseNumber "4-4-rpc-faults" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+soap:FeatureProperty a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    rdfs:label "feature property"@en ;
+    skos:definition "A named slot in the convention for describing features and bindings. It is not a quality of a node."@en ;
+    cov:clauseNumber "5-1-1-properties" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType."@en .
+
+soap:MessageExchangeContext a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf gufo:Situation ;
+    rdfs:label "message exchange context"@en ;
+    skos:definition "A situation that holds the property values of one message exchange."@en ;
+    cov:clauseNumber "5-1-2-1-message-exchange-context" ;
+    rdfs:comment "Particular: situation. Stereotype: gufo:SituationType."@en .
+
+soap:EnvironmentContext a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf gufo:Situation ;
+    rdfs:label "environment context"@en ;
+    skos:definition "A situation that holds property values outside a single message exchange."@en ;
+    cov:clauseNumber "5-1-2-2-environment-context" ;
+    rdfs:comment "Particular: situation. Stereotype: gufo:SituationType."@en .
+
+soap:RequestResponseExchange a owl:Class , gufo:EventType , soap:MessageExchangePattern ;
+    rdfs:subClassOf soap:MessageExchange ;
+    rdfs:label "request-response exchange"@en ;
+    skos:definition "An event in which a requesting node sends a message and a responding node returns a message."@en ;
+    cov:clauseNumber "6-2-1-soap-feature-name" ;
+    rdfs:comment "Particular: event. Stereotype: gufo:EventType. Also an instance of soap:MessageExchangePattern, and a subclass of soap:MessageExchange. The state table is not this class."@en .
+
+soap:ResponseExchange a owl:Class , gufo:EventType , soap:MessageExchangePattern ;
+    rdfs:subClassOf soap:MessageExchange ;
+    rdfs:label "SOAP-response exchange"@en ;
+    skos:definition "An event in which a response message is returned for a non-SOAP request."@en ;
+    cov:clauseNumber "6-3-1-soap-feature-name" ;
+    rdfs:comment "Particular: event. Stereotype: gufo:EventType. Also an instance of soap:MessageExchangePattern, and a subclass of soap:MessageExchange."@en .
+
+soap:WebMethodFeature a soap:SoapFeature ;
+    rdfs:label "SOAP web method feature"@en ;
+    skos:definition "The feature that names the Web method of a request."@en ;
+    cov:clauseNumber "6-4-1-soap-feature-name" .
+
+soap:ActionFeature a soap:SoapFeature ;
+    rdfs:label "SOAP action feature"@en ;
+    skos:definition "The feature that carries an action identifier for a message."@en ;
+    cov:clauseNumber "6-5-1-soap-feature-name" .
+
+soap:HttpBinding a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf soap:ProtocolBinding ;
+    rdfs:label "SOAP HTTP binding"@en ;
+    skos:definition "The protocol binding that carries SOAP messages in HTTP."@en ;
+    cov:clauseNumber "7-2-binding-name" ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The HTTP state tables and RFC 2616 are not this class."@en .
+
+soap:DecodingFailure a owl:Class , gufo:SituationType ;
+    rdfs:subClassOf soap:ProcessingFailure ;
+    rdfs:label "decoding failure"@en ;
+    skos:definition "A processing failure that occurs while reading an encoded graph."@en ;
+    cov:clauseNumber "3-2-decoding-faults" ;
+    rdfs:comment "Particular: situation. Stereotype: gufo:SituationType."@en .
+
+[ a owl:AllDisjointClasses ;
+  owl:members ( soap:SimpleValue soap:StructValue soap:ArrayValue )
+] .
+
+soap:RpcInvocation owl:disjointWith soap:Fault .
+soap:DataGraph owl:disjointWith soap:GraphNode .

@@ -1,0 +1,153 @@
+@prefix soap: <https://hiltonroscoe.com/ns/gufo/soap#> .
+@prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/soap#messaging-cq> a owl:Ontology ;
+    dc:title "gUFO-SOAP 1.2 competency questions"@en ;
+    rdfs:comment "Positives are entailments. Negatives are inconsistency probes or an asserted disjoint. No expected count of 0."@en .
+
+soap:cq-envelope-is-element-item a cq:Question ;
+    cq:id "envelope-is-element-item" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX soap: <https://hiltonroscoe.com/ns/gufo/soap#>
+        PREFIX infoset: <https://hiltonroscoe.com/ns/gufo/infoset#>
+        SELECT ?envelope WHERE {
+            ?envelope a soap:Envelope , infoset:ElementInformationItem .
+            FILTER (?envelope = soap:sampleEnvelope)
+        }
+        """ .
+
+soap:cq-header-block-type a cq:Question ;
+    cq:id "header-block-type-categorizes" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX soap: <https://hiltonroscoe.com/ns/gufo/soap#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        SELECT ?base WHERE {
+            soap:HeaderBlockType a gufo:Type ;
+                gufo:categorizes ?base .
+            FILTER (?base = soap:HeaderBlock)
+        }
+        """ .
+
+soap:cq-exchange-pattern a cq:Question ;
+    cq:id "exchange-pattern-categorizes" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX soap: <https://hiltonroscoe.com/ns/gufo/soap#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        SELECT ?base WHERE {
+            soap:MessageExchangePattern a gufo:Type ;
+                gufo:categorizes ?base .
+            soap:RequestResponseExchange rdfs:subClassOf ?base .
+            FILTER (?base = soap:MessageExchange)
+        }
+        """ .
+
+soap:cq-uri-aligns a cq:Question ;
+    cq:id "uri-value-aligns" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX soap: <https://hiltonroscoe.com/ns/gufo/soap#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        SELECT ?target WHERE {
+            soap:UriValue markup:alignsWith ?target .
+            FILTER (?target = <https://hiltonroscoe.com/ns/gufo/uri#URI>)
+        }
+        """ .
+
+soap:cq-representation-subclass a cq:Question ;
+    cq:id "representation-block-subclasses-header-block" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX soap: <https://hiltonroscoe.com/ns/gufo/soap#>
+        PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+        SELECT ?block WHERE {
+            ?block rdfs:subClassOf soap:HeaderBlock .
+            FILTER (?block = soap:RepresentationHeaderBlock)
+        }
+        """ .
+
+soap:cq-envelope-not-header a cq:Question ;
+    cq:id "envelope-is-not-a-header" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix soap: <https://hiltonroscoe.com/ns/gufo/soap#> .
+        soap:badEnvelope a soap:Envelope , soap:Header .
+        """ .
+
+soap:cq-two-bodies a cq:Question ;
+    cq:id "envelope-has-one-body" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix soap: <https://hiltonroscoe.com/ns/gufo/soap#> .
+        @prefix owl: <http://www.w3.org/2002/07/owl#> .
+        soap:hasBody a owl:ObjectProperty .
+        soap:twoBody a soap:Envelope ;
+            soap:hasBody soap:bodyOne , soap:bodyTwo .
+        soap:bodyOne a soap:Body .
+        soap:bodyTwo a soap:Body .
+        soap:bodyOne owl:differentFrom soap:bodyTwo .
+        """ .
+
+soap:cq-type-is-not-the-block a cq:Question ;
+    cq:id "representation-type-is-not-a-block" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix soap: <https://hiltonroscoe.com/ns/gufo/soap#> .
+        soap:RepresentationHeaderBlock a soap:HeaderBlock .
+        """ .
+
+soap:cq-pattern-is-not-the-exchange a cq:Question ;
+    cq:id "pattern-is-not-an-exchange" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix soap: <https://hiltonroscoe.com/ns/gufo/soap#> .
+        soap:RequestResponseExchange a soap:MessageExchange .
+        """ .
+
+soap:cq-uri-is-not-a-node a cq:Question ;
+    cq:id "uri-value-is-not-a-node" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix soap: <https://hiltonroscoe.com/ns/gufo/soap#> .
+        soap:envelopeNamespaceName a soap:SoapNode .
+        """ .
+
+soap:cq-graph-is-not-envelope a cq:Question ;
+    cq:id "graph-node-is-not-an-envelope" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix soap: <https://hiltonroscoe.com/ns/gufo/soap#> .
+        soap:badGraph a soap:GraphNode , soap:Envelope .
+        """ .
+
+soap:cq-envelope-disjoint-comment a cq:Question ;
+    cq:id "envelope-disjoint-comment-item" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left soap:Envelope ;
+    cq:right <https://hiltonroscoe.com/ns/gufo/infoset#CommentInformationItem> .

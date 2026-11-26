@@ -1,0 +1,139 @@
+@prefix soap: <https://hiltonroscoe.com/ns/gufo/soap#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Citation records. This module imports the citation vocabulary.
+# The spine does not. These properties are bookkeeping, not the domain T-box.
+# A cited edition that differs from the modeled edition is not an import.
+# https://hiltonroscoe.com/ns/gufo/xop# is not imported: no ontology document exists.
+
+<https://hiltonroscoe.com/ns/gufo/soap#citations> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/citation#> ,
+            <https://hiltonroscoe.com/ns/gufo/markup#> ;
+    dc:title "gUFO-SOAP 1.2 citation records"@en ;
+    rdfs:comment "Edition strings for documents incorporated by reference. No classes of those documents are declared here."@en .
+
+soap:infosetCitation a markup:ReferencedPublication , markup:Recommendation ;
+    rdfs:label "XML Information Set (Second Edition)"@en ;
+    cit:citedEdition "XML Information Set (Second Edition), 4 February 2004" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/infoset#> ;
+    rdfs:comment "The entry names the Second Edition. The printed day 04 February 2004 is that date. Same edition. The spine imports it. No owner axiom is false of a SOAP element information item."@en .
+
+<https://hiltonroscoe.com/ns/gufo/infoset#> cit:modeledEdition "XML Information Set (Second Edition), 4 February 2004" .
+
+soap:xsdStructuresCitation a markup:ReferencedPublication , markup:Recommendation ;
+    rdfs:label "XML Schema Part 1: Structures Second Edition"@en ;
+    cit:citedEdition "XML Schema Part 1: Structures Second Edition, 28 October 2004" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xsdstr#> ;
+    rdfs:comment "Cited edition is the Second Edition of 28 October 2004. The modeled edition is XSD 1.1 Part 1 of 5 April 2012. Different edition. Not an import. Not a subclass. No schema component is declared in the SOAP namespace."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xsdstr#> cit:modeledEdition "W3C XML Schema Definition Language (XSD) 1.1 Part 1: Structures, W3C Recommendation 5 April 2012" .
+
+soap:xsdDatatypesCitation a markup:ReferencedPublication , markup:Recommendation ;
+    rdfs:label "XML Schema Part 2: Datatypes Second Edition"@en ;
+    cit:citedEdition "XML Schema Part 2: Datatypes Second Edition, 28 October 2004" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xsddt#> ;
+    rdfs:comment "Cited edition is the Second Edition of 28 October 2004. The modeled edition is XSD 1.1 Part 2 of 5 April 2012. Different edition. Not an import. Not a subclass. The 2004 edition has no ontology. Encoding leaves name that missing owner."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xsddt#> cit:modeledEdition "W3C XML Schema Definition Language (XSD) 1.1 Part 2: Datatypes, W3C Recommendation 5 April 2012" .
+
+soap:xmlCitation a markup:ReferencedPublication , markup:Recommendation ;
+    rdfs:label "XML 1.0 (Fourth Edition)"@en ;
+    cit:citedEdition "Extensible Markup Language (XML) 1.0 (Fourth Edition), 16 August 2006" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xml#> ;
+    rdfs:comment "Cited edition is the Fourth Edition of 16 August 2006. The modeled edition is the Fifth Edition of 26 November 2008. Not an import. A SOAP envelope is not a subclass of an element."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xml#> cit:modeledEdition "XML 1.0 Fifth Edition, 26 November 2008" .
+
+soap:namespacesCitation a markup:ReferencedPublication , markup:Recommendation ;
+    rdfs:label "Namespaces in XML (Second Edition)"@en ;
+    cit:citedEdition "Namespaces in XML (Second Edition), 16 August 2006" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlns#> ;
+    rdfs:comment "Cited edition is the Second Edition of 16 August 2006. The modeled edition is the Third Edition of 8 December 2009. Not an import."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xmlns#> cit:modeledEdition "Namespaces in XML 1.0 Third Edition, 8 December 2009" .
+
+soap:xmlBaseCitation a markup:ReferencedPublication , markup:Recommendation ;
+    rdfs:label "XML Base"@en ;
+    cit:citedEdition "XML Base, 27 June 2001" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/xmlbase#> ;
+    rdfs:comment "Cited edition is 27 June 2001. The modeled edition is the Second Edition of 28 January 2009. Not an import. This ontology does not declare a base-URI quality."@en .
+
+<https://hiltonroscoe.com/ns/gufo/xmlbase#> cit:modeledEdition "XML Base (Second Edition), 28 January 2009" .
+
+soap:rfc3986Citation a markup:ReferencedPublication ;
+    rdfs:label "RFC 3986"@en ;
+    cit:citedEdition "RFC 3986, STD 66, January 2005" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/uri#> ;
+    rdfs:comment "Same document and date as the modeled edition. The owner axiom that is false: uri:URI matches the generic URI syntax. Section 6 allows a relative value, and a relative value does not match that syntax. Not an import. Not a subclass. markup:alignsWith names that axiom."@en .
+
+<https://hiltonroscoe.com/ns/gufo/uri#> cit:modeledEdition "RFC 3986, STD 66, January 2005" .
+
+soap:rfc2396Citation a markup:ReferencedPublication ;
+    rdfs:label "RFC 2396"@en ;
+    cit:citedEdition "RFC 2396, August 1998" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/uri#> ;
+    rdfs:comment "MTOM and the representation header cite RFC 2396, August 1998. The URI ontology models RFC 3986, STD 66, January 2005. Different edition. Not an import under the 2396 name."@en .
+
+soap:rfc3987Citation a markup:ReferencedPublication ;
+    rdfs:label "RFC 3987"@en ;
+    cit:citedEdition "RFC 3987, January 2005" ;
+    rdfs:comment "Informative. It tells a sender how to encode an IRI as a URI. soap:UriValue is not an IRI. Not an import of https://hiltonroscoe.com/ns/gufo/iri#."@en .
+
+soap:rfc2119Citation a markup:ReferencedPublication ;
+    rdfs:label "RFC 2119"@en ;
+    cit:citedEdition "RFC 2119, March 1997" ;
+    rdfs:comment "Requirement keywords. No ontology."@en .
+
+soap:rfc2616Citation a markup:ReferencedPublication ;
+    rdfs:label "RFC 2616"@en ;
+    cit:citedEdition "RFC 2616, June 1999" ;
+    rdfs:comment "HTTP/1.1. No ontology. The HTTP state tables are recorded."@en .
+
+soap:rfc3023Citation a markup:ReferencedPublication ;
+    rdfs:label "RFC 3023"@en ;
+    cit:citedEdition "RFC 3023, January 2001" ;
+    rdfs:comment "XML media types. No ontology of this RFC. Not the later media-type registry."@en .
+
+soap:rfc2387Citation a markup:ReferencedPublication ;
+    rdfs:label "RFC 2387"@en ;
+    cit:citedEdition "RFC 2387, August 1998" ;
+    rdfs:comment "MIME multipart/related. No ontology. The package construction is recorded."@en .
+
+soap:xopCitation a markup:ReferencedPublication , markup:Recommendation ;
+    rdfs:label "XML-binary Optimized Packaging"@en ;
+    cit:citedEdition "XML-binary Optimized Packaging, 25 January 2005" ;
+    rdfs:comment "No repository. Not an import of https://hiltonroscoe.com/ns/gufo/xop#. No XOP class is declared in the SOAP namespace. Packaging leaves name that missing owner."@en .
+
+soap:soap11Citation a markup:ReferencedPublication ;
+    rdfs:label "SOAP 1.1"@en ;
+    cit:citedEdition "SOAP 1.1, W3C Note, 8 May 2000" ;
+    rdfs:comment "The this-version URL of the informative entry is the Note of 8 May 2000. Not this recommendation. The version-transition procedure is recorded. No ontology."@en .
+
+soap:attachmentFeatureCitation a markup:ReferencedPublication ;
+    rdfs:label "SOAP 1.2 Attachment Feature"@en ;
+    cit:citedEdition "SOAP 1.2 Attachment Feature, W3C Note, 8 June 2004" ;
+    rdfs:comment "A Note. Not axiomatized."@en .
+
+soap:optimizationUseCasesCitation a markup:ReferencedPublication ;
+    rdfs:label "SOAP optimized serialization use cases"@en ;
+    cit:citedEdition "SOAP Optimized Serialization Use Cases and Requirements, Working Draft, 8 June 2004" ;
+    rdfs:comment "A Working Draft. Not axiomatized."@en .
+
+soap:xmlMediaTypesDraftCitation a markup:ReferencedPublication ;
+    rdfs:label "Assigning Media Types to Binary Data in XML"@en ;
+    cit:citedEdition "Assigning Media Types to Binary Data in XML, Working Draft, 2 November 2004" ;
+    rdfs:comment "A Working Draft. Not axiomatized. The representation header does not declare a media-type class from it."@en .
+
+soap:part1FirstEditionCitation a markup:ReferencedPublication , markup:Recommendation ;
+    rdfs:label "SOAP Version 1.2 Part 1, 24 June 2003"@en ;
+    cit:citedEdition "SOAP Version 1.2 Part 1: Messaging Framework, 24 June 2003" ;
+    rdfs:comment "The edition MTOM and the representation header name. This ontology models the Second Edition of 27 April 2007. No separate ontology of the 2003 edition."@en .
+
+soap:primerCitation a markup:ReferencedPublication , markup:Recommendation ;
+    rdfs:label "SOAP Version 1.2 Part 0: Primer (Second Edition)"@en ;
+    cit:citedEdition "SOAP Version 1.2 Part 0: Primer (Second Edition), 27 April 2007" ;
+    rdfs:comment "Informative primer. Not a second language."@en .

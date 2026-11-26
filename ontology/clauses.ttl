@@ -1,0 +1,910 @@
+@prefix soap: <https://hiltonroscoe.com/ns/gufo/soap#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/soap#clauses> a owl:Ontology ;
+    dc:title "gUFO-SOAP 1.2 clause manifest"@en ;
+    rdfs:comment "Leaf identifiers from the pinned HTML. One leaf per extractor id. Parents are not entries. Not part of the reasoned ontology."@en .
+
+soap:Clause-w3c-recommendation-25-january-2005 a cov:Clause ;
+    cov:clauseNumber "w3c-recommendation-25-january-2005" ;
+    cov:clauseTitle "W3C Recommendation 25 January 2005" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-abstract a cov:Clause ;
+    cov:clauseNumber "abstract" ;
+    cov:clauseTitle "Abstract" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-status-of-this-document a cov:Clause ;
+    cov:clauseNumber "status-of-this-document" ;
+    cov:clauseTitle "Status of this Document" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-appendices a cov:Clause ;
+    cov:clauseNumber "appendices" ;
+    cov:clauseTitle "Appendices" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-1-1-notational-conventions a cov:Clause ;
+    cov:clauseNumber "1-1-notational-conventions" ;
+    cov:clauseTitle "1.1 Notational Conventions" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-tabnsprefixes a cov:Clause ;
+    cov:clauseNumber "tabnsprefixes" ;
+    cov:clauseTitle "1.2 Relation to other specifications" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-2-1-introduction a cov:Clause ;
+    cov:clauseNumber "2-1-introduction" ;
+    cov:clauseTitle "2.1 Introduction" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-2-2-abstract-soap-transmission-optimization-feature-name a cov:Clause ;
+    cov:clauseNumber "2-2-abstract-soap-transmission-optimization-feature-name" ;
+    cov:clauseTitle "2.2 Abstract SOAP Transmission Optimization Feature Name" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-2-3-1-sending-a-message a cov:Clause ;
+    cov:clauseNumber "2-3-1-sending-a-message" ;
+    cov:clauseTitle "2.3.1 Sending a message" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-2-3-2-receiving-a-message a cov:Clause ;
+    cov:clauseNumber "2-3-2-receiving-a-message" ;
+    cov:clauseTitle "2.3.2 Receiving a message" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-2-3-3-intermediaries a cov:Clause ;
+    cov:clauseNumber "2-3-3-intermediaries" ;
+    cov:clauseTitle "2.3.3 Intermediaries" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-2-3-4-binding-optimizations-at-intermediaries a cov:Clause ;
+    cov:clauseNumber "2-3-4-binding-optimizations-at-intermediaries" ;
+    cov:clauseTitle "2.3.4 Binding Optimizations at Intermediaries" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-3-1-introduction a cov:Clause ;
+    cov:clauseNumber "3-1-introduction" ;
+    cov:clauseTitle "3.1 Introduction" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-3-2-serialization-of-a-soap-message a cov:Clause ;
+    cov:clauseNumber "3-2-serialization-of-a-soap-message" ;
+    cov:clauseTitle "3.2 Serialization of a SOAP message" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-3-3-deserialization-of-a-soap-message a cov:Clause ;
+    cov:clauseNumber "3-3-deserialization-of-a-soap-message" ;
+    cov:clauseTitle "3.3 Deserialization of a SOAP message" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-4-1-introduction a cov:Clause ;
+    cov:clauseNumber "4-1-introduction" ;
+    cov:clauseTitle "4.1 Introduction" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-4-2-http-soap-transmission-optimization-feature-name a cov:Clause ;
+    cov:clauseNumber "4-2-http-soap-transmission-optimization-feature-name" ;
+    cov:clauseTitle "4.2 HTTP SOAP Transmission Optimization Feature Name" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-4-3-1-1-init a cov:Clause ;
+    cov:clauseNumber "4-3-1-1-init" ;
+    cov:clauseTitle "4.3.1.1 Init" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-tabreqstateinitfields a cov:Clause ;
+    cov:clauseNumber "tabreqstateinitfields" ;
+    cov:clauseTitle "4.3.2 Receiving a SOAP message" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-a-references a cov:Clause ;
+    cov:clauseNumber "a-references" ;
+    cov:clauseTitle "A References" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-PASWA a cov:Clause ;
+    cov:clauseNumber "PASWA" ;
+    cov:clauseTitle "B Acknowledgements (Non-Normative)" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-w3c-recommendation-27-april-2007 a cov:Clause ;
+    cov:clauseNumber "w3c-recommendation-27-april-2007" ;
+    cov:clauseTitle "W3C Recommendation 27 April 2007" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-short-table-of-contents a cov:Clause ;
+    cov:clauseNumber "short-table-of-contents" ;
+    cov:clauseTitle "Short Table of Contents" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-1-2-conformance a cov:Clause ;
+    cov:clauseNumber "1-2-conformance" ;
+    cov:clauseTitle "1.2 Conformance" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-1-3-1-processing-requirements a cov:Clause ;
+    cov:clauseNumber "1-3-1-processing-requirements" ;
+    cov:clauseTitle "1.3.1 Processing Requirements" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-1-4-example-soap-message a cov:Clause ;
+    cov:clauseNumber "1-4-example-soap-message" ;
+    cov:clauseTitle "1.4 Example SOAP Message" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-1-5-1-protocol-concepts a cov:Clause ;
+    cov:clauseNumber "1-5-1-protocol-concepts" ;
+    cov:clauseTitle "1.5.1 Protocol Concepts" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-1-5-2-data-encapsulation-concepts a cov:Clause ;
+    cov:clauseNumber "1-5-2-data-encapsulation-concepts" ;
+    cov:clauseTitle "1.5.2 Data Encapsulation Concepts" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-1-5-3-message-sender-and-receiver-concepts a cov:Clause ;
+    cov:clauseNumber "1-5-3-message-sender-and-receiver-concepts" ;
+    cov:clauseTitle "1.5.3 Message Sender and Receiver Concepts" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-2-1-soap-nodes a cov:Clause ;
+    cov:clauseNumber "2-1-soap-nodes" ;
+    cov:clauseTitle "2.1 SOAP Nodes" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-2-2-soap-roles-and-soap-nodes a cov:Clause ;
+    cov:clauseNumber "2-2-soap-roles-and-soap-nodes" ;
+    cov:clauseTitle "2.2 SOAP Roles and SOAP Nodes" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-2-3-targeting-soap-header-blocks a cov:Clause ;
+    cov:clauseNumber "2-3-targeting-soap-header-blocks" ;
+    cov:clauseTitle "2.3 Targeting SOAP Header Blocks" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-2-4-understanding-soap-header-blocks a cov:Clause ;
+    cov:clauseNumber "2-4-understanding-soap-header-blocks" ;
+    cov:clauseTitle "2.4 Understanding SOAP Header Blocks" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-2-5-structure-and-interpretation-of-soap-bodies a cov:Clause ;
+    cov:clauseNumber "2-5-structure-and-interpretation-of-soap-bodies" ;
+    cov:clauseTitle "2.5 Structure and Interpretation of SOAP Bodies" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-2-6-processing-soap-messages a cov:Clause ;
+    cov:clauseNumber "2-6-processing-soap-messages" ;
+    cov:clauseTitle "2.6 Processing SOAP Messages" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-2-7-1-relaying-soap-header-blocks a cov:Clause ;
+    cov:clauseNumber "2-7-1-relaying-soap-header-blocks" ;
+    cov:clauseTitle "2.7.1 Relaying SOAP Header Blocks" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-2-7-2-1-relayed-infoset a cov:Clause ;
+    cov:clauseNumber "2-7-2-1-relayed-infoset" ;
+    cov:clauseTitle "2.7.2.1 Relayed Infoset" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-2-7-3-soap-active-intermediaries a cov:Clause ;
+    cov:clauseNumber "2-7-3-soap-active-intermediaries" ;
+    cov:clauseTitle "2.7.3 SOAP Active Intermediaries" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-2-8-soap-versioning-model a cov:Clause ;
+    cov:clauseNumber "2-8-soap-versioning-model" ;
+    cov:clauseTitle "2.8 SOAP Versioning Model" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-3-1-1-requirements-on-features a cov:Clause ;
+    cov:clauseNumber "3-1-1-requirements-on-features" ;
+    cov:clauseTitle "3.1.1 Requirements on Features" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-3-2-soap-message-exchange-patterns-meps a cov:Clause ;
+    cov:clauseNumber "3-2-soap-message-exchange-patterns-meps" ;
+    cov:clauseTitle "3.2 SOAP Message Exchange Patterns (MEPs)" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-3-3-soap-modules a cov:Clause ;
+    cov:clauseNumber "3-3-soap-modules" ;
+    cov:clauseTitle "3.3 SOAP Modules" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-4-1-goals-of-the-binding-framework a cov:Clause ;
+    cov:clauseNumber "4-1-goals-of-the-binding-framework" ;
+    cov:clauseTitle "4.1 Goals of the Binding Framework" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-4-2-binding-framework a cov:Clause ;
+    cov:clauseNumber "4-2-binding-framework" ;
+    cov:clauseTitle "4.2 Binding Framework" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-5-1-1-soap-encodingstyle-attribute a cov:Clause ;
+    cov:clauseNumber "5-1-1-soap-encodingstyle-attribute" ;
+    cov:clauseTitle "5.1.1 SOAP encodingStyle Attribute" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-5-2-1-soap-header-block a cov:Clause ;
+    cov:clauseNumber "5-2-1-soap-header-block" ;
+    cov:clauseTitle "5.2.1 SOAP header block" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-5-2-2-soap-role-attribute a cov:Clause ;
+    cov:clauseNumber "5-2-2-soap-role-attribute" ;
+    cov:clauseTitle "5.2.2 SOAP role Attribute" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-5-2-3-soap-mustunderstand-attribute a cov:Clause ;
+    cov:clauseNumber "5-2-3-soap-mustunderstand-attribute" ;
+    cov:clauseTitle "5.2.3 SOAP mustUnderstand Attribute" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-5-2-4-soap-relay-attribute a cov:Clause ;
+    cov:clauseNumber "5-2-4-soap-relay-attribute" ;
+    cov:clauseTitle "5.2.4 SOAP relay Attribute" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-5-3-1-soap-body-child-element a cov:Clause ;
+    cov:clauseNumber "5-3-1-soap-body-child-element" ;
+    cov:clauseTitle "5.3.1 SOAP Body child Element" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-5-4-1-1-soap-value-element-with-code-parent a cov:Clause ;
+    cov:clauseNumber "5-4-1-1-soap-value-element-with-code-parent" ;
+    cov:clauseTitle "5.4.1.1 SOAP Value element (with Code parent)" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-5-4-1-2-soap-subcode-element a cov:Clause ;
+    cov:clauseNumber "5-4-1-2-soap-subcode-element" ;
+    cov:clauseTitle "5.4.1.2 SOAP Subcode element" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-5-4-1-3-soap-value-element-with-subcode-parent a cov:Clause ;
+    cov:clauseNumber "5-4-1-3-soap-value-element-with-subcode-parent" ;
+    cov:clauseTitle "5.4.1.3 SOAP Value element (with Subcode parent)" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-5-4-2-1-soap-text-element a cov:Clause ;
+    cov:clauseNumber "5-4-2-1-soap-text-element" ;
+    cov:clauseTitle "5.4.2.1 SOAP Text Element" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-5-4-3-soap-node-element a cov:Clause ;
+    cov:clauseNumber "5-4-3-soap-node-element" ;
+    cov:clauseTitle "5.4.3 SOAP Node Element" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-5-4-4-soap-role-element a cov:Clause ;
+    cov:clauseNumber "5-4-4-soap-role-element" ;
+    cov:clauseTitle "5.4.4 SOAP Role Element" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-5-4-5-1-soap-detail-entry a cov:Clause ;
+    cov:clauseNumber "5-4-5-1-soap-detail-entry" ;
+    cov:clauseTitle "5.4.5.1 SOAP detail entry" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-5-4-6-soap-fault-codes a cov:Clause ;
+    cov:clauseNumber "5-4-6-soap-fault-codes" ;
+    cov:clauseTitle "5.4.6 SOAP Fault Codes" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-5-4-7-1-soap-upgrade-header-block a cov:Clause ;
+    cov:clauseNumber "5-4-7-1-soap-upgrade-header-block" ;
+    cov:clauseTitle "5.4.7.1 SOAP Upgrade Header Block" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-5-4-7-2-soap-supportedenvelope-element a cov:Clause ;
+    cov:clauseNumber "5-4-7-2-soap-supportedenvelope-element" ;
+    cov:clauseTitle "5.4.7.2 SOAP SupportedEnvelope Element" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-5-4-7-3-soap-qname-attribute a cov:Clause ;
+    cov:clauseNumber "5-4-7-3-soap-qname-attribute" ;
+    cov:clauseTitle "5.4.7.3 SOAP QName Attribute" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-5-4-7-4-versionmismatch-example a cov:Clause ;
+    cov:clauseNumber "5-4-7-4-versionmismatch-example" ;
+    cov:clauseTitle "5.4.7.4 VersionMismatch Example" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-5-4-8-1-soap-notunderstood-element a cov:Clause ;
+    cov:clauseNumber "5-4-8-1-soap-notunderstood-element" ;
+    cov:clauseTitle "5.4.8.1 SOAP NotUnderstood Element" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-5-4-8-2-soap-qname-attribute a cov:Clause ;
+    cov:clauseNumber "5-4-8-2-soap-qname-attribute" ;
+    cov:clauseTitle "5.4.8.2 SOAP QName Attribute" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-5-4-8-3-notunderstood-example a cov:Clause ;
+    cov:clauseNumber "5-4-8-3-notunderstood-example" ;
+    cov:clauseTitle "5.4.8.3 NotUnderstood Example" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-6-use-of-uris-in-soap a cov:Clause ;
+    cov:clauseNumber "6-use-of-uris-in-soap" ;
+    cov:clauseTitle "6. Use of URIs in SOAP" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-7-1-soap-nodes a cov:Clause ;
+    cov:clauseNumber "7-1-soap-nodes" ;
+    cov:clauseTitle "7.1 SOAP Nodes" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-7-2-soap-intermediaries a cov:Clause ;
+    cov:clauseNumber "7-2-soap-intermediaries" ;
+    cov:clauseTitle "7.2 SOAP Intermediaries" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-7-3-1-binding-to-application-specific-protocols a cov:Clause ;
+    cov:clauseNumber "7-3-1-binding-to-application-specific-protocols" ;
+    cov:clauseTitle "7.3.1 Binding to Application-Specific Protocols" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-8-1-normative-references a cov:Clause ;
+    cov:clauseNumber "8-1-normative-references" ;
+    cov:clauseTitle "8.1 Normative References" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-RFC2732 a cov:Clause ;
+    cov:clauseNumber "RFC2732" ;
+    cov:clauseTitle "8.2 Informative References" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-a-version-transition-from-soap-1-1-to-soap-version-1-2 a cov:Clause ;
+    cov:clauseNumber "a-version-transition-from-soap-1-1-to-soap-version-1-2" ;
+    cov:clauseTitle "A. Version Transition From SOAP/1.1 to SOAP Version 1.2" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-b-acknowledgements-non-normative a cov:Clause ;
+    cov:clauseNumber "b-acknowledgements-non-normative" ;
+    cov:clauseTitle "B. Acknowledgements (Non-Normative)" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-2-1-1-edge-labels a cov:Clause ;
+    cov:clauseNumber "2-1-1-edge-labels" ;
+    cov:clauseTitle "2.1.1 Edge labels" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-2-2-1-single-and-multi-reference-nodes a cov:Clause ;
+    cov:clauseNumber "2-2-1-single-and-multi-reference-nodes" ;
+    cov:clauseTitle "2.2.1 Single and Multi Reference Nodes" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-2-3-values a cov:Clause ;
+    cov:clauseNumber "2-3-values" ;
+    cov:clauseTitle "2.3 Values" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-3-1-1-encoding-graph-edges-and-nodes a cov:Clause ;
+    cov:clauseNumber "3-1-1-encoding-graph-edges-and-nodes" ;
+    cov:clauseTitle "3.1.1 Encoding Graph Edges and Nodes" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-3-1-2-encoding-simple-values a cov:Clause ;
+    cov:clauseNumber "3-1-2-encoding-simple-values" ;
+    cov:clauseTitle "3.1.2 Encoding Simple Values" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-3-1-3-encoding-compound-values a cov:Clause ;
+    cov:clauseNumber "3-1-3-encoding-compound-values" ;
+    cov:clauseTitle "3.1.3 Encoding Compound Values" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-3-1-4-1-itemtype-attribute-information-item a cov:Clause ;
+    cov:clauseNumber "3-1-4-1-itemtype-attribute-information-item" ;
+    cov:clauseTitle "3.1.4.1 itemType Attribute Information Item" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-3-1-5-1-id-attribute-information-item a cov:Clause ;
+    cov:clauseNumber "3-1-5-1-id-attribute-information-item" ;
+    cov:clauseTitle "3.1.5.1 id Attribute Information Item" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-3-1-5-2-ref-attribute-information-item a cov:Clause ;
+    cov:clauseNumber "3-1-5-2-ref-attribute-information-item" ;
+    cov:clauseTitle "3.1.5.2 ref Attribute Information Item" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-3-1-5-3-constraints-on-id-and-ref-attribute-information-items a cov:Clause ;
+    cov:clauseNumber "3-1-5-3-constraints-on-id-and-ref-attribute-information-items" ;
+    cov:clauseTitle "3.1.5.3 Constraints on id and ref Attribute Information     Items" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-section a cov:Clause ;
+    cov:clauseNumber "section" ;
+    cov:clauseTitle "section" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-3-1-7-nodetype-attribute-information-item a cov:Clause ;
+    cov:clauseNumber "3-1-7-nodetype-attribute-information-item" ;
+    cov:clauseTitle "3.1.7 nodeType Attribute Information Item" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-3-2-decoding-faults a cov:Clause ;
+    cov:clauseNumber "3-2-decoding-faults" ;
+    cov:clauseTitle "3.2 Decoding Faults" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-4-1-1-identification-of-rpc-resources a cov:Clause ;
+    cov:clauseNumber "4-1-1-identification-of-rpc-resources" ;
+    cov:clauseTitle "4.1.1 Identification of RPC Resources" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-4-1-2-distinguishing-resource-retrievals-from-other-rpcs a cov:Clause ;
+    cov:clauseNumber "4-1-2-distinguishing-resource-retrievals-from-other-rpcs" ;
+    cov:clauseTitle "4.1.2 Distinguishing Resource Retrievals from other RPCs" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-4-2-1-rpc-invocation a cov:Clause ;
+    cov:clauseNumber "4-2-1-rpc-invocation" ;
+    cov:clauseTitle "4.2.1 RPC Invocation" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-4-2-2-rpc-response a cov:Clause ;
+    cov:clauseNumber "4-2-2-rpc-response" ;
+    cov:clauseTitle "4.2.2 RPC Response" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-4-2-3-soap-encoding-restriction a cov:Clause ;
+    cov:clauseNumber "4-2-3-soap-encoding-restriction" ;
+    cov:clauseTitle "4.2.3 SOAP Encoding Restriction" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-4-3-rpc-and-soap-header a cov:Clause ;
+    cov:clauseNumber "4-3-rpc-and-soap-header" ;
+    cov:clauseTitle "4.3 RPC and SOAP Header" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-4-4-rpc-faults a cov:Clause ;
+    cov:clauseNumber "4-4-rpc-faults" ;
+    cov:clauseTitle "4.4 RPC Faults" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-5-1-1-properties a cov:Clause ;
+    cov:clauseNumber "5-1-1-properties" ;
+    cov:clauseTitle "5.1.1 Properties" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-5-1-2-1-message-exchange-context a cov:Clause ;
+    cov:clauseNumber "5-1-2-1-message-exchange-context" ;
+    cov:clauseTitle "5.1.2.1 Message Exchange Context" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-5-1-2-2-environment-context a cov:Clause ;
+    cov:clauseNumber "5-1-2-2-environment-context" ;
+    cov:clauseTitle "5.1.2.2 Environment Context" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-5-1-3-properties-and-features a cov:Clause ;
+    cov:clauseNumber "5-1-3-properties-and-features" ;
+    cov:clauseTitle "5.1.3 Properties and Features" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-6-1-property-conventions-for-soap-message-exchange-patterns a cov:Clause ;
+    cov:clauseNumber "6-1-property-conventions-for-soap-message-exchange-patterns" ;
+    cov:clauseTitle "6.1 Property Conventions for SOAP Message Exchange Patterns" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-6-2-1-soap-feature-name a cov:Clause ;
+    cov:clauseNumber "6-2-1-soap-feature-name" ;
+    cov:clauseTitle "6.2.1 SOAP Feature Name" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-6-2-2-description a cov:Clause ;
+    cov:clauseNumber "6-2-2-description" ;
+    cov:clauseTitle "6.2.2 Description" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-6-2-3-state-machine-description a cov:Clause ;
+    cov:clauseNumber "6-2-3-state-machine-description" ;
+    cov:clauseTitle "6.2.3 State Machine Description" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-6-2-4-fault-handling a cov:Clause ;
+    cov:clauseNumber "6-2-4-fault-handling" ;
+    cov:clauseTitle "6.2.4 Fault Handling" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-6-3-1-soap-feature-name a cov:Clause ;
+    cov:clauseNumber "6-3-1-soap-feature-name" ;
+    cov:clauseTitle "6.3.1 SOAP Feature Name" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-6-3-2-description a cov:Clause ;
+    cov:clauseNumber "6-3-2-description" ;
+    cov:clauseTitle "6.3.2 Description" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-6-3-3-state-machine-description a cov:Clause ;
+    cov:clauseNumber "6-3-3-state-machine-description" ;
+    cov:clauseTitle "6.3.3 State Machine Description" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-6-3-4-fault-handling a cov:Clause ;
+    cov:clauseNumber "6-3-4-fault-handling" ;
+    cov:clauseTitle "6.3.4 Fault Handling" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-6-4-1-soap-feature-name a cov:Clause ;
+    cov:clauseNumber "6-4-1-soap-feature-name" ;
+    cov:clauseTitle "6.4.1 SOAP Feature Name" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-6-4-2-description a cov:Clause ;
+    cov:clauseNumber "6-4-2-description" ;
+    cov:clauseTitle "6.4.2 Description" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-6-4-3-soap-web-method-feature-state-machine a cov:Clause ;
+    cov:clauseNumber "6-4-3-soap-web-method-feature-state-machine" ;
+    cov:clauseTitle "6.4.3 SOAP Web Method Feature State Machine" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-6-5-1-soap-feature-name a cov:Clause ;
+    cov:clauseNumber "6-5-1-soap-feature-name" ;
+    cov:clauseTitle "6.5.1 SOAP Feature Name" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-6-5-2-description a cov:Clause ;
+    cov:clauseNumber "6-5-2-description" ;
+    cov:clauseTitle "6.5.2 Description" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-6-5-3-soap-action-feature-state-machine a cov:Clause ;
+    cov:clauseNumber "6-5-3-soap-action-feature-state-machine" ;
+    cov:clauseTitle "6.5.3 SOAP Action Feature State Machine" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-7-1-1-optionality a cov:Clause ;
+    cov:clauseNumber "7-1-1-optionality" ;
+    cov:clauseTitle "7.1.1 Optionality" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-7-1-2-use-of-http a cov:Clause ;
+    cov:clauseNumber "7-1-2-use-of-http" ;
+    cov:clauseTitle "7.1.2 Use of HTTP" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-7-1-3-interoperability-with-non-soap-http-implementations a cov:Clause ;
+    cov:clauseNumber "7-1-3-interoperability-with-non-soap-http-implementations" ;
+    cov:clauseTitle "7.1.3 Interoperability with non-SOAP HTTP Implementations" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-7-1-4-http-media-type a cov:Clause ;
+    cov:clauseNumber "7-1-4-http-media-type" ;
+    cov:clauseTitle "7.1.4 HTTP Media-Type" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-7-2-binding-name a cov:Clause ;
+    cov:clauseNumber "7-2-binding-name" ;
+    cov:clauseTitle "7.2 Binding Name" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-7-3-supported-message-exchange-patterns a cov:Clause ;
+    cov:clauseNumber "7-3-supported-message-exchange-patterns" ;
+    cov:clauseTitle "7.3 Supported Message Exchange Patterns" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-7-4-supported-features a cov:Clause ;
+    cov:clauseNumber "7-4-supported-features" ;
+    cov:clauseTitle "7.4 Supported Features" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-7-5-1-1-init a cov:Clause ;
+    cov:clauseNumber "7-5-1-1-init" ;
+    cov:clauseTitle "7.5.1.1 Init" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-7-5-1-2-requesting a cov:Clause ;
+    cov:clauseNumber "7-5-1-2-requesting" ;
+    cov:clauseTitle "7.5.1.2 Requesting" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-7-5-1-3-sending-receiving a cov:Clause ;
+    cov:clauseNumber "7-5-1-3-sending-receiving" ;
+    cov:clauseTitle "7.5.1.3 Sending+Receiving" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-7-5-1-4-receiving a cov:Clause ;
+    cov:clauseNumber "7-5-1-4-receiving" ;
+    cov:clauseTitle "7.5.1.4 Receiving" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-7-5-1-5-success-and-fail a cov:Clause ;
+    cov:clauseNumber "7-5-1-5-success-and-fail" ;
+    cov:clauseTitle "7.5.1.5 Success and Fail" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-7-5-2-1-init a cov:Clause ;
+    cov:clauseNumber "7-5-2-1-init" ;
+    cov:clauseTitle "7.5.2.1 Init" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-7-5-2-2-receiving a cov:Clause ;
+    cov:clauseNumber "7-5-2-2-receiving" ;
+    cov:clauseTitle "7.5.2.2 Receiving" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-7-5-2-3-receiving-sending a cov:Clause ;
+    cov:clauseNumber "7-5-2-3-receiving-sending" ;
+    cov:clauseTitle "7.5.2.3 Receiving+Sending" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-7-5-2-4-sending a cov:Clause ;
+    cov:clauseNumber "7-5-2-4-sending" ;
+    cov:clauseTitle "7.5.2.4 Sending" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-7-5-2-5-success-and-fail a cov:Clause ;
+    cov:clauseNumber "7-5-2-5-success-and-fail" ;
+    cov:clauseTitle "7.5.2.5 Success and Fail" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-7-6-security-considerations a cov:Clause ;
+    cov:clauseNumber "7-6-security-considerations" ;
+    cov:clauseTitle "7.6 Security Considerations" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-a-the-application-soap-xml-media-type a cov:Clause ;
+    cov:clauseNumber "a-the-application-soap-xml-media-type" ;
+    cov:clauseTitle "A. The \"application/soap+xml\" Media Type" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-hex-digits a cov:Clause ;
+    cov:clauseNumber "hex-digits" ;
+    cov:clauseTitle "Hex Digits" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-b-1-rules-for-mapping-application-defined-names-to-xml-names a cov:Clause ;
+    cov:clauseNumber "b-1-rules-for-mapping-application-defined-names-to-xml-names" ;
+    cov:clauseTitle "B.1 Rules for Mapping Application-Defined Names to XML Names" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-b-2-examples a cov:Clause ;
+    cov:clauseNumber "b-2-examples" ;
+    cov:clauseTitle "B.2 Examples" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-c-1-validating-using-the-minimum-schema a cov:Clause ;
+    cov:clauseNumber "c-1-validating-using-the-minimum-schema" ;
+    cov:clauseTitle "C.1 Validating Using the Minimum Schema" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-c-2-validating-using-the-soap-encoding-schema a cov:Clause ;
+    cov:clauseNumber "c-2-validating-using-the-soap-encoding-schema" ;
+    cov:clauseTitle "C.2 Validating Using the SOAP Encoding Schema" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-c-3-validating-using-more-specific-schemas a cov:Clause ;
+    cov:clauseNumber "c-3-validating-using-more-specific-schemas" ;
+    cov:clauseTitle "C.3 Validating Using More Specific Schemas" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-d-acknowledgements-non-normative a cov:Clause ;
+    cov:clauseNumber "d-acknowledgements-non-normative" ;
+    cov:clauseTitle "D. Acknowledgements (Non-Normative)" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-1-2-1-relationship-to-the-soap-processing-model a cov:Clause ;
+    cov:clauseNumber "1-2-1-relationship-to-the-soap-processing-model" ;
+    cov:clauseTitle "1.2.1 Relationship to the SOAP Processing model" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-2-soap-feature-name a cov:Clause ;
+    cov:clauseNumber "2-soap-feature-name" ;
+    cov:clauseTitle "2 SOAP Feature Name" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-3-soap-module-name a cov:Clause ;
+    cov:clauseNumber "3-soap-module-name" ;
+    cov:clauseTitle "3 SOAP Module Name" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-4-2-1-rep-representation-element a cov:Clause ;
+    cov:clauseNumber "4-2-1-rep-representation-element" ;
+    cov:clauseTitle "4.2.1  rep:Representation  element" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-4-2-2-resource-attribute a cov:Clause ;
+    cov:clauseNumber "4-2-2-resource-attribute" ;
+    cov:clauseTitle "4.2.2  resource  attribute" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-4-2-3-reinsert-attribute a cov:Clause ;
+    cov:clauseNumber "4-2-3-reinsert-attribute" ;
+    cov:clauseTitle "4.2.3  reinsert  attribute" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-4-2-4-rep-data-element a cov:Clause ;
+    cov:clauseNumber "4-2-4-rep-data-element" ;
+    cov:clauseTitle "4.2.4  rep:Data  element" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-4-3-1-soap-header-block-attributes a cov:Clause ;
+    cov:clauseNumber "4-3-1-soap-header-block-attributes" ;
+    cov:clauseTitle "4.3.1 SOAP header block Attributes" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-4-3-2-specifying-the-media-type a cov:Clause ;
+    cov:clauseNumber "4-3-2-specifying-the-media-type" ;
+    cov:clauseTitle "4.3.2 Specifying the media type" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-4-3-3-extension-example-http-resolver-extension a cov:Clause ;
+    cov:clauseNumber "4-3-3-extension-example-http-resolver-extension" ;
+    cov:clauseTitle "4.3.3 Extension example: HTTP resolver extension" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-http-extension a cov:Clause ;
+    cov:clauseNumber "http-extension" ;
+    cov:clauseTitle "A References" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
+soap:Clause-xmlmime a cov:Clause ;
+    cov:clauseNumber "xmlmime" ;
+    cov:clauseTitle "B Acknowledgements (Non-Normative)" ;
+    cov:isLeaf true ;
+    cov:owningPhase "P2" .
+
