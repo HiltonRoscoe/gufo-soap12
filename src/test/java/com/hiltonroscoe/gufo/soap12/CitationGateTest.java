@@ -57,7 +57,7 @@ class CitationGateTest {
         assertTrue(Files.isRegularFile(citation), "sibling ontology is required and was not found: " + citation);
 
         String lock = Files.readString(ROOT.resolve("ci/upstream.lock"), StandardCharsets.UTF_8);
-        assertTrue(lock.contains("gufo-citation=09188169fc5d1fd5596756476b2408605254b265"), lock);
+        assertTrue(lock.contains("gufo-citation=86932e75c598a6fb8d0998c6cad8c98d72f4bdb5"), lock);
 
         var gate = new Gate(NS, List.of(file), List.of(
                 new SupportOntology(Bundled.GUFO_IRI, Bundled.gufoOntology()),
