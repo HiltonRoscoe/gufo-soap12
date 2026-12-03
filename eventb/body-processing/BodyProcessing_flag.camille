@@ -1,0 +1,30 @@
+machine BodyProcessing_flag /* The concrete flag witnesses that the body was processed. */
+refines BodyProcessing
+sees SoapBodyProcessing
+variables
+  phase /* Machine state. Not a gUFO class. */
+  processedFlag /* True exactly when the phase is the after-state. Not a gUFO class. */
+invariants
+  @typing_phase phase∈Phase /* The phase is pending or the after-state of this event. */
+  @typing_flag processedFlag∈BOOL /* The flag is a Boolean witness of the after-state. */
+  @glue phase=bodyProcessed⇔processedFlag=TRUE /* The flag is true exactly when the phase is the after-state. */
+events
+  event INITIALISATION /* The flag is false while the phase is pending. */
+  then
+  @init_phase phase ≔ pending
+  @init_flag processedFlag ≔ FALSE
+  end
+  event process /* The ultimate receiver processes the body. This event does not claim that every mandatory header block was processed. The flag becomes true with the phase. */
+  refines process
+  any body receiver failed
+  where
+  @grd_phase phase=pending
+  @grd_body body∈Body
+  @grd_receiver receiver∈Receiver
+  @grd_failed failed∈BOOL
+  @grd_failed_false failed=FALSE
+  then
+  @act_phase phase ≔ bodyProcessed
+  @act_flag processedFlag ≔ TRUE
+  end
+end

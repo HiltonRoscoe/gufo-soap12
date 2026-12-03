@@ -1,0 +1,26 @@
+machine SenderMalformedStop /* soap:MessageProcessing generates the sender fault for that other malformation. */
+sees SoapSenderMalformed
+variables
+  phase /* Machine state. Not a gUFO class. */
+invariants
+  @typing_phase phase∈Phase /* The phase is pending or the after-state of this event. */
+events
+  event INITIALISATION /* Processing has not reached this after-state. */
+  then
+  @init_phase phase ≔ pending
+  end
+  event reject /* Any other malformation, so the version is supported and the construct is not well formed. */
+  any envelope supported wellFormed code
+  where
+  @grd_phase phase=pending
+  @grd_envelope envelope∈Envelope
+  @grd_supported supported∈BOOL
+  @grd_supported_true supported=TRUE
+  @grd_well_formed wellFormed∈BOOL
+  @grd_well_formed_false wellFormed=FALSE
+  @grd_code code∈Code
+  @grd_code_sender code=SenderCode
+  then
+  @act_phase phase ≔ senderFaulted
+  end
+end

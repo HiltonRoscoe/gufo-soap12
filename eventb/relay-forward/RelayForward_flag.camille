@@ -1,0 +1,31 @@
+machine RelayForward_flag /* The concrete flag witnesses that the message was forwarded. */
+refines RelayForward
+sees SoapRelayForward
+variables
+  phase /* Machine state. Not a gUFO class. */
+  forwardedFlag /* True exactly when the phase is the after-state. Not a gUFO class. */
+invariants
+  @typing_phase phase∈Phase /* The phase is pending or the after-state of this event. */
+  @typing_flag forwardedFlag∈BOOL /* The flag is a Boolean witness of the after-state. */
+  @glue phase=forwarded⇔forwardedFlag=TRUE /* The flag is true exactly when the phase is the after-state. */
+events
+  event INITIALISATION /* The flag is false while the phase is pending. */
+  then
+  @init_phase phase ≔ pending
+  @init_flag forwardedFlag ≔ FALSE
+  end
+  event forward /* Forwarding is required and processing did not generate a fault. The kept header set is a different sentence. The flag becomes true with the phase. */
+  refines forward
+  any node faulted required
+  where
+  @grd_phase phase=pending
+  @grd_node node∈Forwarder
+  @grd_faulted faulted∈BOOL
+  @grd_faulted_false faulted=FALSE
+  @grd_required required∈BOOL
+  @grd_required_true required=TRUE
+  then
+  @act_phase phase ≔ forwarded
+  @act_flag forwardedFlag ≔ TRUE
+  end
+end

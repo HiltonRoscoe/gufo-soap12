@@ -1,0 +1,21 @@
+machine EncodingWrite /* soap:EncodingRun writes an edge as an element. It does not identify them. */
+sees SoapEncodingWrite
+variables
+  phase /* Machine state. Not a gUFO class. */
+invariants
+  @typing_phase phase∈Phase /* The phase is pending or the after-state of this event. */
+events
+  event INITIALISATION /* Processing has not reached this after-state. */
+  then
+  @init_phase phase ≔ pending
+  end
+  event encode /* The edge and the element stay different individuals. The round-trip function and the encoding namespace are different sentences. */
+  any edge element
+  where
+  @grd_phase phase=pending
+  @grd_edge edge∈Edge
+  @grd_element element∈Element
+  then
+  @act_phase phase ≔ written
+  end
+end

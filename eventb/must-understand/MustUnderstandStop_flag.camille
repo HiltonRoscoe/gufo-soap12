@@ -1,0 +1,38 @@
+machine MustUnderstandStop_flag /* The concrete flag witnesses that processing stopped. */
+refines MustUnderstandStop
+sees SoapMustUnderstand
+variables
+  phase /* Machine state. Not a gUFO class. */
+  stoppedFlag /* True exactly when the phase is the after-state. Not a gUFO class. */
+invariants
+  @typing_phase phase∈Phase /* The phase is pending or the after-state of this event. */
+  @typing_flag stoppedFlag∈BOOL /* The flag is a Boolean witness of the after-state. */
+  @glue phase=ununderstood⇔stoppedFlag=TRUE /* The flag is true exactly when the phase is the after-state. */
+events
+  event INITIALISATION /* The flag is false while the phase is pending. */
+  then
+  @init_phase phase ≔ pending
+  @init_flag stoppedFlag ≔ FALSE
+  end
+  event stop /* One block is enough. Section 2.6 step 3 says one or more. This event does not claim that every mandatory block was processed. The flag becomes true with the phase. */
+  refines stop
+  any block node targeted understood mandatory onHeader code
+  where
+  @grd_phase phase=pending
+  @grd_block block∈Block
+  @grd_node node∈Node
+  @grd_targeted targeted∈BOOL
+  @grd_targeted_true targeted=TRUE
+  @grd_understood understood∈BOOL
+  @grd_understood_false understood=FALSE
+  @grd_mandatory mandatory∈BOOL
+  @grd_mandatory_true mandatory=TRUE
+  @grd_on_header onHeader∈BOOL
+  @grd_on_header_true onHeader=TRUE
+  @grd_code code∈Code
+  @grd_code_mu code=MustUnderstandCode
+  then
+  @act_phase phase ≔ ununderstood
+  @act_flag stoppedFlag ≔ TRUE
+  end
+end

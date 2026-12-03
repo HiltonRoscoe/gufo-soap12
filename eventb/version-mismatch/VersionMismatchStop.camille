@@ -1,0 +1,24 @@
+machine VersionMismatchStop /* soap:MessageProcessing generates the version-mismatch fault and stops. */
+sees SoapVersionMismatch
+variables
+  phase /* Machine state. Not a gUFO class. */
+invariants
+  @typing_phase phase∈Phase /* The phase is pending or the after-state of this event. */
+events
+  event INITIALISATION /* Processing has not reached this after-state. */
+  then
+  @init_phase phase ≔ pending
+  end
+  event reject /* The unsupported expanded name of the envelope is the enabling condition. The Upgrade header is not this after-state. */
+  any envelope supported code
+  where
+  @grd_phase phase=pending
+  @grd_envelope envelope∈Envelope
+  @grd_supported supported∈BOOL
+  @grd_supported_false supported=FALSE
+  @grd_code code∈Code
+  @grd_code_version code=VersionMismatch
+  then
+  @act_phase phase ≔ versionFaulted
+  end
+end

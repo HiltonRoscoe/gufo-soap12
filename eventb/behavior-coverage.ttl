@@ -1,0 +1,738 @@
+@prefix ebcov: <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix soap: <https://hiltonroscoe.com/ns/gufo/soap#> .
+@prefix infoset: <https://hiltonroscoe.com/ns/gufo/infoset#> .
+
+# Sentences of SOAP 1.2 considered for Rodin.
+# Not part of a reasoned module. No file under ontology/ or cq/ imports this
+# document or https://hiltonroscoe.com/ns/gufo/eventb-coverage#.
+# This file imports only that vocabulary. Rows name IRIs. They do not import
+# the messaging, adjuncts, MTOM, or representation modules.
+
+<https://hiltonroscoe.com/ns/gufo/soap#eventb-coverage> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/eventb-coverage#> ;
+    dc:title "SOAP 1.2 Event-B coverage"@en ;
+    rdfs:comment "Sentences of SOAP 1.2 considered for Rodin. Developments are the directories under eventb/."@en .
+
+soap:EventB-mu-block a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-6-processing-soap-messages" ;
+    ebcov:clauseNumber "5-2-3-soap-mustunderstand-attribute" ;
+    ebcov:status "context" ;
+    ebcov:subject soap:HeaderBlock ;
+    ebcov:rodinComponent "SoapMustUnderstand.buc" ;
+    ebcov:rodinElement "Block" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/soap#HeaderBlock; class: Classification; claim: carrier set. The header block stays distinct from soap:MessageProcessing."@en ;
+    rdfs:label "must-understand block"@en .
+soap:EventB-mu-node a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-6-processing-soap-messages" ;
+    ebcov:clauseNumber "5-2-3-soap-mustunderstand-attribute" ;
+    ebcov:status "context" ;
+    ebcov:subject soap:SoapNode ;
+    ebcov:rodinComponent "SoapMustUnderstand.buc" ;
+    ebcov:rodinElement "Node" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/soap#SoapNode; class: Classification; claim: carrier set. The node stays distinct from the processing event. The set is not closed to the three standard roles."@en ;
+    rdfs:label "must-understand node"@en .
+soap:EventB-mu-code a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-6-processing-soap-messages" ;
+    ebcov:clauseNumber "5-2-3-soap-mustunderstand-attribute" ;
+    ebcov:status "context" ;
+    ebcov:subject soap:StandardFaultCode ;
+    ebcov:rodinComponent "SoapMustUnderstand.buc" ;
+    ebcov:rodinElement "Code" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/soap#StandardFaultCode; class: Classification; claim: enumeration VersionMismatch MustUnderstandCode DataEncodingUnknown SenderCode ReceiverCode. The context copies every individual of the oneOf and no other, because a guard names one code. The enumeration stays the OWL one."@en ;
+    rdfs:label "must-understand codes"@en .
+soap:EventB-mu-codes a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-6-processing-soap-messages" ;
+    ebcov:clauseNumber "5-2-3-soap-mustunderstand-attribute" ;
+    ebcov:status "context" ;
+    ebcov:subject soap:StandardFaultCode ;
+    ebcov:rodinComponent "SoapMustUnderstand.buc" ;
+    ebcov:rodinElement "codes" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/soap#StandardFaultCode; class: Classification; claim: enumeration VersionMismatch MustUnderstandCode DataEncodingUnknown SenderCode ReceiverCode. The context copies every individual of the oneOf and no other, because a guard names one code. The enumeration stays the OWL one."@en ;
+    rdfs:label "must-understand code axiom"@en .
+soap:EventB-mu-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-6-processing-soap-messages" ;
+    ebcov:clauseNumber "5-2-3-soap-mustunderstand-attribute" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SoapMustUnderstand.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition pending ununderstood. The constants are machine state, not a gUFO class."@en ;
+    rdfs:label "must-understand phase"@en .
+soap:EventB-mu-phases a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-6-processing-soap-messages" ;
+    ebcov:clauseNumber "5-2-3-soap-mustunderstand-attribute" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SoapMustUnderstand.buc" ;
+    ebcov:rodinElement "phases" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition pending ununderstood. The constants are machine state, not a gUFO class."@en ;
+    rdfs:label "must-understand phase axiom"@en .
+soap:EventB-mu-stop a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-6-processing-soap-messages" ;
+    ebcov:clauseNumber "5-2-3-soap-mustunderstand-attribute" ;
+    ebcov:status "machine" ;
+    ebcov:subject soap:HeaderBlock ;
+    ebcov:rodinComponent "MustUnderstandStop.bum" ;
+    ebcov:rodinElement "stop" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "block∈Block" ;
+    ebcov:guard "node∈Node" ;
+    ebcov:guard "targeted∈BOOL" ;
+    ebcov:guard "targeted=TRUE" ;
+    ebcov:guard "understood∈BOOL" ;
+    ebcov:guard "understood=FALSE" ;
+    ebcov:guard "mandatory∈BOOL" ;
+    ebcov:guard "mandatory=TRUE" ;
+    ebcov:guard "onHeader∈BOOL" ;
+    ebcov:guard "onHeader=TRUE" ;
+    ebcov:guard "code∈Code" ;
+    ebcov:guard "code=MustUnderstandCode" ;
+    ebcov:action "phase ≔ ununderstood" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/soap#MessageProcessing; carrier: https://hiltonroscoe.com/ns/gufo/soap#HeaderBlock; class: Transition; claim: pending, one targeted mandatory header block on the header itself is not understood, after ununderstood. Section 2.6 step 3 generates one fault and stops. The MustUnderstand code is a guard, not the subject. Section 5.2.3 says a receiver ignores that attribute unless it is on the header block. This event does not say that every mandatory block was processed."@en ;
+    rdfs:label "must-understand stop"@en .
+soap:EventB-mu-stop-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-6-processing-soap-messages" ;
+    ebcov:clauseNumber "5-2-3-soap-mustunderstand-attribute" ;
+    ebcov:status "refinement" ;
+    ebcov:subject soap:HeaderBlock ;
+    ebcov:rodinComponent "MustUnderstandStop_flag.bum" ;
+    ebcov:rodinElement "stop" ;
+    ebcov:refines "stop" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "block∈Block" ;
+    ebcov:guard "node∈Node" ;
+    ebcov:guard "targeted∈BOOL" ;
+    ebcov:guard "targeted=TRUE" ;
+    ebcov:guard "understood∈BOOL" ;
+    ebcov:guard "understood=FALSE" ;
+    ebcov:guard "mandatory∈BOOL" ;
+    ebcov:guard "mandatory=TRUE" ;
+    ebcov:guard "onHeader∈BOOL" ;
+    ebcov:guard "onHeader=TRUE" ;
+    ebcov:guard "code∈Code" ;
+    ebcov:guard "code=MustUnderstandCode" ;
+    ebcov:action "phase ≔ ununderstood" ;
+    ebcov:action "stoppedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/soap#MessageProcessing; carrier: https://hiltonroscoe.com/ns/gufo/soap#HeaderBlock; class: Transition; claim: pending, one targeted mandatory header block on the header itself is not understood, after ununderstood. The concrete event sets the flag as the phase becomes ununderstood."@en ;
+    rdfs:label "must-understand refinement"@en .
+soap:EventB-mu-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-6-processing-soap-messages" ;
+    ebcov:clauseNumber "5-2-3-soap-mustunderstand-attribute" ;
+    ebcov:status "refinement" ;
+    ebcov:subject soap:HeaderBlock ;
+    ebcov:rodinComponent "MustUnderstandStop_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals ununderstood exactly when the flag is true. The flag is machine state, not a second header-block class."@en ;
+    rdfs:label "must-understand glue"@en .
+soap:EventB-mu-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-6-processing-soap-messages" ;
+    ebcov:clauseNumber "5-2-3-soap-mustunderstand-attribute" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "MustUnderstandStop_flag.bum" ;
+    ebcov:rodinElement "stoppedFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of a stopped mustUnderstand check. The variable is not a gUFO class."@en ;
+    rdfs:label "must-understand flag"@en .
+soap:EventB-ver-envelope a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-8-soap-versioning-model" ;
+    ebcov:status "context" ;
+    ebcov:subject soap:Envelope ;
+    ebcov:rodinComponent "SoapVersionMismatch.buc" ;
+    ebcov:rodinElement "Envelope" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/soap#Envelope; class: Classification; claim: carrier set. The envelope stays distinct from soap:MessageProcessing."@en ;
+    rdfs:label "version envelope"@en .
+soap:EventB-ver-code a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-8-soap-versioning-model" ;
+    ebcov:status "context" ;
+    ebcov:subject soap:StandardFaultCode ;
+    ebcov:rodinComponent "SoapVersionMismatch.buc" ;
+    ebcov:rodinElement "Code" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/soap#StandardFaultCode; class: Classification; claim: enumeration VersionMismatch MustUnderstandCode DataEncodingUnknown SenderCode ReceiverCode. The context copies every individual of the oneOf and no other, because a guard names one code. The enumeration stays the OWL one."@en ;
+    rdfs:label "version codes"@en .
+soap:EventB-ver-codes a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-8-soap-versioning-model" ;
+    ebcov:status "context" ;
+    ebcov:subject soap:StandardFaultCode ;
+    ebcov:rodinComponent "SoapVersionMismatch.buc" ;
+    ebcov:rodinElement "codes" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/soap#StandardFaultCode; class: Classification; claim: enumeration VersionMismatch MustUnderstandCode DataEncodingUnknown SenderCode ReceiverCode. The context copies every individual of the oneOf and no other, because a guard names one code. The enumeration stays the OWL one."@en ;
+    rdfs:label "version code axiom"@en .
+soap:EventB-ver-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-8-soap-versioning-model" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SoapVersionMismatch.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition pending versionFaulted. The constants are machine state, not a gUFO class."@en ;
+    rdfs:label "version phase"@en .
+soap:EventB-ver-phases a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-8-soap-versioning-model" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SoapVersionMismatch.buc" ;
+    ebcov:rodinElement "phases" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition pending versionFaulted. The constants are machine state, not a gUFO class."@en ;
+    rdfs:label "version phase axiom"@en .
+soap:EventB-ver-reject a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-8-soap-versioning-model" ;
+    ebcov:status "machine" ;
+    ebcov:subject soap:Envelope ;
+    ebcov:rodinComponent "VersionMismatchStop.bum" ;
+    ebcov:rodinElement "reject" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "envelope∈Envelope" ;
+    ebcov:guard "supported∈BOOL" ;
+    ebcov:guard "supported=FALSE" ;
+    ebcov:guard "code∈Code" ;
+    ebcov:guard "code=VersionMismatch" ;
+    ebcov:action "phase ≔ versionFaulted" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/soap#MessageProcessing; carrier: https://hiltonroscoe.com/ns/gufo/soap#Envelope; class: Transition; claim: pending, the envelope version is not supported, after versionFaulted. Section 2.8 generates a fault whose code is VersionMismatch. The code is a guard, not the subject. The Upgrade header is a different sentence."@en ;
+    rdfs:label "version mismatch"@en .
+soap:EventB-ver-reject-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-8-soap-versioning-model" ;
+    ebcov:status "refinement" ;
+    ebcov:subject soap:Envelope ;
+    ebcov:rodinComponent "VersionMismatchStop_flag.bum" ;
+    ebcov:rodinElement "reject" ;
+    ebcov:refines "reject" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "envelope∈Envelope" ;
+    ebcov:guard "supported∈BOOL" ;
+    ebcov:guard "supported=FALSE" ;
+    ebcov:guard "code∈Code" ;
+    ebcov:guard "code=VersionMismatch" ;
+    ebcov:action "phase ≔ versionFaulted" ;
+    ebcov:action "faultedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/soap#MessageProcessing; carrier: https://hiltonroscoe.com/ns/gufo/soap#Envelope; class: Transition; claim: pending, the envelope version is not supported, after versionFaulted. The concrete event sets the flag as the phase becomes versionFaulted."@en ;
+    rdfs:label "version mismatch refinement"@en .
+soap:EventB-ver-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-8-soap-versioning-model" ;
+    ebcov:status "refinement" ;
+    ebcov:subject soap:Envelope ;
+    ebcov:rodinComponent "VersionMismatchStop_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals versionFaulted exactly when the flag is true. The flag is machine state, not a second envelope class."@en ;
+    rdfs:label "version mismatch glue"@en .
+soap:EventB-ver-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-8-soap-versioning-model" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "VersionMismatchStop_flag.bum" ;
+    ebcov:rodinElement "faultedFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of an unsupported envelope. The variable is not a gUFO class."@en ;
+    rdfs:label "version mismatch flag"@en .
+soap:EventB-snd-envelope a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-8-soap-versioning-model" ;
+    ebcov:status "context" ;
+    ebcov:subject soap:Envelope ;
+    ebcov:rodinComponent "SoapSenderMalformed.buc" ;
+    ebcov:rodinElement "Envelope" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/soap#Envelope; class: Classification; claim: carrier set. The envelope stays distinct from soap:MessageProcessing."@en ;
+    rdfs:label "sender envelope"@en .
+soap:EventB-snd-code a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-8-soap-versioning-model" ;
+    ebcov:status "context" ;
+    ebcov:subject soap:StandardFaultCode ;
+    ebcov:rodinComponent "SoapSenderMalformed.buc" ;
+    ebcov:rodinElement "Code" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/soap#StandardFaultCode; class: Classification; claim: enumeration VersionMismatch MustUnderstandCode DataEncodingUnknown SenderCode ReceiverCode. The context copies every individual of the oneOf and no other, because a guard names one code. The enumeration stays the OWL one."@en ;
+    rdfs:label "sender codes"@en .
+soap:EventB-snd-codes a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-8-soap-versioning-model" ;
+    ebcov:status "context" ;
+    ebcov:subject soap:StandardFaultCode ;
+    ebcov:rodinComponent "SoapSenderMalformed.buc" ;
+    ebcov:rodinElement "codes" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/soap#StandardFaultCode; class: Classification; claim: enumeration VersionMismatch MustUnderstandCode DataEncodingUnknown SenderCode ReceiverCode. The context copies every individual of the oneOf and no other, because a guard names one code. The enumeration stays the OWL one."@en ;
+    rdfs:label "sender code axiom"@en .
+soap:EventB-snd-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-8-soap-versioning-model" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SoapSenderMalformed.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition pending senderFaulted. The constants are machine state, not a gUFO class."@en ;
+    rdfs:label "sender phase"@en .
+soap:EventB-snd-phases a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-8-soap-versioning-model" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SoapSenderMalformed.buc" ;
+    ebcov:rodinElement "phases" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition pending senderFaulted. The constants are machine state, not a gUFO class."@en ;
+    rdfs:label "sender phase axiom"@en .
+soap:EventB-snd-reject a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-8-soap-versioning-model" ;
+    ebcov:status "machine" ;
+    ebcov:subject soap:Envelope ;
+    ebcov:rodinComponent "SenderMalformedStop.bum" ;
+    ebcov:rodinElement "reject" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "envelope∈Envelope" ;
+    ebcov:guard "supported∈BOOL" ;
+    ebcov:guard "supported=TRUE" ;
+    ebcov:guard "wellFormed∈BOOL" ;
+    ebcov:guard "wellFormed=FALSE" ;
+    ebcov:guard "code∈Code" ;
+    ebcov:guard "code=SenderCode" ;
+    ebcov:action "phase ≔ senderFaulted" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/soap#MessageProcessing; carrier: https://hiltonroscoe.com/ns/gufo/soap#Envelope; class: Transition; claim: pending, the version is supported and the message construct is otherwise malformed, after senderFaulted. Section 2.8 names the Sender code for that other malformation. This after-state is not versionFaulted, so the event does not refine the version-mismatch machine."@en ;
+    rdfs:label "sender malformation"@en .
+soap:EventB-snd-reject-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-8-soap-versioning-model" ;
+    ebcov:status "refinement" ;
+    ebcov:subject soap:Envelope ;
+    ebcov:rodinComponent "SenderMalformedStop_flag.bum" ;
+    ebcov:rodinElement "reject" ;
+    ebcov:refines "reject" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "envelope∈Envelope" ;
+    ebcov:guard "supported∈BOOL" ;
+    ebcov:guard "supported=TRUE" ;
+    ebcov:guard "wellFormed∈BOOL" ;
+    ebcov:guard "wellFormed=FALSE" ;
+    ebcov:guard "code∈Code" ;
+    ebcov:guard "code=SenderCode" ;
+    ebcov:action "phase ≔ senderFaulted" ;
+    ebcov:action "faultedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/soap#MessageProcessing; carrier: https://hiltonroscoe.com/ns/gufo/soap#Envelope; class: Transition; claim: pending, the version is supported and the message construct is otherwise malformed, after senderFaulted. The concrete event sets the flag as the phase becomes senderFaulted."@en ;
+    rdfs:label "sender malformation refinement"@en .
+soap:EventB-snd-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-8-soap-versioning-model" ;
+    ebcov:status "refinement" ;
+    ebcov:subject soap:Envelope ;
+    ebcov:rodinComponent "SenderMalformedStop_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals senderFaulted exactly when the flag is true. The flag is machine state, not a second envelope class."@en ;
+    rdfs:label "sender malformation glue"@en .
+soap:EventB-snd-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-8-soap-versioning-model" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "SenderMalformedStop_flag.bum" ;
+    ebcov:rodinElement "faultedFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of a malformed supported envelope. The variable is not a gUFO class."@en ;
+    rdfs:label "sender malformation flag"@en .
+soap:EventB-body-body a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-5-structure-and-interpretation-of-soap-bodies" ;
+    ebcov:clauseNumber "2-6-processing-soap-messages" ;
+    ebcov:status "context" ;
+    ebcov:subject soap:Body ;
+    ebcov:rodinComponent "SoapBodyProcessing.buc" ;
+    ebcov:rodinElement "Body" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/soap#Body; class: Classification; claim: carrier set. The body stays distinct from soap:MessageProcessing."@en ;
+    rdfs:label "body carrier"@en .
+soap:EventB-body-receiver a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-5-structure-and-interpretation-of-soap-bodies" ;
+    ebcov:clauseNumber "2-6-processing-soap-messages" ;
+    ebcov:status "context" ;
+    ebcov:subject soap:UltimateReceiver ;
+    ebcov:rodinComponent "SoapBodyProcessing.buc" ;
+    ebcov:rodinElement "Receiver" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/soap#UltimateReceiver; class: Classification; claim: carrier set. The ultimate receiver is the role that must process the body. The set does not split soap:SoapNode."@en ;
+    rdfs:label "ultimate receiver carrier"@en .
+soap:EventB-body-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-5-structure-and-interpretation-of-soap-bodies" ;
+    ebcov:clauseNumber "2-6-processing-soap-messages" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SoapBodyProcessing.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition pending bodyProcessed. The constants are machine state, not a gUFO class."@en ;
+    rdfs:label "body phase"@en .
+soap:EventB-body-phases a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-5-structure-and-interpretation-of-soap-bodies" ;
+    ebcov:clauseNumber "2-6-processing-soap-messages" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SoapBodyProcessing.buc" ;
+    ebcov:rodinElement "phases" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition pending bodyProcessed. The constants are machine state, not a gUFO class."@en ;
+    rdfs:label "body phase axiom"@en .
+soap:EventB-body-process a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-5-structure-and-interpretation-of-soap-bodies" ;
+    ebcov:clauseNumber "2-6-processing-soap-messages" ;
+    ebcov:status "machine" ;
+    ebcov:subject soap:Body ;
+    ebcov:rodinComponent "BodyProcessing.bum" ;
+    ebcov:rodinElement "process" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "body∈Body" ;
+    ebcov:guard "receiver∈Receiver" ;
+    ebcov:guard "failed∈BOOL" ;
+    ebcov:guard "failed=FALSE" ;
+    ebcov:action "phase ≔ bodyProcessed" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/soap#MessageProcessing; carrier: https://hiltonroscoe.com/ns/gufo/soap#Body; class: Transition; claim: pending, the node is the ultimate receiver and the mustUnderstand fault was not generated, after bodyProcessed. Sections 2.5 and 2.6 require that receiver to process the body. Header and body order is discretionary, so this event does not require the headers to have been processed already."@en ;
+    rdfs:label "body processing"@en .
+soap:EventB-body-process-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-5-structure-and-interpretation-of-soap-bodies" ;
+    ebcov:clauseNumber "2-6-processing-soap-messages" ;
+    ebcov:status "refinement" ;
+    ebcov:subject soap:Body ;
+    ebcov:rodinComponent "BodyProcessing_flag.bum" ;
+    ebcov:rodinElement "process" ;
+    ebcov:refines "process" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "body∈Body" ;
+    ebcov:guard "receiver∈Receiver" ;
+    ebcov:guard "failed∈BOOL" ;
+    ebcov:guard "failed=FALSE" ;
+    ebcov:action "phase ≔ bodyProcessed" ;
+    ebcov:action "processedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/soap#MessageProcessing; carrier: https://hiltonroscoe.com/ns/gufo/soap#Body; class: Transition; claim: pending, the node is the ultimate receiver and the mustUnderstand fault was not generated, after bodyProcessed. The concrete event sets the flag as the phase becomes bodyProcessed."@en ;
+    rdfs:label "body processing refinement"@en .
+soap:EventB-body-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-5-structure-and-interpretation-of-soap-bodies" ;
+    ebcov:clauseNumber "2-6-processing-soap-messages" ;
+    ebcov:status "refinement" ;
+    ebcov:subject soap:Body ;
+    ebcov:rodinComponent "BodyProcessing_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals bodyProcessed exactly when the flag is true. The flag is machine state, not a second body class."@en ;
+    rdfs:label "body processing glue"@en .
+soap:EventB-body-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-5-structure-and-interpretation-of-soap-bodies" ;
+    ebcov:clauseNumber "2-6-processing-soap-messages" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "BodyProcessing_flag.bum" ;
+    ebcov:rodinElement "processedFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of a processed body. The variable is not a gUFO class."@en ;
+    rdfs:label "body processing flag"@en .
+soap:EventB-fwd-forwarder a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-6-processing-soap-messages" ;
+    ebcov:status "context" ;
+    ebcov:subject soap:ForwardingIntermediary ;
+    ebcov:rodinComponent "SoapRelayForward.buc" ;
+    ebcov:rodinElement "Forwarder" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/soap#ForwardingIntermediary; class: Classification; claim: carrier set. The intermediary stays distinct from soap:Relaying."@en ;
+    rdfs:label "forwarding intermediary"@en .
+soap:EventB-fwd-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-6-processing-soap-messages" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SoapRelayForward.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition pending forwarded. The constants are machine state, not a gUFO class."@en ;
+    rdfs:label "relay phase"@en .
+soap:EventB-fwd-phases a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-6-processing-soap-messages" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SoapRelayForward.buc" ;
+    ebcov:rodinElement "phases" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition pending forwarded. The constants are machine state, not a gUFO class."@en ;
+    rdfs:label "relay phase axiom"@en .
+soap:EventB-fwd-forward a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-6-processing-soap-messages" ;
+    ebcov:status "machine" ;
+    ebcov:subject soap:ForwardingIntermediary ;
+    ebcov:rodinComponent "RelayForward.bum" ;
+    ebcov:rodinElement "forward" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "node∈Forwarder" ;
+    ebcov:guard "faulted∈BOOL" ;
+    ebcov:guard "faulted=FALSE" ;
+    ebcov:guard "required∈BOOL" ;
+    ebcov:guard "required=TRUE" ;
+    ebcov:action "phase ≔ forwarded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/soap#Relaying; carrier: https://hiltonroscoe.com/ns/gufo/soap#ForwardingIntermediary; class: Transition; claim: pending, processing generated no fault and forwarding is required, after forwarded. Section 2.6 step 5 relays the message. This event does not state which header blocks are kept."@en ;
+    rdfs:label "relay forward"@en .
+soap:EventB-fwd-forward-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-6-processing-soap-messages" ;
+    ebcov:status "refinement" ;
+    ebcov:subject soap:ForwardingIntermediary ;
+    ebcov:rodinComponent "RelayForward_flag.bum" ;
+    ebcov:rodinElement "forward" ;
+    ebcov:refines "forward" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "node∈Forwarder" ;
+    ebcov:guard "faulted∈BOOL" ;
+    ebcov:guard "faulted=FALSE" ;
+    ebcov:guard "required∈BOOL" ;
+    ebcov:guard "required=TRUE" ;
+    ebcov:action "phase ≔ forwarded" ;
+    ebcov:action "forwardedFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/soap#Relaying; carrier: https://hiltonroscoe.com/ns/gufo/soap#ForwardingIntermediary; class: Transition; claim: pending, processing generated no fault and forwarding is required, after forwarded. The concrete event sets the flag as the phase becomes forwarded."@en ;
+    rdfs:label "relay forward refinement"@en .
+soap:EventB-fwd-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-6-processing-soap-messages" ;
+    ebcov:status "refinement" ;
+    ebcov:subject soap:ForwardingIntermediary ;
+    ebcov:rodinComponent "RelayForward_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals forwarded exactly when the flag is true. The flag is machine state, not a second intermediary class."@en ;
+    rdfs:label "relay forward glue"@en .
+soap:EventB-fwd-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-6-processing-soap-messages" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "RelayForward_flag.bum" ;
+    ebcov:rodinElement "forwardedFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of a forwarded message. The variable is not a gUFO class."@en ;
+    rdfs:label "relay forward flag"@en .
+soap:EventB-enc-edge a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-1-1-encoding-graph-edges-and-nodes" ;
+    ebcov:status "context" ;
+    ebcov:subject soap:GraphEdge ;
+    ebcov:rodinComponent "SoapEncodingWrite.buc" ;
+    ebcov:rodinElement "Edge" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/soap#GraphEdge; class: Classification; claim: carrier set. The edge stays distinct from soap:EncodingRun and from the element."@en ;
+    rdfs:label "encoding edge"@en .
+soap:EventB-enc-element a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-1-1-encoding-graph-edges-and-nodes" ;
+    ebcov:status "context" ;
+    ebcov:subject infoset:ElementInformationItem ;
+    ebcov:rodinComponent "SoapEncodingWrite.buc" ;
+    ebcov:rodinElement "Element" ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/infoset#ElementInformationItem; class: Classification; claim: carrier set. The adjuncts module reaches this class through the spine. The element is not the graph."@en ;
+    rdfs:label "encoding element"@en .
+soap:EventB-enc-phase a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-1-1-encoding-graph-edges-and-nodes" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SoapEncodingWrite.buc" ;
+    ebcov:rodinElement "Phase" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition pending written. The constants are machine state, not a gUFO class."@en ;
+    rdfs:label "encoding phase"@en .
+soap:EventB-enc-phases a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-1-1-encoding-graph-edges-and-nodes" ;
+    ebcov:status "context" ;
+    ebcov:rodinComponent "SoapEncodingWrite.buc" ;
+    ebcov:rodinElement "phases" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase partition pending written. The constants are machine state, not a gUFO class."@en ;
+    rdfs:label "encoding phase axiom"@en .
+soap:EventB-enc-encode a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-1-1-encoding-graph-edges-and-nodes" ;
+    ebcov:status "machine" ;
+    ebcov:subject soap:GraphEdge ;
+    ebcov:rodinComponent "EncodingWrite.bum" ;
+    ebcov:rodinElement "encode" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "edge∈Edge" ;
+    ebcov:guard "element∈Element" ;
+    ebcov:action "phase ≔ written" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/soap#EncodingRun; carrier: https://hiltonroscoe.com/ns/gufo/soap#GraphEdge; class: Transition; claim: pending, one graph edge is encoded as an element information item, after written. Section 3.1.1 encodes each edge as an element. The two individuals stay distinct. This event does not choose among several representations and does not name the encoding namespace."@en ;
+    rdfs:label "encoding write"@en .
+soap:EventB-enc-encode-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-1-1-encoding-graph-edges-and-nodes" ;
+    ebcov:status "refinement" ;
+    ebcov:subject soap:GraphEdge ;
+    ebcov:rodinComponent "EncodingWrite_flag.bum" ;
+    ebcov:rodinElement "encode" ;
+    ebcov:refines "encode" ;
+    ebcov:guard "phase=pending" ;
+    ebcov:guard "edge∈Edge" ;
+    ebcov:guard "element∈Element" ;
+    ebcov:action "phase ≔ written" ;
+    ebcov:action "writtenFlag ≔ TRUE" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/soap#EncodingRun; carrier: https://hiltonroscoe.com/ns/gufo/soap#GraphEdge; class: Transition; claim: pending, one graph edge is encoded as an element information item, after written. The concrete event sets the flag as the phase becomes written."@en ;
+    rdfs:label "encoding write refinement"@en .
+soap:EventB-enc-glue a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-1-1-encoding-graph-edges-and-nodes" ;
+    ebcov:status "refinement" ;
+    ebcov:subject soap:GraphEdge ;
+    ebcov:rodinComponent "EncodingWrite_flag.bum" ;
+    ebcov:rodinElement "glue" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: phase equals written exactly when the flag is true. The flag is machine state, not a second edge class."@en ;
+    rdfs:label "encoding write glue"@en .
+soap:EventB-enc-flag a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-1-1-encoding-graph-edges-and-nodes" ;
+    ebcov:status "refinement" ;
+    ebcov:rodinComponent "EncodingWrite_flag.bum" ;
+    ebcov:rodinElement "writtenFlag" ;
+    ebcov:rationale "event: none; carrier: none; class: Transition; claim: flag of a written encoding. The variable is not a gUFO class."@en ;
+    rdfs:label "encoding write flag"@en .
+soap:EventB-rec-relay-kept a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-7-1-relaying-soap-header-blocks" ;
+    ebcov:clauseNumber "2-7-2-soap-forwarding-intermediaries" ;
+    ebcov:status "recorded" ;
+    ebcov:subject soap:HeaderBlock ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/soap#Relaying; carrier: https://hiltonroscoe.com/ns/gufo/soap#HeaderBlock; class: Transition; claim: processed blocks are dropped unless reinserted, relayable ignored blocks are kept, and other ignored targeted blocks are dropped. The checker rejects that assignment with not Event-B text at '∪' in kept ≔ (relayable ∩ ignored) ∪ reinserted. A Boolean removed flag would drop the subset, so it is not used."@en ;
+    rdfs:label "relay header subset"@en .
+soap:EventB-rec-process-all a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-6-processing-soap-messages" ;
+    ebcov:status "recorded" ;
+    ebcov:subject soap:HeaderBlock ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/soap#MessageProcessing; carrier: https://hiltonroscoe.com/ns/gufo/soap#HeaderBlock; class: Transition; claim: every mandatory header block targeted at the node is understood and processed. The checker rejects that sentence with not Event-B text at '∀' in ∀b·(b∈mandatory⇒understood(b)=TRUE). One witnessed block is a different sentence."@en ;
+    rdfs:label "process every mandatory block"@en .
+soap:EventB-rec-round-trip a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-1-1-encoding-graph-edges-and-nodes" ;
+    ebcov:status "recorded" ;
+    ebcov:subject soap:DataGraph ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/soap#EncodingRun; carrier: https://hiltonroscoe.com/ns/gufo/soap#DataGraph; class: Transition; claim: the written element deserializes to that same graph. The checker rejects decoded∈Element→Graph with SoapEncodingWrite does not type constant decoded. A relation into BOOL would allow one element to decode to more than one graph, so it is not used."@en ;
+    rdfs:label "encoding round trip"@en .
+soap:EventB-rec-namespaces a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-7-2-1-relayed-infoset" ;
+    ebcov:status "recorded" ;
+    ebcov:subject soap:RelayedInformationSet ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/soap#Relaying; carrier: https://hiltonroscoe.com/ns/gufo/soap#RelayedInformationSet; class: Transition; claim: every in-scope namespace information item of the relayed infoset is preserved. The checker rejects that sentence with not Event-B text at '∀' in ∀n·(n∈before⇒n∈after). Information-set property laws are not restated."@en ;
+    rdfs:label "preserved in-scope namespaces"@en .
+soap:EventB-rec-either a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-4-understanding-soap-header-blocks" ;
+    ebcov:status "recorded" ;
+    ebcov:subject soap:HeaderBlock ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/soap#MessageProcessing; carrier: https://hiltonroscoe.com/ns/gufo/soap#HeaderBlock; class: Undetermined; claim: unresolved. Section 2.4 says the node must either process a mandatory targeted block or fault and stop, and that paragraph does not choose which."@en ;
+    rdfs:label "either process or fault"@en .
+soap:EventB-rec-order a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-6-processing-soap-messages" ;
+    ebcov:status "recorded" ;
+    ebcov:subject soap:HeaderBlock ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/soap#MessageProcessing; carrier: https://hiltonroscoe.com/ns/gufo/soap#HeaderBlock; class: Undetermined; claim: unresolved. Absent a controlling header block, header blocks and the body may be processed in any order, including interleaved."@en ;
+    rdfs:label "header and body order"@en .
+soap:EventB-rec-roles a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-2-soap-roles-and-soap-nodes" ;
+    ebcov:clauseNumber "2-6-processing-soap-messages" ;
+    ebcov:status "recorded" ;
+    ebcov:subject soap:SoapRole ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/soap#SoapRole; class: Undetermined; claim: unresolved. A node may act in roles other than the three named ones, and it may inspect the envelope while choosing them. The edition does not name one set of roles."@en ;
+    rdfs:label "role choice"@en .
+soap:EventB-rec-upgrade a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5-4-7-versionmismatch-faults" ;
+    ebcov:status "recorded" ;
+    ebcov:subject soap:UpgradeHeaderBlock ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/soap#MessageProcessing; carrier: https://hiltonroscoe.com/ns/gufo/soap#UpgradeHeaderBlock; class: Undetermined; claim: unresolved. A VersionMismatch fault should carry an Upgrade header, and the edition does not make that header the after-state of the fault."@en ;
+    rdfs:label "upgrade header"@en .
+soap:EventB-rec-not-understood a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5-4-8-soap-mustunderstand-faults" ;
+    ebcov:status "recorded" ;
+    ebcov:subject soap:NotUnderstoodHeaderBlock ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/soap#MessageProcessing; carrier: https://hiltonroscoe.com/ns/gufo/soap#NotUnderstoodHeaderBlock; class: Undetermined; claim: unresolved. A MustUnderstand fault should carry NotUnderstood headers, and those headers need not name every block that was not understood. The edition does not choose one set of headers."@en ;
+    rdfs:label "NotUnderstood header"@en .
+soap:EventB-rec-infoset-may a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-7-2-1-relayed-infoset" ;
+    ebcov:status "recorded" ;
+    ebcov:subject soap:RelayedInformationSet ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/soap#Relaying; carrier: https://hiltonroscoe.com/ns/gufo/soap#RelayedInformationSet; class: Undetermined; claim: unresolved. Rules 2 through 22 that are optional may add or remove whitespace, comments, attributes, or header blocks. The edition does not choose one relayed infoset."@en ;
+    rdfs:label "optional relayed-infoset edits"@en .
+soap:EventB-rec-active a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-7-3-soap-active-intermediaries" ;
+    ebcov:status "recorded" ;
+    ebcov:subject soap:ActiveIntermediary ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/soap#Relaying; carrier: https://hiltonroscoe.com/ns/gufo/soap#ActiveIntermediary; class: Undetermined; claim: unresolved. An active intermediary may modify the message under a feature it implements. The edition does not name one modification."@en ;
+    rdfs:label "active intermediary"@en .
+soap:EventB-rec-encoding-choice a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-1-1-encoding-graph-edges-and-nodes" ;
+    ebcov:status "recorded" ;
+    ebcov:subject soap:DataGraph ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/soap#EncodingRun; carrier: https://hiltonroscoe.com/ns/gufo/soap#DataGraph; class: Undetermined; claim: unresolved. When several representations deserialize to the same graph, any of them may be used. The edition does not choose one."@en ;
+    rdfs:label "encoding choice"@en .
+soap:EventB-rec-decoding a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-2-decoding-faults" ;
+    ebcov:status "recorded" ;
+    ebcov:subject soap:DecodingFailure ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/soap#EncodingRun; carrier: https://hiltonroscoe.com/ns/gufo/soap#DecodingFailure; class: Undetermined; claim: unresolved. A decoder should fault on a missing id, a duplicate id, or an untyped value. The edition does not make the fault mandatory."@en ;
+    rdfs:label "decoding faults"@en .
+soap:EventB-rec-feature a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-1-1-requirements-on-features" ;
+    ebcov:status "recorded" ;
+    ebcov:subject soap:SoapFeature ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/soap#SoapFeature; class: Undetermined; claim: unresolved. The outline a feature specification must follow is not one after-state."@en ;
+    rdfs:label "feature outline"@en .
+soap:EventB-rec-forward-rules a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-7-2-soap-forwarding-intermediaries" ;
+    ebcov:status "recorded" ;
+    ebcov:subject soap:HeaderBlock ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/soap#Relaying; carrier: https://hiltonroscoe.com/ns/gufo/soap#HeaderBlock; class: Undetermined; claim: unresolved. A forwarding feature may describe where inserted or reinserted header blocks are placed. The edition does not choose a placement."@en ;
+    rdfs:label "reinsertion placement"@en .
+soap:EventB-rec-encoding-ns a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-1-1-encoding-graph-edges-and-nodes" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/soap#EncodingRun; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/soap#messaging. The encoded element must be in the scope of soap:encodingNamespaceName. That individual is declared in messaging, and the adjuncts module does not import messaging."@en ;
+    rdfs:label "encoding namespace"@en .
+soap:EventB-rec-datatype a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-1-2-encoding-simple-values" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/soap#EncodingRun; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xsddt#. Simple values are mapped to the datatypes of 28 October 2004. That edition is not the 2012 datatype ontology, so that ontology is not imported."@en ;
+    rdfs:label "encoding datatypes"@en .
+soap:EventB-rec-xop a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-3-1-sending-a-message" ;
+    ebcov:clauseNumber "3-2-serialization-of-a-soap-message" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/soap#OptimizedTransmission; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xop#. The optimized package is an XOP package. The MTOM module does not import that ontology and does not declare the package."@en ;
+    rdfs:label "XOP package"@en .
+soap:EventB-rec-mtom-receive a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-3-2-receiving-a-message" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/soap#OptimizedTransmission; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/soap#messaging. Reception reconstructs a soap:Envelope. That class is declared in messaging, and the MTOM module does not import messaging."@en ;
+    rdfs:label "reconstructed envelope"@en .
+soap:EventB-rec-mep a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "6-2-3-state-machine-description" ;
+    ebcov:clauseNumber "6-3-3-state-machine-description" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/soap#RequestResponseExchange; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/soap#messaging. The response value of the MEP is a soap:Envelope. That class is declared in messaging, and the adjuncts module does not import messaging."@en ;
+    rdfs:label "MEP response envelope"@en .
+soap:EventB-rec-http a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "7-5-1-3-sending-receiving" ;
+    ebcov:clauseNumber "7-5-2-3-receiving-sending" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/soap#RequestResponseExchange; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/soap#messaging. The HTTP binding tables carry a soap:Envelope. RFC 2616 is a citation and is not an ontology in this closure. The adjuncts module does not import messaging."@en ;
+    rdfs:label "HTTP binding message"@en .
+soap:EventB-rec-rpc-fault a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-4-rpc-faults" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/soap#RpcFault; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/soap#messaging. An RPC fault names a standard fault code such as Sender. That code is declared in messaging, and the adjuncts module does not import messaging."@en ;
+    rdfs:label "RPC fault code"@en .
+soap:EventB-rec-rpc-body a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-2-3-soap-encoding-restriction" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/soap#RpcInvocation; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/soap#messaging. The RPC convention requires the body to contain a single child. soap:Body is declared in messaging, and the adjuncts module does not import messaging."@en ;
+    rdfs:label "RPC body child"@en .
+soap:EventB-rec-reinsert a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-2-3-reinsert-attribute" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: none; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/soap#messaging. Putting a representation header back is soap:Relaying of a soap:RelayedInformationSet. Both are declared in messaging, and the representation module does not import messaging."@en ;
+    rdfs:label "representation reinsert"@en .
+soap:EventB-rec-base64 a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-3-1-sending-a-message" ;
+    ebcov:status "recorded" ;
+    ebcov:rationale "event: https://hiltonroscoe.com/ns/gufo/soap#OptimizedTransmission; carrier: none; class: Not imported; claim: not-imported https://hiltonroscoe.com/ns/gufo/xsddt#. Optimization requires the canonical lexical form of xs:base64Binary from the 28 October 2004 datatype edition. The 2012 datatype ontology is a different edition and is not imported."@en ;
+    rdfs:label "canonical base64"@en .
+soap:EventB-owl-roles a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-2-soap-roles-and-soap-nodes" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject soap:SoapRole ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/soap#SoapRole; class: Classification; claim: enumeration ultimateReceiverRole nextRole noneRole. The three named roles are individuals. A node does not act in none. Other roles may exist, so the machines do not close the set. The role is not a phase."@en ;
+    rdfs:label "standard roles"@en .
+soap:EventB-owl-envelope a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-5-2-data-encapsulation-concepts" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject soap:Envelope ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/soap#Envelope; class: Classification; claim: cardinality at most one header and exactly one body. Those cardinalities are true of the envelope with no before and no after."@en ;
+    rdfs:label "envelope cardinalities"@en .
+soap:EventB-owl-one-fault a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-6-processing-soap-messages" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject soap:Fault ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/soap#Fault; class: Classification; claim: cardinality at most one fault from one processing. Generating the fault is the processing event. The count is not a second phase."@en ;
+    rdfs:label "at most one fault"@en .
+soap:EventB-owl-fault-disjoint a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-6-processing-soap-messages" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject soap:Fault ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/soap#Fault; class: Classification; claim: disjoint https://hiltonroscoe.com/ns/gufo/soap#ProcessingFailure. The fault element and the processing failure stay the disjoint classes the ontology already states."@en ;
+    rdfs:label "fault and failure"@en .
+soap:EventB-owl-graph a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-3-values" ;
+    ebcov:clauseNumber "3-1-3-encoding-compound-values" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject soap:StructValue ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/soap#StructValue; class: Shape; claim: order struct array simple. A struct, an array, and a simple value are shapes of a graph node. They are present together as the graph, not a phase."@en ;
+    rdfs:label "graph node shapes"@en .
+soap:EventB-owl-idref a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "3-1-5-3-constraints-on-id-and-ref-attribute-information-items" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject soap:IdAttribute ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/soap#IdAttribute; class: Classification; claim: cardinality exactly one id for each ref in the encoded document. The match is a cardinality of co-existing attributes, not a phase. soap:IdAttribute and soap:RefAttribute stay disjoint."@en ;
+    rdfs:label "id and ref match"@en .
+soap:EventB-owl-conformance a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "1-2-conformance" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject soap:SoapConstraint ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/soap#SoapConstraint; class: Classification; claim: inherence the constraint holds of a node or a message. Conformance is not a phase."@en ;
+    rdfs:label "conformance"@en .
+soap:EventB-owl-version-use a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "2-8-soap-versioning-model" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject soap:Envelope ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/soap#Envelope; class: Classification; claim: functional the node uses the semantics of the version of the envelope it is processing. Which rule-set applies is not a phase."@en ;
+    rdfs:label "version semantics"@en .
+soap:EventB-owl-streaming a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "4-2-binding-framework" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject soap:ProtocolBinding ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/soap#ProtocolBinding; class: Classification; claim: functional streaming yields the same results as processing the whole envelope. The equivalence is not a second phase."@en ;
+    rdfs:label "streaming equivalence"@en .
+soap:EventB-owl-lexical a ebcov:EventBCoverage ;
+    ebcov:clauseNumber "5-2-3-soap-mustunderstand-attribute" ;
+    ebcov:status "left-in-owl" ;
+    ebcov:subject soap:MustUnderstandAttribute ;
+    ebcov:rationale "event: none; carrier: https://hiltonroscoe.com/ns/gufo/soap#MustUnderstandAttribute; class: Classification; claim: functional any valid lexical boolean is the same attribute value, and omission equals false. The lexical form is part of the attribute, not a phase."@en ;
+    rdfs:label "mustUnderstand lexical value"@en .
