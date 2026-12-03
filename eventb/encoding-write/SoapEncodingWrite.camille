@@ -1,0 +1,11 @@
+context SoapEncodingWrite /* Carriers for one graph edge encoded as an element information item. The two stay distinct. */
+sets
+  Edge /* Individuals of soap:GraphEdge. The edge is not the encoding run and not the element. */
+  Element /* Individuals of infoset:ElementInformationItem. The element is not the graph. */
+  Phase /* pending or written. Machine state, not an OWL class. */
+constants
+  pending
+  written
+axioms
+  @phases partition(Phase,{pending},{written}) /* The two phases are distinct and exhaust Phase. */
+end

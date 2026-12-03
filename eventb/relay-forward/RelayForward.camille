@@ -1,0 +1,24 @@
+machine RelayForward /* soap:Relaying is enabled. The header subset is not this event. */
+sees SoapRelayForward
+variables
+  phase /* Machine state. Not a gUFO class. */
+invariants
+  @typing_phase phase∈Phase /* The phase is pending or the after-state of this event. */
+events
+  event INITIALISATION /* Processing has not reached this after-state. */
+  then
+  @init_phase phase ≔ pending
+  end
+  event forward /* Forwarding is required and processing did not generate a fault. The kept header set is a different sentence. */
+  any node faulted required
+  where
+  @grd_phase phase=pending
+  @grd_node node∈Forwarder
+  @grd_faulted faulted∈BOOL
+  @grd_faulted_false faulted=FALSE
+  @grd_required required∈BOOL
+  @grd_required_true required=TRUE
+  then
+  @act_phase phase ≔ forwarded
+  end
+end

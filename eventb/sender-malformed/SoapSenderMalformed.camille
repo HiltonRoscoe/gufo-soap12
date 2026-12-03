@@ -1,0 +1,17 @@
+context SoapSenderMalformed /* Carriers for a supported envelope whose message construct is otherwise malformed. */
+sets
+  Envelope /* Individuals of soap:Envelope. The envelope is not the processing event. */
+  Code /* Individuals of soap:StandardFaultCode. The code is a guard, not the subject. */
+  Phase /* pending or senderFaulted. Machine state, not an OWL class. */
+constants
+  pending
+  senderFaulted
+  VersionMismatch
+  MustUnderstandCode
+  DataEncodingUnknown
+  SenderCode
+  ReceiverCode
+axioms
+  @phases partition(Phase,{pending},{senderFaulted}) /* The two phases are distinct and exhaust Phase. */
+  @codes partition(Code,{VersionMismatch},{MustUnderstandCode},{DataEncodingUnknown},{SenderCode},{ReceiverCode}) /* Every individual of soap:StandardFaultCode, and no other. Copied because a guard names one code. */
+end

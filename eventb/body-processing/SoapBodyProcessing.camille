@@ -1,0 +1,11 @@
+context SoapBodyProcessing /* Carriers for the body an ultimate receiver processes when the mustUnderstand fault was not generated. */
+sets
+  Body /* Individuals of soap:Body. The body is not the processing event. */
+  Receiver /* Individuals of soap:UltimateReceiver. The receiver is not the event. */
+  Phase /* pending or bodyProcessed. Machine state, not an OWL class. */
+constants
+  pending
+  bodyProcessed
+axioms
+  @phases partition(Phase,{pending},{bodyProcessed}) /* The two phases are distinct and exhaust Phase. */
+end

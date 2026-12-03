@@ -1,0 +1,10 @@
+context SoapRelayForward /* Carriers for a forwarding intermediary that relays after processing generated no fault. */
+sets
+  Forwarder /* Individuals of soap:ForwardingIntermediary. The intermediary is not the relay event. */
+  Phase /* pending or forwarded. Machine state, not an OWL class. */
+constants
+  pending
+  forwarded
+axioms
+  @phases partition(Phase,{pending},{forwarded}) /* The two phases are distinct and exhaust Phase. */
+end

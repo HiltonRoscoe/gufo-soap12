@@ -1,0 +1,28 @@
+machine EncodingWrite_flag /* The concrete flag witnesses that the encoding run wrote the element. */
+refines EncodingWrite
+sees SoapEncodingWrite
+variables
+  phase /* Machine state. Not a gUFO class. */
+  writtenFlag /* True exactly when the phase is the after-state. Not a gUFO class. */
+invariants
+  @typing_phase phase∈Phase /* The phase is pending or the after-state of this event. */
+  @typing_flag writtenFlag∈BOOL /* The flag is a Boolean witness of the after-state. */
+  @glue phase=written⇔writtenFlag=TRUE /* The flag is true exactly when the phase is the after-state. */
+events
+  event INITIALISATION /* The flag is false while the phase is pending. */
+  then
+  @init_phase phase ≔ pending
+  @init_flag writtenFlag ≔ FALSE
+  end
+  event encode /* The edge and the element stay different individuals. The round-trip function and the encoding namespace are different sentences. The flag becomes true with the phase. */
+  refines encode
+  any edge element
+  where
+  @grd_phase phase=pending
+  @grd_edge edge∈Edge
+  @grd_element element∈Element
+  then
+  @act_phase phase ≔ written
+  @act_flag writtenFlag ≔ TRUE
+  end
+end
