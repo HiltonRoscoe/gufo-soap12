@@ -1,0 +1,11 @@
+{
+  "title": "gufo-soap12",
+  "modules": {
+    "foundational": "foundational.ttl",
+    "adjuncts": "adjuncts.ttl",
+    "alignment": "alignment.ttl",
+    "messaging": "messaging.ttl",
+    "mtom": "mtom.ttl",
+    "representation": "representation.ttl"
+  }
+}
