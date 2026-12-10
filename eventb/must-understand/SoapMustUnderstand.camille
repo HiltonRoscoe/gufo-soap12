@@ -1,0 +1,18 @@
+context SoapMustUnderstand /* Carriers for one targeted mandatory header block that the processing node does not understand. */
+sets
+  Block /* Individuals of soap:HeaderBlock. The block is not the processing event. */
+  Node /* Individuals of soap:SoapNode. The node is not the event. */
+  Code /* Individuals of soap:StandardFaultCode. The code is a guard, not the subject. */
+  Phase /* pending or ununderstood. Machine state, not an OWL class. */
+constants
+  pending
+  ununderstood
+  VersionMismatch
+  MustUnderstandCode
+  DataEncodingUnknown
+  SenderCode
+  ReceiverCode
+axioms
+  @phases partition(Phase,{pending},{ununderstood}) /* The two phases are distinct and exhaust Phase. */
+  @codes partition(Code,{VersionMismatch},{MustUnderstandCode},{DataEncodingUnknown},{SenderCode},{ReceiverCode}) /* Every individual of soap:StandardFaultCode, and no other. Copied because a guard names one code. */
+end

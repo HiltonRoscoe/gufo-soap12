@@ -1,0 +1,31 @@
+machine MustUnderstandStop /* soap:MessageProcessing stops when one such block is not understood. */
+sees SoapMustUnderstand
+variables
+  phase /* Machine state. Not a gUFO class. */
+invariants
+  @typing_phase phase∈Phase /* The phase is pending or the after-state of this event. */
+events
+  event INITIALISATION /* Processing has not reached this after-state. */
+  then
+  @init_phase phase ≔ pending
+  end
+  event stop /* One block is enough. Section 2.6 step 3 says one or more. This event does not claim that every mandatory block was processed. */
+  any block node targeted understood mandatory onHeader code
+  where
+  @grd_phase phase=pending
+  @grd_block block∈Block
+  @grd_node node∈Node
+  @grd_targeted targeted∈BOOL
+  @grd_targeted_true targeted=TRUE
+  @grd_understood understood∈BOOL
+  @grd_understood_false understood=FALSE
+  @grd_mandatory mandatory∈BOOL
+  @grd_mandatory_true mandatory=TRUE
+  @grd_on_header onHeader∈BOOL
+  @grd_on_header_true onHeader=TRUE
+  @grd_code code∈Code
+  @grd_code_mu code=MustUnderstandCode
+  then
+  @act_phase phase ≔ ununderstood
+  end
+end

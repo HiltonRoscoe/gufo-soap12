@@ -97,9 +97,9 @@ class FoundationalGateTest {
 
         String lock = Files.readString(ROOT.resolve("ci/upstream.lock"), StandardCharsets.UTF_8);
         assertTrue(lock.contains("gufo-infoset=79df01ee3c2f90f9bda295dac64bb0a4145d7ff6"), lock);
-        assertTrue(lock.contains("gufo-markup=9cd022461ae88ef8bef2cfca6b50bdcbe718b3d5"), lock);
+        assertTrue(lock.contains("gufo-markup=424a418244af04f5bcc0f4f54560c5c493710d12"), lock);
         assertTrue(lock.contains("gufo-coverage=19796f63140573fccad9bebe2a8a2bc4ac0a22b3"), lock);
-        assertTrue(lock.contains("gufo-harness=56e542d3e188f9cc96c2591f2ba8a86360cf2f1b"), lock);
+        assertTrue(lock.contains("gufo-harness=62538d9d680056325ca91d5be71dd191c5b1e3d9"), lock);
 
         String spine = Files.readString(ROOT.resolve("ontology/foundational.ttl"), StandardCharsets.UTF_8);
         for (String forbidden : List.of(

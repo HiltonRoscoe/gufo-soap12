@@ -1,0 +1,23 @@
+machine BodyProcessing /* soap:MessageProcessing of the body. Header order is not a guard. */
+sees SoapBodyProcessing
+variables
+  phase /* Machine state. Not a gUFO class. */
+invariants
+  @typing_phase phase∈Phase /* The phase is pending or the after-state of this event. */
+events
+  event INITIALISATION /* Processing has not reached this after-state. */
+  then
+  @init_phase phase ≔ pending
+  end
+  event process /* The ultimate receiver processes the body. This event does not claim that every mandatory header block was processed. */
+  any body receiver failed
+  where
+  @grd_phase phase=pending
+  @grd_body body∈Body
+  @grd_receiver receiver∈Receiver
+  @grd_failed failed∈BOOL
+  @grd_failed_false failed=FALSE
+  then
+  @act_phase phase ≔ bodyProcessed
+  end
+end
